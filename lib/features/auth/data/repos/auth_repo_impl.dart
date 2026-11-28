@@ -1,5 +1,7 @@
 import 'package:dartz/dartz.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:tadbirrah/core/api/api_endpoints.dart';
 import 'package:tadbirrah/core/errors/errors/error_model.dart';
 import 'package:tadbirrah/features/auth/data/models/auth_user_model.dart';
 import 'package:tadbirrah/features/auth/data/repos/auth_repo.dart';
@@ -37,7 +39,8 @@ class AuthRepoImpl implements AuthRepo {
       );
     } catch (e) {
       return const Left(
-        ErrorModel(errorMessage: 'حدث خطأ غير متوقع، تأكد من الاتصال بالإنترنت.'),
+        ErrorModel(
+            errorMessage: 'حدث خطأ غير متوقع، تأكد من الاتصال بالإنترنت.'),
       );
     }
   }
@@ -72,7 +75,68 @@ class AuthRepoImpl implements AuthRepo {
       );
     } catch (e) {
       return const Left(
-        ErrorModel(errorMessage: 'حدث خطأ غير متوقع، تأكد من الاتصال بالإنترنت.'),
+        ErrorModel(
+            errorMessage: 'حدث خطأ غير متوقع، تأكد من الاتصال بالإنترنت.'),
+      );
+    }
+  }
+
+  @override
+  @override
+  Future<Either<ErrorModel, AuthUserModel>> signInWithGoogle() async {
+    try {
+      final webClientId = ApiKeys.googleWebClientId;
+      if (webClientId == null || webClientId.isEmpty) {
+        return const Left(
+          ErrorModel(
+              errorMessage: 'إعدادات تسجيل الدخول عبر Google غير مكتملة.'),
+        );
+      }
+
+      final googleSignIn = GoogleSignIn(serverClientId: webClientId);
+      final googleUser = await googleSignIn.signIn();
+
+      // User closed the Google picker without choosing an account
+      if (googleUser == null) {
+        return const Left(
+          ErrorModel(errorMessage: 'تم إلغاء تسجيل الدخول عبر Google.'),
+        );
+      }
+
+      final googleAuth = await googleUser.authentication;
+      final idToken = googleAuth.idToken;
+      final accessToken = googleAuth.accessToken;
+
+      if (idToken == null) {
+        return const Left(
+          ErrorModel(errorMessage: 'تعذر الحصول على رمز التحقق من Google.'),
+        );
+      }
+
+      final response = await supabaseClient.auth.signInWithIdToken(
+        provider: OAuthProvider.google,
+        idToken: idToken,
+        accessToken: accessToken,
+      );
+
+      final user = response.user;
+      if (user == null) {
+        return const Left(
+          ErrorModel(errorMessage: 'تعذر تسجيل الدخول، حاول مرة أخرى.'),
+        );
+      }
+
+      return Right(AuthUserModel.fromSupabaseUser(user));
+    } on AuthException catch (e) {
+      return Left(
+        ErrorModel(
+          statusCode: int.tryParse(e.statusCode ?? ''),
+          errorMessage: _mapAuthErrorMessage(e.message),
+        ),
+      );
+    } catch (e) {
+      return const Left(
+        ErrorModel(errorMessage: 'حدث خطأ أثناء تسجيل الدخول عبر Google.'),
       );
     }
   }

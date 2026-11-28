@@ -62,7 +62,9 @@ class AuthView extends StatelessWidget {
                             isLogin: isLogin,
                           ),
                           const AppSizedBox(height: 24),
-                          const AuthFooterSectionWidget(),
+                          AuthFooterSectionWidget(
+                            onGooglePressed: () {},
+                          ),
                           const AppSizedBox(height: 16),
                         ],
                       );

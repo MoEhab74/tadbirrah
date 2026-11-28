@@ -15,7 +15,10 @@ class AuthUserModel {
     return AuthUserModel(
       id: user.id,
       email: user.email ?? '',
-      familyName: (user.userMetadata?['family_name'] as String?) ?? 'بيتنا',
+      familyName: (user.userMetadata?['family_name'] as String?) ??
+          (user.userMetadata?['full_name'] as String?) ??
+          (user.userMetadata?['name'] as String?) ??
+          'بيتنا',
     );
   }
 

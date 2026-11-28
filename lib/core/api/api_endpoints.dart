@@ -10,7 +10,7 @@ class ApiEndpoints {
   static const Duration receiveTimeout = Duration(seconds: 30);
   static const Duration sendTimeout = Duration(seconds: 30);
 
-   // Headers
+  // Headers
   static const String authorization = 'Authorization';
   static const String bearer = 'Bearer';
   static const String contentType = 'Content-Type';
@@ -24,4 +24,6 @@ class ApiKeys {
 
   static String? supabasePublishableKey =
       dotenv.env['SUPABASE_PUBLISHABLE_KEY'];
+
+  static String? googleWebClientId = dotenv.env['GOOGLE_WEB_CLIENT_ID'];
 }
