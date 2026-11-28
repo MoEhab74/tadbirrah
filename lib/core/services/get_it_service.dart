@@ -3,9 +3,13 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get_it/get_it.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:tadbirrah/core/cache/cache_helper.dart';
+import 'package:tadbirrah/core/services/household_setup_service.dart';
 import 'package:tadbirrah/features/auth/data/repos/auth_repo.dart';
 import 'package:tadbirrah/features/auth/data/repos/auth_repo_impl.dart';
 import 'package:tadbirrah/features/auth/presentation/manager/cubit/auth_cubit.dart';
+import 'package:tadbirrah/features/household_setup/data/repos/household_repo.dart';
+import 'package:tadbirrah/features/household_setup/data/repos/household_repo_impl.dart';
 import 'package:tadbirrah/features/household_setup/presentation/manager/cubit/household_setup_cubit.dart';
 
 import '../api/api_consumer.dart';
@@ -13,7 +17,7 @@ import '../api/api_endpoints.dart';
 import '../api/dio_consumer.dart';
 import '../api/dio_interceptor.dart';
 import '../cache/secure_cache_helper.dart';
-import 'is_logged_in_service.dart';
+import 'logged_in_service.dart';
 import 'onboarding_service.dart';
 
 final getIt = GetIt.instance;
@@ -28,13 +32,21 @@ Future<void> setupGetIt() async {
     () => SecureCacheHelper(secureStorage: getIt<FlutterSecureStorage>()),
   );
 
+  getIt.registerLazySingleton<CacheHelper>(
+    () => CacheHelper(),
+  );
+
   // Services
-  getIt.registerLazySingleton<IsLoggedInService>(
-    () => IsLoggedInService(secureCacheHelper: getIt<SecureCacheHelper>()),
+  getIt.registerLazySingleton<LoggedInService>(
+    () => LoggedInService(supabaseClient: getIt<SupabaseClient>()),
   );
 
   getIt.registerLazySingleton<OnboardingService>(
-    () => OnboardingService(),
+    () => OnboardingService(cacheHelper: getIt<CacheHelper>()),
+  );
+
+  getIt.registerLazySingleton<HouseholdSetupService>(
+    () => HouseholdSetupService(),
   );
 
   // Dio & Interceptors
@@ -81,7 +93,10 @@ Future<void> setupGetIt() async {
 
   // Authentication
   getIt.registerLazySingleton<AuthRepo>(
-    () => AuthRepoImpl(supabaseClient: getIt<SupabaseClient>()),
+    () => AuthRepoImpl(
+      supabaseClient: getIt<SupabaseClient>(),
+      householdSetupService: getIt<HouseholdSetupService>(),
+    ),
   );
 
   getIt.registerFactory<AuthCubit>(
@@ -89,7 +104,14 @@ Future<void> setupGetIt() async {
   );
 
   // Household Setup
+  getIt.registerLazySingleton<HouseholdRepo>(
+    () => HouseholdRepoImpl(supabaseClient: getIt<SupabaseClient>()),
+  );
+
   getIt.registerFactory<HouseholdSetupCubit>(
-    () => HouseholdSetupCubit(),
+    () => HouseholdSetupCubit(
+      householdSetupService: getIt<HouseholdSetupService>(),
+      householdRepo: getIt<HouseholdRepo>(),
+    ),
   );
 }

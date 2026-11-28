@@ -10,11 +10,7 @@ class AppStrings {
   static const String onboardingSeenKey = 'is_onboarding_seen';
   static const String userLanguageKey = 'app_language';
   static const String userThemeModeKey = 'app_theme_mode';
-
-  // Navigation
-  static const String home = 'Home';
-  static const String search = 'Search';
-  static const String profile = 'Profile';
+  static const String householdSetupScreenSeenKey = 'is_household_setup_screen_seen';
 
   // General Error Messages
   static const String badRequestError = 'Bad request. Please check your data and try again.';

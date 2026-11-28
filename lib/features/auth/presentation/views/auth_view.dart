@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 import 'package:tadbirrah/core/functions/animated_snack_bar.dart';
+import 'package:tadbirrah/core/routing/app_routes.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
 import 'package:tadbirrah/features/auth/presentation/manager/cubit/auth_cubit.dart';
 import 'package:tadbirrah/features/auth/presentation/widgets/auth_bottoms_bg_widget.dart';
@@ -23,7 +25,11 @@ class AuthView extends StatelessWidget {
                 ? 'أهلاً بيكم في تدبيرة! تم إنشاء حساب البيت بنجاح'
                 : 'أهلاً بعودتكم في تدبيرة!',
           );
-          // context.go(AppRoutes.home);
+          context.go(
+            state.user.isHouseholdSetupCompleted
+                ? AppRoutes.home
+                : AppRoutes.householdSetup,
+          );
         } else if (state is AuthFailure) {
           AppSnackBar.showError(
             context,
@@ -63,7 +69,7 @@ class AuthView extends StatelessWidget {
                           ),
                           const AppSizedBox(height: 24),
                           AuthFooterSectionWidget(
-                            onGooglePressed: () {},
+                            onGooglePressed: () => cubit.signInWithGoogle(),
                           ),
                           const AppSizedBox(height: 16),
                         ],

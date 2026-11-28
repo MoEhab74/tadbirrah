@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
+import 'package:tadbirrah/core/functions/animated_snack_bar.dart';
+import 'package:tadbirrah/core/routing/app_routes.dart';
 import 'package:tadbirrah/core/widgets/app_buttom.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
 import 'package:tadbirrah/features/household_setup/presentation/manager/cubit/household_setup_cubit.dart';
@@ -20,7 +23,6 @@ class HouseholdView extends StatefulWidget {
 class _HouseholdViewState extends State<HouseholdView> {
   final _nameController = TextEditingController();
 
-  // Temporary UI preview options — will be loaded from Supabase via repo in the next step
   static const Map<String, String> _previewCategories = {
     'طواجن': 'طواجن وصواني فرن',
     'فراخ': 'فراخ ودواجن',
@@ -30,11 +32,11 @@ class _HouseholdViewState extends State<HouseholdView> {
     'لحوم': 'لحوم',
   };
 
-  static const Map<String, String> _previewDislikedIngredients = {
-    'eggplant': 'باذنجان',
-    'okra': 'بامية',
-    'liver': 'كبدة',
-  };
+  @override
+  void initState() {
+    super.initState();
+    context.read<HouseholdSetupCubit>().getPreviewDislikedIngredients();
+  }
 
   @override
   void dispose() {
@@ -46,9 +48,26 @@ class _HouseholdViewState extends State<HouseholdView> {
   Widget build(BuildContext context) {
     final cubit = context.read<HouseholdSetupCubit>();
 
-    return GestureDetector(
-      onTap: () => FocusScope.of(context).unfocus(),
-      child: Scaffold(
+    return BlocListener<HouseholdSetupCubit, HouseholdSetupState>(
+      listenWhen: (previous, current) => previous.status != current.status,
+      listener: (context, state) {
+        if (state.status == HouseholdSetupStatus.success) {
+          AppSnackBar.showSuccess(
+            context,
+            message: 'تم حفظ ملف البيت بنجاح! أهلاً بيكم في تدبيرة',
+          );
+          context.go(AppRoutes.home);
+        } else if (state.status == HouseholdSetupStatus.failure &&
+            state.errorMessage != null) {
+          AppSnackBar.showError(
+            context,
+            message: state.errorMessage!,
+          );
+        }
+      },
+      child: GestureDetector(
+        onTap: () => FocusScope.of(context).unfocus(),
+        child: Scaffold(
         body: SafeArea(
           child: SingleChildScrollView(
             padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
@@ -97,13 +116,31 @@ class _HouseholdViewState extends State<HouseholdView> {
                   },
                 ),
                 const AppSizedBox(height: 20),
-                BlocSelector<HouseholdSetupCubit, HouseholdSetupState,
-                    Set<String>>(
-                  selector: (state) => state.dislikedIngredientIds,
-                  builder: (context, dislikedIds) {
+                BlocBuilder<HouseholdSetupCubit, HouseholdSetupState>(
+                  buildWhen: (previous, current) =>
+                      previous.dislikedIngredientIds !=
+                          current.dislikedIngredientIds ||
+                      previous.previewDislikedIngredients !=
+                          current.previewDislikedIngredients ||
+                      previous.isLoadingIngredients !=
+                          current.isLoadingIngredients,
+                  builder: (context, state) {
+                    if (state.isLoadingIngredients &&
+                        state.previewDislikedIngredients.isEmpty) {
+                      return const Center(
+                        child: Padding(
+                          padding: EdgeInsets.symmetric(vertical: 12),
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        ),
+                      );
+                    }
+                    final ingredientsMap = {
+                      for (final ingredient in state.previewDislikedIngredients)
+                        ingredient.id: ingredient.nameAr,
+                    };
                     return DislikedIngredientsSection(
-                      ingredients: _previewDislikedIngredients,
-                      selectedIds: dislikedIds,
+                      ingredients: ingredientsMap,
+                      selectedIds: state.dislikedIngredientIds,
                       onIngredientToggled: cubit.toggleDislikedIngredient,
                       onAddMoreTap: () {
                         // TODO: Open searchable ingredients bottom sheet from Supabase
@@ -112,10 +149,15 @@ class _HouseholdViewState extends State<HouseholdView> {
                   },
                 ),
                 const AppSizedBox(height: 28),
-                AppButton(
-                  text: 'حفظ ملف البيت وابدأ الاقتراحات',
-                  onPressed: () {
-                    // TODO: Save household profile via HouseholdSetupCubit
+                BlocSelector<HouseholdSetupCubit, HouseholdSetupState, bool>(
+                  selector: (state) =>
+                      state.status == HouseholdSetupStatus.loading,
+                  builder: (context, isLoading) {
+                    return AppButton(
+                      text: 'حفظ ملف البيت وابدأ الاقتراحات',
+                      isLoading: isLoading,
+                      onPressed: cubit.completeHouseholdSetup,
+                    );
                   },
                 ),
                 const AppSizedBox(height: 16),
@@ -123,6 +165,7 @@ class _HouseholdViewState extends State<HouseholdView> {
             ),
           ),
         ),
+      ),
       ),
     );
   }

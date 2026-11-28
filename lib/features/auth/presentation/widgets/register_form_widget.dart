@@ -34,13 +34,13 @@ class _RegisterFormWidgetState extends State<RegisterFormWidget> {
   }
 
   void _onSubmit() {
-    // if (_formKey.currentState?.validate() ?? false) {
-    //   context.read<AuthCubit>().signUp(
-    //         familyName: _nameController.text.trim(),
-    //         email: _emailController.text.trim(),
-    //         password: _passwordController.text,
-    //       );
-    // }
+    if (_formKey.currentState?.validate() ?? false) {
+      context.read<AuthCubit>().signUp(
+            familyName: _nameController.text.trim(),
+            email: _emailController.text.trim(),
+            password: _passwordController.text,
+          );
+    }
   }
 
   @override

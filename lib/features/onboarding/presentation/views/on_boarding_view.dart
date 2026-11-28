@@ -4,6 +4,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:tadbirrah/core/routing/app_routes.dart';
+import 'package:tadbirrah/core/services/get_it_service.dart';
+import 'package:tadbirrah/core/services/onboarding_service.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_radius.dart';
 import 'package:tadbirrah/core/theme/styles/app_shadows.dart';
@@ -275,8 +277,13 @@ class _OnBoardingViewState extends State<OnBoardingView>
                                     boxShadow: AppShadows.floating,
                                   ),
                                   child: AppButton(
-                                    onPressed: () {
-                                      context.pushReplacement(AppRoutes.auth);
+                                    onPressed: () async {
+                                      // Mark onboarding as completed and navigate to the auth screen
+                                      await getIt<OnboardingService>()
+                                          .markOnboardingComplete();
+                                      if (context.mounted) {
+                                        context.go(AppRoutes.auth);
+                                      }
                                     },
                                     text: 'ابدأ دلوقتي',
                                     icon: HugeIcons.strokeRoundedCookingPot,

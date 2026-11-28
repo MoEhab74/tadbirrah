@@ -3,13 +3,18 @@ import 'package:google_sign_in/google_sign_in.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:tadbirrah/core/api/api_endpoints.dart';
 import 'package:tadbirrah/core/errors/errors/error_model.dart';
+import 'package:tadbirrah/core/services/household_setup_service.dart';
 import 'package:tadbirrah/features/auth/data/models/auth_user_model.dart';
 import 'package:tadbirrah/features/auth/data/repos/auth_repo.dart';
 
 class AuthRepoImpl implements AuthRepo {
   final SupabaseClient supabaseClient;
+  final HouseholdSetupService householdSetupService;
 
-  AuthRepoImpl({required this.supabaseClient});
+  AuthRepoImpl({
+    required this.supabaseClient,
+    required this.householdSetupService,
+  });
 
   @override
   Future<Either<ErrorModel, AuthUserModel>> login({
@@ -28,8 +33,13 @@ class AuthRepoImpl implements AuthRepo {
           ErrorModel(errorMessage: 'تعذر تسجيل الدخول، حاول مرة أخرى.'),
         );
       }
-
-      return Right(AuthUserModel.fromSupabaseUser(user));
+      final isSetupCompleted = await _syncHouseholdSetupStatus(user.id);
+      return Right(
+        AuthUserModel.fromSupabaseUser(
+          user,
+          isHouseholdSetupCompleted: isSetupCompleted,
+        ),
+      );
     } on AuthException catch (e) {
       return Left(
         ErrorModel(
@@ -64,8 +74,13 @@ class AuthRepoImpl implements AuthRepo {
           ErrorModel(errorMessage: 'تعذر إنشاء الحساب، حاول مرة أخرى.'),
         );
       }
-
-      return Right(AuthUserModel.fromSupabaseUser(user));
+      await householdSetupService.clearHouseholdSetupScreenSeen();
+      return Right(
+        AuthUserModel.fromSupabaseUser(
+          user,
+          isHouseholdSetupCompleted: false,
+        ),
+      );
     } on AuthException catch (e) {
       return Left(
         ErrorModel(
@@ -81,7 +96,6 @@ class AuthRepoImpl implements AuthRepo {
     }
   }
 
-  @override
   @override
   Future<Either<ErrorModel, AuthUserModel>> signInWithGoogle() async {
     try {
@@ -126,7 +140,13 @@ class AuthRepoImpl implements AuthRepo {
         );
       }
 
-      return Right(AuthUserModel.fromSupabaseUser(user));
+      final isSetupCompleted = await _syncHouseholdSetupStatus(user.id);
+      return Right(
+        AuthUserModel.fromSupabaseUser(
+          user,
+          isHouseholdSetupCompleted: isSetupCompleted,
+        ),
+      );
     } on AuthException catch (e) {
       return Left(
         ErrorModel(
@@ -138,6 +158,26 @@ class AuthRepoImpl implements AuthRepo {
       return const Left(
         ErrorModel(errorMessage: 'حدث خطأ أثناء تسجيل الدخول عبر Google.'),
       );
+    }
+  }
+
+  Future<bool> _syncHouseholdSetupStatus(String userId) async {
+    try {
+      final data = await supabaseClient
+          .from('households')
+          .select('onboarding_completed')
+          .eq('id', userId)
+          .maybeSingle();
+
+      final isCompleted = (data?['onboarding_completed'] as bool?) ?? false;
+      if (isCompleted) {
+        await householdSetupService.setHouseholdSetupScreenSeen();
+      } else {
+        await householdSetupService.clearHouseholdSetupScreenSeen();
+      }
+      return isCompleted;
+    } catch (_) {
+      return await householdSetupService.isHouseholdSetupScreenSeen();
     }
   }
 

@@ -20,64 +20,68 @@ class AppRouter {
   static final GlobalKey<NavigatorState> rootNavigatorKey =
       GlobalKey<NavigatorState>(debugLabel: 'root');
 
-  static final GoRouter router = GoRouter(
-    navigatorKey: rootNavigatorKey,
-    initialLocation: AppRoutes.onboarding,
-    debugLogDiagnostics: true,
-    routes: [
-      GoRoute(
-        path: '/',
-        redirect: (context, state) => AppRoutes.home,
-      ),
-      GoRoute(
-        path: AppRoutes.onboarding,
-        builder: (context, state) => const OnBoardingView(),
-      ),
-      GoRoute(
-        path: AppRoutes.auth,
-        builder: (context, state) => BlocProvider(
-          create: (context) => getIt<AuthCubit>(),
-          child: const AuthView(),
+  static late final GoRouter router;
+
+  static void init(String initialLocation) {
+    router = GoRouter(
+      navigatorKey: rootNavigatorKey,
+      initialLocation: initialLocation,
+      debugLogDiagnostics: true,
+      routes: [
+        GoRoute(
+          path: '/',
+          redirect: (context, state) => AppRoutes.home,
         ),
-      ),
-      GoRoute(
-        path: AppRoutes.householdSetup,
-        builder: (context, state) => BlocProvider(
-          create: (context) => getIt<HouseholdSetupCubit>(),
-          child: const HouseholdView(),
+        GoRoute(
+          path: AppRoutes.onboarding,
+          builder: (context, state) => const OnBoardingView(),
         ),
-      ),
-      StatefulShellRoute.indexedStack(
-        builder: (context, state, navigationShell) {
-          return MainShellRoute(navigationShell: navigationShell);
-        },
-        branches: [
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: AppRoutes.home,
-                builder: (context, state) => const HomeView(),
-              ),
-            ],
+        GoRoute(
+          path: AppRoutes.auth,
+          builder: (context, state) => BlocProvider(
+            create: (context) => getIt<AuthCubit>(),
+            child: const AuthView(),
           ),
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: AppRoutes.search,
-                builder: (context, state) => const SearchView(),
-              ),
-            ],
+        ),
+        GoRoute(
+          path: AppRoutes.householdSetup,
+          builder: (context, state) => BlocProvider(
+            create: (context) => getIt<HouseholdSetupCubit>(),
+            child: const HouseholdView(),
           ),
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: AppRoutes.profile,
-                builder: (context, state) => const ProfileView(),
-              ),
-            ],
-          ),
-        ],
-      ),
-    ],
-  );
+        ),
+        StatefulShellRoute.indexedStack(
+          builder: (context, state, navigationShell) {
+            return MainShellRoute(navigationShell: navigationShell);
+          },
+          branches: [
+            StatefulShellBranch(
+              routes: [
+                GoRoute(
+                  path: AppRoutes.home,
+                  builder: (context, state) => const HomeView(),
+                ),
+              ],
+            ),
+            StatefulShellBranch(
+              routes: [
+                GoRoute(
+                  path: AppRoutes.search,
+                  builder: (context, state) => const SearchView(),
+                ),
+              ],
+            ),
+            StatefulShellBranch(
+              routes: [
+                GoRoute(
+                  path: AppRoutes.profile,
+                  builder: (context, state) => const ProfileView(),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ],
+    );
+  }
 }

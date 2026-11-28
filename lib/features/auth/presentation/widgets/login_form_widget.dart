@@ -31,14 +31,12 @@ class _LoginFormWidgetState extends State<LoginFormWidget> {
   }
 
   void _onSubmit() {
-    // Temporarily just for ui
-    context.push(AppRoutes.householdSetup);
-    // if (_formKey.currentState?.validate() ?? false) {
-    //   context.read<AuthCubit>().login(
-    //         email: _emailController.text.trim(),
-    //         password: _passwordController.text,
-    //       );
-    // }
+    if (_formKey.currentState?.validate() ?? false) {
+      context.read<AuthCubit>().login(
+            email: _emailController.text.trim(),
+            password: _passwordController.text,
+          );
+    }
   }
 
   @override
