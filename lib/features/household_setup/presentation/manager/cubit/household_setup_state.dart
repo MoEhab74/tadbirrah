@@ -8,6 +8,7 @@ class HouseholdSetupState {
   final int? selectedBudget;
   final Set<String> selectedCategories;
   final Set<String> dislikedIngredientIds;
+  final List<IngredientModel> allIngredients;
   final List<IngredientModel> previewDislikedIngredients;
   final bool isLoadingIngredients;
   final HouseholdSetupStatus status;
@@ -19,11 +20,23 @@ class HouseholdSetupState {
     this.selectedBudget,
     this.selectedCategories = const {},
     this.dislikedIngredientIds = const {},
+    this.allIngredients = const [],
     this.previewDislikedIngredients = const [],
     this.isLoadingIngredients = false,
     this.status = HouseholdSetupStatus.initial,
     this.errorMessage,
   });
+
+  /// Preview chips plus any extra ingredients selected from the bottom sheet.
+  List<IngredientModel> get displayedDislikedIngredients {
+    final previewIds = previewDislikedIngredients.map((e) => e.id).toSet();
+    final extraSelected = allIngredients.where(
+      (item) =>
+          dislikedIngredientIds.contains(item.id) &&
+          !previewIds.contains(item.id),
+    );
+    return [...previewDislikedIngredients, ...extraSelected];
+  }
 
   int get completedSteps {
     int steps = 0;
@@ -41,6 +54,7 @@ class HouseholdSetupState {
     int? selectedBudget,
     Set<String>? selectedCategories,
     Set<String>? dislikedIngredientIds,
+    List<IngredientModel>? allIngredients,
     List<IngredientModel>? previewDislikedIngredients,
     bool? isLoadingIngredients,
     HouseholdSetupStatus? status,
@@ -53,6 +67,7 @@ class HouseholdSetupState {
       selectedCategories: selectedCategories ?? this.selectedCategories,
       dislikedIngredientIds:
           dislikedIngredientIds ?? this.dislikedIngredientIds,
+      allIngredients: allIngredients ?? this.allIngredients,
       previewDislikedIngredients:
           previewDislikedIngredients ?? this.previewDislikedIngredients,
       isLoadingIngredients: isLoadingIngredients ?? this.isLoadingIngredients,

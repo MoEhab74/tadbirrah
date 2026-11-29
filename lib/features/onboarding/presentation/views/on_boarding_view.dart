@@ -282,6 +282,7 @@ class _OnBoardingViewState extends State<OnBoardingView>
                                       await getIt<OnboardingService>()
                                           .markOnboardingComplete();
                                       if (context.mounted) {
+                                        debugPrint('Onboarding completed. Navigating to Auth screen.');
                                         context.go(AppRoutes.auth);
                                       }
                                     },

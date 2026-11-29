@@ -10,6 +10,7 @@ import 'package:tadbirrah/features/household_setup/presentation/manager/cubit/ho
 import 'package:tadbirrah/features/household_setup/presentation/widgets/daily_budget_card.dart';
 import 'package:tadbirrah/features/household_setup/presentation/widgets/disliked_ingredients_section.dart';
 import 'package:tadbirrah/features/household_setup/presentation/widgets/family_info_card.dart';
+import 'package:tadbirrah/features/household_setup/presentation/widgets/ingredients_search_bottom_sheet.dart';
 import 'package:tadbirrah/features/household_setup/presentation/widgets/preferred_categories_section.dart';
 import 'package:tadbirrah/features/household_setup/presentation/widgets/setup_progress_header.dart';
 
@@ -35,7 +36,7 @@ class _HouseholdViewState extends State<HouseholdView> {
   @override
   void initState() {
     super.initState();
-    context.read<HouseholdSetupCubit>().getPreviewDislikedIngredients();
+    context.read<HouseholdSetupCubit>().loadIngredients();
   }
 
   @override
@@ -56,6 +57,7 @@ class _HouseholdViewState extends State<HouseholdView> {
             context,
             message: 'تم حفظ ملف البيت بنجاح! أهلاً بيكم في تدبيرة',
           );
+          debugPrint('Household setup completed. Navigating to Home screen.');
           context.go(AppRoutes.home);
         } else if (state.status == HouseholdSetupStatus.failure &&
             state.errorMessage != null) {
@@ -127,6 +129,7 @@ class _HouseholdViewState extends State<HouseholdView> {
                   builder: (context, state) {
                     if (state.isLoadingIngredients &&
                         state.previewDislikedIngredients.isEmpty) {
+                      debugPrint('Loading disliked ingredients...');
                       return const Center(
                         child: Padding(
                           padding: EdgeInsets.symmetric(vertical: 12),
@@ -135,16 +138,16 @@ class _HouseholdViewState extends State<HouseholdView> {
                       );
                     }
                     final ingredientsMap = {
-                      for (final ingredient in state.previewDislikedIngredients)
+                      for (final ingredient
+                          in state.displayedDislikedIngredients)
                         ingredient.id: ingredient.nameAr,
                     };
                     return DislikedIngredientsSection(
                       ingredients: ingredientsMap,
                       selectedIds: state.dislikedIngredientIds,
                       onIngredientToggled: cubit.toggleDislikedIngredient,
-                      onAddMoreTap: () {
-                        // TODO: Open searchable ingredients bottom sheet from Supabase
-                      },
+                      onAddMoreTap: () =>
+                          IngredientsSearchBottomSheet.show(context),
                     );
                   },
                 ),

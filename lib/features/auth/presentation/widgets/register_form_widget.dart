@@ -35,11 +35,13 @@ class _RegisterFormWidgetState extends State<RegisterFormWidget> {
 
   void _onSubmit() {
     if (_formKey.currentState?.validate() ?? false) {
+      debugPrint('Registering new user...');
       context.read<AuthCubit>().signUp(
             familyName: _nameController.text.trim(),
             email: _emailController.text.trim(),
             password: _passwordController.text,
           );
+      debugPrint('User has registered successfully. Navigating to Household Setup screen.');
     }
   }
 

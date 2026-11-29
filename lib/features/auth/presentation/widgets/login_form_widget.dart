@@ -30,10 +30,12 @@ class _LoginFormWidgetState extends State<LoginFormWidget> {
 
   void _onSubmit() {
     if (_formKey.currentState?.validate() ?? false) {
+      debugPrint('Logging in...');
       context.read<AuthCubit>().login(
             email: _emailController.text.trim(),
             password: _passwordController.text,
           );
+      debugPrint('User has marked as logged in. Navigating to Household Setup screen.');
     }
   }
 

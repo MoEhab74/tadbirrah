@@ -14,16 +14,20 @@ class HouseholdSetupCubit extends Cubit<HouseholdSetupState> {
     required this.householdRepo,
   }) : super(const HouseholdSetupState());
 
-  Future<void> getPreviewDislikedIngredients({int limit = 5}) async {
+  Future<void> loadIngredients({int previewLimit = 5}) async {
+    if (state.allIngredients.isNotEmpty) return;
     emit(state.copyWith(isLoadingIngredients: true));
-    final result =
-        await householdRepo.getPreviewDislikedIngredients(limit: limit);
+    final result = await householdRepo.getAllIngredients();
     result.fold(
       (error) => emit(state.copyWith(isLoadingIngredients: false)),
-      (ingredients) => emit(state.copyWith(
-        previewDislikedIngredients: ingredients,
-        isLoadingIngredients: false,
-      )),
+      (ingredients) {
+        final shuffled = List<IngredientModel>.of(ingredients)..shuffle();
+        emit(state.copyWith(
+          allIngredients: ingredients,
+          previewDislikedIngredients: shuffled.take(previewLimit).toList(),
+          isLoadingIngredients: false,
+        ));
+      },
     );
   }
 

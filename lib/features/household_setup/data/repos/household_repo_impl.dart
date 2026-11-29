@@ -11,17 +11,18 @@ class HouseholdRepoImpl implements HouseholdRepo {
   HouseholdRepoImpl({required this.supabaseClient});
 
   @override
-  Future<Either<ErrorModel, List<IngredientModel>>>
-      getPreviewDislikedIngredients({int limit = 5}) async {
+  Future<Either<ErrorModel, List<IngredientModel>>> getAllIngredients() async {
     try {
-      final response = await supabaseClient.from('ingredients').select();
+      final response = await supabaseClient
+          .from('ingredients')
+          .select()
+          .order('name_ar', ascending: true);
 
       final ingredients = (response as List<dynamic>)
           .map((json) => IngredientModel.fromJson(json as Map<String, dynamic>))
-          .toList()
-        ..shuffle();
+          .toList();
 
-      return Right(ingredients.take(limit).toList());
+      return Right(ingredients);
     } on PostgrestException catch (e) {
       return Left(
         ErrorModel(
