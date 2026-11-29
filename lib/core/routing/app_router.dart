@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:tadbirrah/core/services/get_it_service.dart';
+import 'package:tadbirrah/core/shared/household/cubit/household_cubit.dart';
 import 'package:tadbirrah/features/auth/presentation/manager/cubit/auth_cubit.dart';
 import 'package:tadbirrah/features/auth/presentation/views/auth_view.dart';
 import 'package:tadbirrah/features/family/presentation/views/family_view.dart';
@@ -53,7 +54,10 @@ class AppRouter {
         ),
         StatefulShellRoute.indexedStack(
           builder: (context, state, navigationShell) {
-            return MainShellRoute(navigationShell: navigationShell);
+            return BlocProvider(
+              create: (context) => getIt<HouseholdCubit>()..loadHousehold(),
+              child: MainShellRoute(navigationShell: navigationShell),
+            );
           },
           branches: [
             StatefulShellBranch(

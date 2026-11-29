@@ -6,7 +6,7 @@ import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
 import 'package:tadbirrah/core/widgets/app_buttom.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
 import 'package:tadbirrah/core/widgets/app_text_field_widget.dart';
-import 'package:tadbirrah/features/household_setup/data/models/ingredient_model.dart';
+import 'package:tadbirrah/core/shared/household/data/models/ingredient_model.dart';
 import 'package:tadbirrah/features/household_setup/presentation/manager/cubit/household_setup_cubit.dart';
 
 class IngredientsSearchBottomSheet extends StatefulWidget {

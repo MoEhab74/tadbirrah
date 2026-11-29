@@ -8,8 +8,9 @@ import 'package:tadbirrah/core/services/household_setup_service.dart';
 import 'package:tadbirrah/features/auth/data/repos/auth_repo.dart';
 import 'package:tadbirrah/features/auth/data/repos/auth_repo_impl.dart';
 import 'package:tadbirrah/features/auth/presentation/manager/cubit/auth_cubit.dart';
-import 'package:tadbirrah/features/household_setup/data/repos/household_repo.dart';
-import 'package:tadbirrah/features/household_setup/data/repos/household_repo_impl.dart';
+import 'package:tadbirrah/core/shared/household/cubit/household_cubit.dart';
+import 'package:tadbirrah/core/shared/household/data/repos/household_repo.dart';
+import 'package:tadbirrah/core/shared/household/data/repos/household_repo_impl.dart';
 import 'package:tadbirrah/features/household_setup/presentation/manager/cubit/household_setup_cubit.dart';
 
 import '../api/api_consumer.dart';
@@ -103,11 +104,16 @@ Future<void> setupGetIt() async {
     () => AuthCubit(getIt<AuthRepo>()),
   );
 
-  // Household Setup
+  // Shared Household
   getIt.registerLazySingleton<HouseholdRepo>(
     () => HouseholdRepoImpl(supabaseClient: getIt<SupabaseClient>()),
   );
 
+  getIt.registerFactory<HouseholdCubit>(
+    () => HouseholdCubit(householdRepo: getIt<HouseholdRepo>()),
+  );
+
+  // Household Setup
   getIt.registerFactory<HouseholdSetupCubit>(
     () => HouseholdSetupCubit(
       householdSetupService: getIt<HouseholdSetupService>(),

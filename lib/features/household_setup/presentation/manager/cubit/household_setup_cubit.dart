@@ -1,7 +1,7 @@
 import 'package:bloc/bloc.dart';
 import 'package:tadbirrah/core/services/household_setup_service.dart';
-import 'package:tadbirrah/features/household_setup/data/models/ingredient_model.dart';
-import 'package:tadbirrah/features/household_setup/data/repos/household_repo.dart';
+import 'package:tadbirrah/core/shared/household/data/models/ingredient_model.dart';
+import 'package:tadbirrah/core/shared/household/data/repos/household_repo.dart';
 
 part 'household_setup_state.dart';
 
