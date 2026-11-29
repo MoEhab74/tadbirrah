@@ -2,6 +2,9 @@ class AppRoutes {
   AppRoutes._();
 
   static const String home = '/home';
+  static const String kitchen = '/kitchen';
+  static const String favorites = '/favorites';
+  static const String family = '/family';
   static const String search = '/search';
   static const String profile = '/profile';
   static const String onboarding = '/onboarding';

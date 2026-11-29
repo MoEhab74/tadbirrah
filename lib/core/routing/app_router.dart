@@ -5,12 +5,13 @@ import 'package:go_router/go_router.dart';
 import 'package:tadbirrah/core/services/get_it_service.dart';
 import 'package:tadbirrah/features/auth/presentation/manager/cubit/auth_cubit.dart';
 import 'package:tadbirrah/features/auth/presentation/views/auth_view.dart';
+import 'package:tadbirrah/features/family/presentation/views/family_view.dart';
+import 'package:tadbirrah/features/favorites/presentation/views/favorites_view.dart';
 import 'package:tadbirrah/features/household_setup/presentation/manager/cubit/household_setup_cubit.dart';
 import 'package:tadbirrah/features/household_setup/presentation/views/household_view.dart';
+import 'package:tadbirrah/features/kitchen/presentation/views/kitchen_view.dart';
 import 'package:tadbirrah/features/onboarding/presentation/views/on_boarding_view.dart';
 import '../../features/home/presentation/views/home_view.dart';
-import '../../features/home/presentation/views/profile_view.dart';
-import '../../features/home/presentation/views/search_view.dart';
 import 'app_routes.dart';
 import 'main_shell_route.dart';
 
@@ -66,16 +67,24 @@ class AppRouter {
             StatefulShellBranch(
               routes: [
                 GoRoute(
-                  path: AppRoutes.search,
-                  builder: (context, state) => const SearchView(),
+                  path: AppRoutes.kitchen,
+                  builder: (context, state) => const KitchenView(),
                 ),
               ],
             ),
             StatefulShellBranch(
               routes: [
                 GoRoute(
-                  path: AppRoutes.profile,
-                  builder: (context, state) => const ProfileView(),
+                  path: AppRoutes.favorites,
+                  builder: (context, state) => const FavoritesView(),
+                ),
+              ],
+            ),
+            StatefulShellBranch(
+              routes: [
+                GoRoute(
+                  path: AppRoutes.family,
+                  builder: (context, state) => const FamilyView(),
                 ),
               ],
             ),

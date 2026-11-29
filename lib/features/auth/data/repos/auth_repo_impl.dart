@@ -1,4 +1,5 @@
 import 'package:dartz/dartz.dart';
+import 'package:flutter/foundation.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:tadbirrah/core/api/api_endpoints.dart';
@@ -154,7 +155,8 @@ class AuthRepoImpl implements AuthRepo {
           errorMessage: _mapAuthErrorMessage(e.message),
         ),
       );
-    } catch (e) {
+    } catch (e, stackTrace) {
+      debugPrint('Google Sign-In error: $e\n$stackTrace');
       return const Left(
         ErrorModel(errorMessage: 'حدث خطأ أثناء تسجيل الدخول عبر Google.'),
       );
