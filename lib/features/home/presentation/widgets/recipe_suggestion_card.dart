@@ -138,13 +138,17 @@ class RecipeSuggestionCard extends StatelessWidget {
                               shape: BoxShape.circle,
                             ),
                             child: Center(
-                              child: HugeIcon(
-                                icon: HugeIcons.strokeRoundedFavourite,
-                                size: 18.sp,
-                                color: isFavorite
-                                    ? AppColors.error
-                                    : AppColors.onSurface,
-                              ),
+                              child: isFavorite
+                                  ? Icon(
+                                      Icons.favorite_rounded,
+                                      size: 18.sp,
+                                      color: AppColors.error,
+                                    )
+                                  : HugeIcon(
+                                      icon: HugeIcons.strokeRoundedFavourite,
+                                      size: 18.sp,
+                                      color: AppColors.onSurface,
+                                    ),
                             ),
                           ),
                         ),
@@ -204,7 +208,7 @@ class RecipeSuggestionCard extends StatelessWidget {
                   const AppSizedBox(height: 12),
                   AppButton(
                     text: 'شوفي الطريقة والمقادير',
-                    height: 44.h,
+                    height: 52.h,
                     icon: HugeIcons.strokeRoundedChefHat,
                     onPressed: onViewRecipeTap,
                   ),

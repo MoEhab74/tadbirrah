@@ -2,12 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+import 'package:tadbirrah/core/functions/animated_snack_bar.dart';
 import 'package:tadbirrah/core/routing/app_routes.dart';
-import 'package:tadbirrah/core/shared/household/cubit/household_cubit.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
 import 'package:tadbirrah/core/widgets/family_top_bar.dart';
+import 'package:tadbirrah/features/home/data/models/recommended_recipe_model.dart';
+import 'package:tadbirrah/features/home/presentation/manager/cubit/home_cubit.dart';
+import 'package:tadbirrah/features/home/presentation/widgets/edit_budget_bottom_sheet.dart';
 import 'package:tadbirrah/features/home/presentation/widgets/home_budget_card.dart';
 import 'package:tadbirrah/features/home/presentation/widgets/home_kitchen_preview_card.dart';
 import 'package:tadbirrah/features/home/presentation/widgets/home_quick_actions_row.dart';
@@ -19,100 +22,143 @@ class HomeView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final household = context.watch<HouseholdCubit>().state.household;
-    final familyName = household?.name ?? 'بيتنا';
-    final dailyBudget = household?.dailyBudget.round() ?? 150;
-    final familySize = household?.familySize ?? 4;
+    final cubit = context.read<HomeCubit>();
 
     return Scaffold(
       body: SafeArea(
         bottom: false,
-        child: SingleChildScrollView(
-          padding: EdgeInsetsDirectional.only(top: 14.h, bottom: 120.h),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              // 1. Shared Top Bar + Budget Card
-              Padding(
-                padding: EdgeInsetsDirectional.symmetric(horizontal: 16.w),
+        child: BlocConsumer<HomeCubit, HomeState>(
+          listenWhen: (prev, curr) =>
+              curr.errorMessage != null &&
+              prev.errorMessage != curr.errorMessage,
+          listener: (context, state) {
+            if (state.errorMessage != null) {
+              AppSnackBar.showError(context, message: state.errorMessage!);
+            }
+          },
+          builder: (context, state) {
+            final suggestions = state.visibleSuggestions;
+
+            return RefreshIndicator(
+              onRefresh: cubit.loadHomeData,
+              child: SingleChildScrollView(
+                physics: const AlwaysScrollableScrollPhysics(),
+                padding: EdgeInsetsDirectional.only(top: 14.h, bottom: 120.h),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    FamilyTopBar(familyName: familyName),
-                    const AppSizedBox(height: 16),
-                    HomeBudgetCard(
-                      dailyBudget: dailyBudget,
-                      familySize: familySize,
-                      onEditBudgetTap: () {},
-                    ),
-                    const AppSizedBox(height: 20),
-
-                    // 2. Today's Suggestions Header
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          'اقتراحات النهارده',
-                          style: AppTextStyles.semiBold20.copyWith(
-                            color: AppColors.onSurface,
-                          ),
-                        ),
-                        Container(
-                          padding: EdgeInsetsDirectional.symmetric(
-                            horizontal: 10.w,
-                            vertical: 5.h,
-                          ),
-                          decoration: BoxDecoration(
-                            color: AppColors.tertiaryFixed.withValues(alpha: 0.7),
-                            borderRadius: BorderRadius.circular(100.r),
-                          ),
-                          child: Text(
-                            '3 وصفات متاحة',
-                            style: AppTextStyles.semiBold12.copyWith(
-                              color: AppColors.onTertiaryFixedVariant,
+                    // 1. Shared Top Bar + Budget Card + Header
+                    Padding(
+                      padding: EdgeInsetsDirectional.symmetric(horizontal: 16.w),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          FamilyTopBar(familyName: state.familyName),
+                          const AppSizedBox(height: 16),
+                          HomeBudgetCard(
+                            dailyBudget: state.effectiveBudget,
+                            familySize: state.familySize,
+                            onEditBudgetTap: () => EditBudgetBottomSheet.show(
+                              context,
+                              currentBudget: state.effectiveBudget,
+                              onBudgetSelected: cubit.updateDailyBudget,
                             ),
                           ),
+                          const AppSizedBox(height: 20),
+
+                          // 2. Today's Suggestions Header
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text(
+                                'اقتراحات النهارده',
+                                style: AppTextStyles.semiBold20.copyWith(
+                                  color: AppColors.onSurface,
+                                ),
+                              ),
+                              Container(
+                                padding: EdgeInsetsDirectional.symmetric(
+                                  horizontal: 10.w,
+                                  vertical: 5.h,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: AppColors.tertiaryFixed
+                                      .withValues(alpha: 0.7),
+                                  borderRadius: BorderRadius.circular(100.r),
+                                ),
+                                child: Text(
+                                  '${state.recommendedRecipes.length} وصفة مناسبة',
+                                  style: AppTextStyles.semiBold12.copyWith(
+                                    color: AppColors.onTertiaryFixedVariant,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                    const AppSizedBox(height: 12),
+
+                    // 3. Horizontal Recipe Suggestions Carousel
+                    if (state.status == HomeStatus.loading &&
+                        suggestions.isEmpty)
+                      SizedBox(
+                        height: 290.h,
+                        child: const Center(child: CircularProgressIndicator()),
+                      )
+                    else if (suggestions.isEmpty)
+                      Padding(
+                        padding: EdgeInsetsDirectional.symmetric(
+                          horizontal: 20.w,
+                          vertical: 32.h,
                         ),
-                      ],
+                        child: Text(
+                          'مفيش وصفات متاحة حالياً، جربي تزودي الميزانية أو تسحبي لتحت للتحديث.',
+                          textAlign: TextAlign.center,
+                          style: AppTextStyles.semiBold14.copyWith(
+                            color: AppColors.onSurfaceVariant,
+                          ),
+                        ),
+                      )
+                    else
+                      _RecipesCarousel(
+                        suggestions: suggestions,
+                        favoriteIds: state.favoriteRecipeIds,
+                        onFavoriteTap: cubit.toggleFavorite,
+                      ),
+                    const AppSizedBox(height: 16),
+
+                    // 4. Shuffle Suggestions + Kitchen Preview + Quick Actions
+                    Padding(
+                      padding: EdgeInsetsDirectional.symmetric(horizontal: 16.w),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          RefreshSuggestionsCard(
+                            onTap: cubit.shuffleSuggestions,
+                          ),
+                          const AppSizedBox(height: 16),
+                          HomeKitchenPreviewCard(
+                            totalPantryItems: state.pantryItems.length,
+                            previewItems: state.previewPantryLabels,
+                            onOpenKitchenTap: () =>
+                                context.go(AppRoutes.kitchen),
+                          ),
+                          const AppSizedBox(height: 16),
+                          HomeQuickActionsRow(
+                            totalRecipesCount: state.allRecipes.length,
+                            onAllRecipesTap: () {},
+                            onFamilyVotingTap: () {},
+                          ),
+                        ],
+                      ),
                     ),
                   ],
                 ),
               ),
-              const AppSizedBox(height: 12),
-
-              // 3. Horizontal Recipe Suggestions Carousel
-              const _RecipesCarousel(),
-              const AppSizedBox(height: 16),
-
-              // 4. Shuffle Suggestions + Kitchen Preview + Quick Actions
-              Padding(
-                padding: EdgeInsetsDirectional.symmetric(horizontal: 16.w),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    RefreshSuggestionsCard(onTap: () {}),
-                    const AppSizedBox(height: 16),
-                    HomeKitchenPreviewCard(
-                      totalPantryItems: 8,
-                      previewItems: const [
-                        'طماطم (2 كجم)',
-                        'فراخ (1.5 كجم)',
-                        'أرز مصري (1 كجم)',
-                        'بطاطس (2 كجم)',
-                      ],
-                      onOpenKitchenTap: () => context.go(AppRoutes.kitchen),
-                    ),
-                    const AppSizedBox(height: 16),
-                    HomeQuickActionsRow(
-                      totalRecipesCount: 36,
-                      onAllRecipesTap: () {},
-                      onFamilyVotingTap: () {},
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
+            );
+          },
         ),
       ),
     );
@@ -120,7 +166,15 @@ class HomeView extends StatelessWidget {
 }
 
 class _RecipesCarousel extends StatefulWidget {
-  const _RecipesCarousel();
+  const _RecipesCarousel({
+    required this.suggestions,
+    required this.favoriteIds,
+    required this.onFavoriteTap,
+  });
+
+  final List<RecommendedRecipeModel> suggestions;
+  final Set<String> favoriteIds;
+  final ValueChanged<String> onFavoriteTap;
 
   @override
   State<_RecipesCarousel> createState() => _RecipesCarouselState();
@@ -141,18 +195,24 @@ class _RecipesCarouselState extends State<_RecipesCarousel> {
       height: 312.h,
       child: PageView.builder(
         controller: _pageController,
-        itemCount: 3,
+        itemCount: widget.suggestions.length,
         itemBuilder: (context, index) {
+          final item = widget.suggestions[index];
+          final recipe = item.recipe;
+          final isFav = widget.favoriteIds.contains(recipe.id);
+
           return AnimatedBuilder(
             animation: _pageController,
             child: RecipeSuggestionCard(
-              title: 'صينية بطاطس بالفراخ بالفرن',
-              matchPercent: 90,
-              totalMinutes: 45,
-              availableCount: 6,
-              totalIngredientsCount: 7,
-              missingCostEgp: 85,
-              onFavoriteTap: () {},
+              title: recipe.nameAr,
+              matchPercent: item.matchPercent,
+              totalMinutes: recipe.totalTimeMin,
+              availableCount: item.availableCount,
+              totalIngredientsCount: item.totalRequiredCount,
+              missingCostEgp: item.missingCostEgp,
+              imageUrl: recipe.imageUrl,
+              isFavorite: isFav,
+              onFavoriteTap: () => widget.onFavoriteTap(recipe.id),
               onViewRecipeTap: () {},
             ),
             builder: (context, child) {

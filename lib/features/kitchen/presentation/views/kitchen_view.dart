@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:tadbirrah/core/functions/animated_snack_bar.dart';
+import 'package:tadbirrah/core/routing/app_routes.dart';
 import 'package:tadbirrah/core/shared/household/cubit/household_cubit.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
@@ -181,7 +183,7 @@ class KitchenView extends StatelessWidget {
                     const AppSizedBox(height: 18),
                     CookableRecipesBanner(
                       cookableRecipesCount: state.cookableRecipesCount,
-                      onShowRecipesTap: () {},
+                      onShowRecipesTap: () => context.go(AppRoutes.home),
                     ),
                   ],
                 ),

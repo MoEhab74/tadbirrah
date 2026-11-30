@@ -34,29 +34,11 @@ class KitchenHeaderSection extends StatelessWidget {
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      'مطبخي',
-                      style: AppTextStyles.semiBold24.copyWith(
-                        color: AppColors.onSurface,
-                      ),
-                    ),
-                    const AppSizedBox(width: 8),
-                    Container(
-                      padding: EdgeInsets.all(6.r),
-                      decoration: BoxDecoration(
-                        color: AppColors.primaryContainer,
-                        borderRadius: BorderRadius.circular(10.r),
-                      ),
-                      child: HugeIcon(
-                        icon: HugeIcons.strokeRoundedKitchenUtensils,
-                        size: 16.sp,
-                        color: AppColors.onPrimary,
-                      ),
-                    ),
-                  ],
+                Text(
+                  'مطبخي',
+                  style: AppTextStyles.semiBold24.copyWith(
+                    color: AppColors.onSurface,
+                  ),
                 ),
                 const AppSizedBox(height: 2),
                 Text(

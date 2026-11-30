@@ -19,9 +19,9 @@ class CustomBottomNavBar extends StatelessWidget {
 
   static const List<({List<List<dynamic>> icon, String label})> _items = [
     (icon: HugeIcons.strokeRoundedHome01, label: 'الرئيسية'),
-    (icon: HugeIcons.strokeRoundedKitchenUtensils, label: 'مطبخي'),
+    (icon: HugeIcons.strokeRoundedRefrigerator, label: 'مطبخي'),
     (icon: HugeIcons.strokeRoundedFavourite, label: 'المفضلة'),
-    (icon: HugeIcons.strokeRoundedUserGroup, label: 'العائلة'),
+    (icon: HugeIcons.strokeRoundedUserGroup03, label: 'العائلة'),
   ];
 
   @override
@@ -31,7 +31,7 @@ class CustomBottomNavBar extends StatelessWidget {
     return SafeArea(
       top: false,
       child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 14.h),
+        padding: EdgeInsetsDirectional.fromSTEB(20.w, 0, 20.w, 6.h),
         child: Container(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(30.r),
@@ -78,31 +78,81 @@ class CustomBottomNavBar extends StatelessWidget {
                         : AppColors.outline;
 
                     return Expanded(
-                      child: InkWell(
+                      child: GestureDetector(
                         onTap: () => onTap(index),
-                        borderRadius: BorderRadius.circular(20.r),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            HugeIcon(
-                              icon: item.icon,
-                              size: 22.sp,
-                              color: color,
-                            ),
-                            SizedBox(height: 3.h),
-                            Text(
-                              item.label,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: AppTextStyles.semiBold12.copyWith(
-                                fontSize: 10.sp,
+                        behavior: HitTestBehavior.opaque,
+                        child: AnimatedContainer(
+                          duration: const Duration(milliseconds: 220),
+                          curve: Curves.easeOutCubic,
+                          margin: EdgeInsets.symmetric(
+                            horizontal: 3.w,
+                            vertical: 6.h,
+                          ),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(24.r),
+                            gradient: isSelected
+                                ? LinearGradient(
+                                    begin: Alignment.topCenter,
+                                    end: Alignment.bottomCenter,
+                                    colors: isDark
+                                        ? [
+                                            AppColors.inversePrimary
+                                                .withValues(alpha: 0.20),
+                                            AppColors.inversePrimary
+                                                .withValues(alpha: 0.08),
+                                          ]
+                                        : [
+                                            AppColors.primary
+                                                .withValues(alpha: 0.14),
+                                            AppColors.primary
+                                                .withValues(alpha: 0.05),
+                                          ],
+                                  )
+                                : null,
+                            border: isSelected
+                                ? Border.all(
+                                    color: isDark
+                                        ? AppColors.inversePrimary
+                                            .withValues(alpha: 0.28)
+                                        : AppColors.primary
+                                            .withValues(alpha: 0.22),
+                                    width: 1,
+                                  )
+                                : null,
+                            boxShadow: isSelected
+                                ? [
+                                    BoxShadow(
+                                      color: AppColors.primary
+                                          .withValues(alpha: 0.08),
+                                      blurRadius: 10,
+                                      offset: const Offset(0, 2),
+                                    ),
+                                  ]
+                                : null,
+                          ),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              HugeIcon(
+                                icon: item.icon,
+                                size: 22.sp,
                                 color: color,
-                                fontWeight: isSelected
-                                    ? FontWeight.w700
-                                    : FontWeight.w500,
                               ),
-                            ),
-                          ],
+                              SizedBox(height: 3.h),
+                              Text(
+                                item.label,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: AppTextStyles.semiBold12.copyWith(
+                                  fontSize: 10.sp,
+                                  color: color,
+                                  fontWeight: isSelected
+                                      ? FontWeight.w700
+                                      : FontWeight.w500,
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     );
