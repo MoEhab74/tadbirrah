@@ -12,7 +12,7 @@ class KitchenIngredientCard extends StatelessWidget {
     required this.category,
     required this.storageLocation,
     required this.quantityText,
-    required this.emoji,
+    required this.icon,
     this.onIncrement,
     this.onDecrement,
     this.onDelete,
@@ -22,7 +22,7 @@ class KitchenIngredientCard extends StatelessWidget {
   final String category;
   final String storageLocation;
   final String quantityText;
-  final String emoji;
+  final List<List<dynamic>> icon;
   final VoidCallback? onIncrement;
   final VoidCallback? onDecrement;
   final VoidCallback? onDelete;
@@ -48,7 +48,11 @@ class KitchenIngredientCard extends StatelessWidget {
               borderRadius: BorderRadius.circular(14.r),
             ),
             alignment: Alignment.center,
-            child: Text(emoji, style: TextStyle(fontSize: 22.sp)),
+            child: HugeIcon(
+              icon: icon,
+              size: 22.sp,
+              color: AppColors.primary,
+            ),
           ),
           const AppSizedBox(width: 10),
           Expanded(

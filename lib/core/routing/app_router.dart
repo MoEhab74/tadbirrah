@@ -10,6 +10,7 @@ import 'package:tadbirrah/features/family/presentation/views/family_view.dart';
 import 'package:tadbirrah/features/favorites/presentation/views/favorites_view.dart';
 import 'package:tadbirrah/features/household_setup/presentation/manager/cubit/household_setup_cubit.dart';
 import 'package:tadbirrah/features/household_setup/presentation/views/household_view.dart';
+import 'package:tadbirrah/features/kitchen/presentation/manager/cubit/kitchen_cubit.dart';
 import 'package:tadbirrah/features/kitchen/presentation/views/kitchen_view.dart';
 import 'package:tadbirrah/features/onboarding/presentation/views/on_boarding_view.dart';
 import '../../features/home/presentation/views/home_view.dart';
@@ -72,7 +73,11 @@ class AppRouter {
               routes: [
                 GoRoute(
                   path: AppRoutes.kitchen,
-                  builder: (context, state) => const KitchenView(),
+                  builder: (context, state) => BlocProvider(
+                    create: (context) =>
+                        getIt<KitchenCubit>()..loadKitchenData(),
+                    child: const KitchenView(),
+                  ),
                 ),
               ],
             ),

@@ -20,7 +20,6 @@ class KitchenHeaderSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        // 1. Top Row: Avatar + Family Name + Notification Icon
         Row(
           children: [
             Container(
@@ -82,8 +81,6 @@ class KitchenHeaderSection extends StatelessWidget {
           height: 1,
         ),
         const AppSizedBox(height: 14),
-
-        // 2. Title Row: "مطبخي" + Count Badge
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
@@ -114,11 +111,25 @@ class KitchenHeaderSection extends StatelessWidget {
                 color: AppColors.surfaceContainerHigh,
                 borderRadius: BorderRadius.circular(100.r),
               ),
-              child: Text(
-                '● $totalItemsCount صنف متوفر في البيت',
-                style: AppTextStyles.semiBold12.copyWith(
-                  color: AppColors.primary,
-                ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    width: 6.w,
+                    height: 6.w,
+                    decoration: const BoxDecoration(
+                      color: AppColors.primary,
+                      shape: BoxShape.circle,
+                    ),
+                  ),
+                  const AppSizedBox(width: 6),
+                  Text(
+                    '$totalItemsCount صنف متوفر في البيت',
+                    style: AppTextStyles.semiBold12.copyWith(
+                      color: AppColors.primary,
+                    ),
+                  ),
+                ],
               ),
             ),
           ],

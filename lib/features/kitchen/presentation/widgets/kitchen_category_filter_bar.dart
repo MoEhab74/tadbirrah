@@ -4,39 +4,34 @@ import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
 
-class KitchenCategoryFilterBar extends StatefulWidget {
-  const KitchenCategoryFilterBar({super.key});
+class KitchenCategoryFilterBar extends StatelessWidget {
+  const KitchenCategoryFilterBar({
+    super.key,
+    required this.categoryCounts,
+    required this.selectedCategory,
+    required this.onSelected,
+  });
 
-  @override
-  State<KitchenCategoryFilterBar> createState() =>
-      _KitchenCategoryFilterBarState();
-}
-
-class _KitchenCategoryFilterBarState extends State<KitchenCategoryFilterBar> {
-  static const List<MapEntry<String, int>> _categories = [
-    MapEntry('الكل', 14),
-    MapEntry('خضار', 5),
-    MapEntry('لحوم ودواجن', 2),
-    MapEntry('أساسيات وبقوليات', 4),
-    MapEntry('ألبان وبيض', 3),
-  ];
-
-  int _selectedIndex = 0;
+  final Map<String, int> categoryCounts;
+  final String selectedCategory;
+  final ValueChanged<String> onSelected;
 
   @override
   Widget build(BuildContext context) {
+    final entries = categoryCounts.entries.toList();
+
     return SizedBox(
       height: 38.h,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
-        itemCount: _categories.length,
+        itemCount: entries.length,
         separatorBuilder: (_, __) => const AppSizedBox(width: 8),
         itemBuilder: (context, index) {
-          final item = _categories[index];
-          final isSelected = index == _selectedIndex;
+          final item = entries[index];
+          final isSelected = item.key == selectedCategory;
 
           return GestureDetector(
-            onTap: () => setState(() => _selectedIndex = index),
+            onTap: () => onSelected(item.key),
             child: Container(
               padding: EdgeInsetsDirectional.symmetric(
                 horizontal: 14.w,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:hugeicons/hugeicons.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
@@ -28,10 +29,12 @@ class SmartKitchenTipCard extends StatelessWidget {
               color: AppColors.surfaceContainerHigh,
               shape: BoxShape.circle,
             ),
-            child: Icon(
-              Icons.lightbulb_rounded,
-              size: 18.sp,
-              color: AppColors.primary,
+            child: Center(
+              child: HugeIcon(
+                icon: HugeIcons.strokeRoundedSparkles,
+                size: 18.sp,
+                color: AppColors.primary,
+              ),
             ),
           ),
           const AppSizedBox(width: 12),

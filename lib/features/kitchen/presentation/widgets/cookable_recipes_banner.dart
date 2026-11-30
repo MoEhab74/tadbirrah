@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:hugeicons/hugeicons.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
@@ -21,9 +22,7 @@ class CookableRecipesBanner extends StatelessWidget {
     return Container(
       padding: EdgeInsetsDirectional.all(16.r),
       decoration: BoxDecoration(
-        color: isDark
-            ? AppColors.surfaceDark
-            : AppColors.surfaceContainerHigh,
+        color: isDark ? AppColors.surfaceDark : AppColors.surfaceContainerHigh,
         borderRadius: BorderRadius.circular(20.r),
         border: Border.all(
           color: AppColors.primary.withValues(alpha: 0.18),
@@ -38,10 +37,12 @@ class CookableRecipesBanner extends StatelessWidget {
               color: AppColors.primary,
               shape: BoxShape.circle,
             ),
-            child: Icon(
-              Icons.restaurant_rounded,
-              color: AppColors.onPrimary,
-              size: 20.sp,
+            child: Center(
+              child: HugeIcon(
+                icon: HugeIcons.strokeRoundedSpoonAndFork,
+                color: AppColors.onPrimary,
+                size: 20.sp,
+              ),
             ),
           ),
           const AppSizedBox(width: 12),

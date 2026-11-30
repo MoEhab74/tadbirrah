@@ -12,6 +12,9 @@ import 'package:tadbirrah/core/shared/household/cubit/household_cubit.dart';
 import 'package:tadbirrah/core/shared/household/data/repos/household_repo.dart';
 import 'package:tadbirrah/core/shared/household/data/repos/household_repo_impl.dart';
 import 'package:tadbirrah/features/household_setup/presentation/manager/cubit/household_setup_cubit.dart';
+import 'package:tadbirrah/features/kitchen/data/repos/kitchen_repo.dart';
+import 'package:tadbirrah/features/kitchen/data/repos/kitchen_repo_impl.dart';
+import 'package:tadbirrah/features/kitchen/presentation/manager/cubit/kitchen_cubit.dart';
 
 import '../api/api_consumer.dart';
 import '../api/api_endpoints.dart';
@@ -117,6 +120,18 @@ Future<void> setupGetIt() async {
   getIt.registerFactory<HouseholdSetupCubit>(
     () => HouseholdSetupCubit(
       householdSetupService: getIt<HouseholdSetupService>(),
+      householdRepo: getIt<HouseholdRepo>(),
+    ),
+  );
+
+  // Kitchen
+  getIt.registerLazySingleton<KitchenRepo>(
+    () => KitchenRepoImpl(supabaseClient: getIt<SupabaseClient>()),
+  );
+
+  getIt.registerFactory<KitchenCubit>(
+    () => KitchenCubit(
+      kitchenRepo: getIt<KitchenRepo>(),
       householdRepo: getIt<HouseholdRepo>(),
     ),
   );

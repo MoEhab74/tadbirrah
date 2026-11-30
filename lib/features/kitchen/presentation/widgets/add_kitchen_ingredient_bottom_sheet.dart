@@ -1,21 +1,32 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:hugeicons/hugeicons.dart';
+import 'package:tadbirrah/core/functions/animated_snack_bar.dart';
+import 'package:tadbirrah/core/shared/household/data/models/ingredient_model.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
 import 'package:tadbirrah/core/widgets/app_buttom.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
 import 'package:tadbirrah/core/widgets/app_text_field_widget.dart';
+import 'package:tadbirrah/features/kitchen/presentation/manager/cubit/kitchen_cubit.dart';
 
 class AddKitchenIngredientBottomSheet extends StatefulWidget {
   const AddKitchenIngredientBottomSheet({super.key});
 
   static Future<void> show(BuildContext context) {
+    final cubit = context.read<KitchenCubit>();
     return showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
       backgroundColor: Colors.transparent,
-      builder: (_) => const AddKitchenIngredientBottomSheet(),
+      builder: (_) => BlocProvider.value(
+        value: cubit,
+        child: const AddKitchenIngredientBottomSheet(),
+      ),
     );
   }
 
@@ -26,25 +37,79 @@ class AddKitchenIngredientBottomSheet extends StatefulWidget {
 
 class _AddKitchenIngredientBottomSheetState
     extends State<AddKitchenIngredientBottomSheet> {
-  static const List<String> _popularIngredients = [
-    'طماطم بلدي',
-    'صدور فراخ',
-    'بصل أحمر',
-    'أرز مصري',
-    'بطاطس',
-    'زيت ذرة',
-  ];
-  static const List<String> _units = ['كجم', 'جم', 'قطعة', 'لتر', 'كوب'];
+  static const List<String> _units = ['كيلو', 'جم', 'قطعة', 'لتر', 'علبة'];
   static const List<String> _locations = [
     'درج الثلاجة',
     'الفريزر',
     'دولاب الخزين',
   ];
 
-  String _selectedIngredient = 'طماطم بلدي';
-  String _selectedUnit = 'كجم';
+  final _searchController = TextEditingController();
+  Timer? _searchDebounce;
+  IngredientModel? _selectedIngredient;
+  String _selectedUnit = 'كيلو';
   String _selectedLocation = 'درج الثلاجة';
-  double _quantity = 1.5;
+  double _quantity = 1;
+  DateTime? _expiryDate;
+  String _query = '';
+
+  @override
+  void dispose() {
+    _searchDebounce?.cancel();
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  void _onSearchChanged(String value) {
+    _searchDebounce?.cancel();
+    _searchDebounce = Timer(const Duration(milliseconds: 300), () {
+      if (mounted) setState(() => _query = value);
+    });
+  }
+
+  void _onSelectIngredient(IngredientModel ingredient) {
+    setState(() {
+      _selectedIngredient = ingredient;
+      _selectedUnit =
+          ingredient.defaultUnit.isNotEmpty ? ingredient.defaultUnit : 'كيلو';
+      _quantity = _selectedUnit == 'قطعة' ? 6 : 1;
+    });
+  }
+
+  Future<void> _pickDate() async {
+    final now = DateTime.now();
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: _expiryDate ?? now.add(const Duration(days: 7)),
+      firstDate: now,
+      lastDate: now.add(const Duration(days: 365 * 2)),
+    );
+    if (picked != null) setState(() => _expiryDate = picked);
+  }
+
+  Future<void> _submit() async {
+    if (_selectedIngredient == null) {
+      AppSnackBar.showError(context, message: 'اختاري مكون من القائمة الأول.');
+      return;
+    }
+
+    final cubit = context.read<KitchenCubit>();
+    final success = await cubit.addOrMergeIngredient(
+      ingredient: _selectedIngredient!,
+      quantity: _quantity,
+      unit: _selectedUnit,
+      storageLocation: _selectedLocation,
+      expiryDate: _expiryDate,
+    );
+
+    if (success && mounted) {
+      Navigator.of(context).pop();
+      AppSnackBar.showSuccess(
+        context,
+        message: 'تمت إضافة ${_selectedIngredient!.nameAr} لمطبخك بنجاح!',
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -52,206 +117,298 @@ class _AddKitchenIngredientBottomSheetState
 
     return Padding(
       padding: EdgeInsets.only(bottom: bottomInset),
-      child: Container(
-        decoration: BoxDecoration(
-          color: AppColors.surface,
-          borderRadius: BorderRadius.vertical(top: Radius.circular(28.r)),
-        ),
-        child: SingleChildScrollView(
-          padding: EdgeInsetsDirectional.fromSTEB(20.w, 12.h, 20.w, 24.h),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              // Drag Handle
-              Center(
-                child: Container(
-                  width: 44.w,
-                  height: 4.h,
-                  decoration: BoxDecoration(
-                    color: AppColors.outlineVariant,
-                    borderRadius: BorderRadius.circular(100.r),
-                  ),
-                ),
-              ),
-              const AppSizedBox(height: 16),
+      child: BlocBuilder<KitchenCubit, KitchenState>(
+        builder: (context, state) {
+          final filteredCatalog = _query.trim().isEmpty
+              ? state.catalogIngredients.take(8).toList()
+              : state.catalogIngredients
+                  .where((i) =>
+                      i.nameAr.contains(_query.trim()) ||
+                      i.category.contains(_query.trim()))
+                  .take(12)
+                  .toList();
 
-              // Header
-              Row(
+          final existingMatch = _selectedIngredient != null
+              ? state.findExistingByIngredientId(_selectedIngredient!.id)
+              : null;
+
+          return Container(
+            decoration: BoxDecoration(
+              color: AppColors.surface,
+              borderRadius: BorderRadius.vertical(top: Radius.circular(28.r)),
+            ),
+            child: SingleChildScrollView(
+              padding: EdgeInsetsDirectional.fromSTEB(20.w, 12.h, 20.w, 24.h),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Expanded(
-                    child: Text(
-                      'إضافة مكون لمطبخي',
-                      style: AppTextStyles.semiBold20.copyWith(
-                        color: AppColors.onSurface,
+                  Center(
+                    child: Container(
+                      width: 44.w,
+                      height: 4.h,
+                      decoration: BoxDecoration(
+                        color: AppColors.outlineVariant,
+                        borderRadius: BorderRadius.circular(100.r),
                       ),
                     ),
                   ),
-                  IconButton(
-                    onPressed: () => Navigator.of(context).pop(),
-                    icon: const Icon(Icons.close_rounded),
-                  ),
-                ],
-              ),
-              const AppSizedBox(height: 12),
+                  const AppSizedBox(height: 16),
 
-              // Search Field
-              AppTextFormField(
-                hintText: 'طماطم بلدي...',
-                prefixIcon: Icon(
-                  Icons.search_rounded,
-                  size: 20.sp,
-                  color: AppColors.primary,
-                ),
-              ),
-              const AppSizedBox(height: 14),
-
-              // Popular Chips
-              Text(
-                'مكونات شائعة في المطبخ المصري',
-                style: AppTextStyles.semiBold12.copyWith(
-                  color: AppColors.onSurfaceVariant,
-                ),
-              ),
-              const AppSizedBox(height: 10),
-              _SelectableChipsWrap(
-                items: _popularIngredients,
-                selectedItem: _selectedIngredient,
-                showCheckIcon: true,
-                onSelected: (val) => setState(() => _selectedIngredient = val),
-              ),
-              const AppSizedBox(height: 16),
-
-              // Quantity & Unit Card
-              Container(
-                padding: EdgeInsetsDirectional.all(16.r),
-                decoration: _cardDecoration(),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Text(
-                      'الكمية والوحدة',
-                      style: AppTextStyles.semiBold14.copyWith(
-                        color: AppColors.onSurface,
+                  Row(
+                    children: [
+                      HugeIcon(
+                        icon: HugeIcons.strokeRoundedShoppingBasket01,
+                        size: 22.sp,
+                        color: AppColors.primary,
                       ),
-                    ),
-                    const AppSizedBox(height: 14),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        _QuantityButton(
-                          icon: Icons.add_rounded,
-                          isPrimary: true,
-                          onTap: () => setState(() => _quantity += 0.5),
-                        ),
-                        Text(
-                          '$_quantity $_selectedUnit',
-                          style: AppTextStyles.semiBold24.copyWith(
+                      const AppSizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          'إضافة مكون لمطبخي',
+                          style: AppTextStyles.semiBold20.copyWith(
                             color: AppColors.onSurface,
                           ),
                         ),
-                        _QuantityButton(
-                          icon: Icons.remove_rounded,
-                          isPrimary: false,
-                          onTap: () {
-                            if (_quantity > 0.5) {
-                              setState(() => _quantity -= 0.5);
-                            }
-                          },
+                      ),
+                      IconButton(
+                        onPressed: () => Navigator.of(context).pop(),
+                        icon: HugeIcon(
+                          icon: HugeIcons.strokeRoundedCancel01,
+                          size: 20.sp,
+                          color: AppColors.onSurfaceVariant,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const AppSizedBox(height: 12),
+
+                  AppTextFormField(
+                    controller: _searchController,
+                    hintText: 'ابحثي عن مكون (طماطم، فراخ، أرز...)',
+                    prefixIcon: Icon(
+                      Icons.search_rounded,
+                      size: 20.sp,
+                      color: AppColors.primary,
+                    ),
+                    onChanged: _onSearchChanged,
+                  ),
+                  const AppSizedBox(height: 14),
+
+                  Text(
+                    _query.trim().isEmpty
+                        ? 'مكونات شائعة في المطبخ المصري'
+                        : 'نتائج البحث',
+                    style: AppTextStyles.semiBold12.copyWith(
+                      color: AppColors.onSurfaceVariant,
+                    ),
+                  ),
+                  const AppSizedBox(height: 10),
+                  Wrap(
+                    spacing: 8.w,
+                    runSpacing: 8.h,
+                    children: filteredCatalog.map((item) {
+                      final isSelected = _selectedIngredient?.id == item.id;
+                      return GestureDetector(
+                        onTap: () => _onSelectIngredient(item),
+                        child: Container(
+                          padding: EdgeInsetsDirectional.symmetric(
+                            horizontal: 14.w,
+                            vertical: 8.h,
+                          ),
+                          decoration: BoxDecoration(
+                            color: isSelected
+                                ? AppColors.primary
+                                : AppColors.surfaceContainerLowest,
+                            borderRadius: BorderRadius.circular(100.r),
+                            border: Border.all(
+                              color: isSelected
+                                  ? AppColors.primary
+                                  : AppColors.outlineVariant
+                                      .withValues(alpha: 0.6),
+                            ),
+                          ),
+                          child: Text(
+                            isSelected ? '${item.nameAr} ✓' : item.nameAr,
+                            style: AppTextStyles.semiBold12.copyWith(
+                              color: isSelected
+                                  ? AppColors.onPrimary
+                                  : AppColors.onSurfaceVariant,
+                            ),
+                          ),
+                        ),
+                      );
+                    }).toList(),
+                  ),
+                  const AppSizedBox(height: 16),
+
+                  // Quantity & Unit Card
+                  Container(
+                    padding: EdgeInsetsDirectional.all(16.r),
+                    decoration: _cardDecoration(),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Text(
+                          'الكمية والوحدة',
+                          style: AppTextStyles.semiBold14.copyWith(
+                            color: AppColors.onSurface,
+                          ),
+                        ),
+                        const AppSizedBox(height: 14),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            _QuantityButton(
+                              icon: Icons.add_rounded,
+                              isPrimary: true,
+                              onTap: () => setState(() => _quantity +=
+                                  _selectedUnit == 'جم' ? 250 : 0.5),
+                            ),
+                            Text(
+                              '$_quantity $_selectedUnit',
+                              style: AppTextStyles.semiBold24.copyWith(
+                                color: AppColors.onSurface,
+                              ),
+                            ),
+                            _QuantityButton(
+                              icon: Icons.remove_rounded,
+                              isPrimary: false,
+                              onTap: () {
+                                final step = _selectedUnit == 'جم' ? 250 : 0.5;
+                                if (_quantity > step) {
+                                  setState(() => _quantity -= step);
+                                }
+                              },
+                            ),
+                          ],
+                        ),
+                        const AppSizedBox(height: 14),
+                        _SelectableChipsWrap(
+                          items: _units,
+                          selectedItem: _selectedUnit,
+                          onSelected: (val) =>
+                              setState(() => _selectedUnit = val),
                         ),
                       ],
                     ),
-                    const AppSizedBox(height: 14),
-                    _SelectableChipsWrap(
-                      items: _units,
-                      selectedItem: _selectedUnit,
-                      onSelected: (val) => setState(() => _selectedUnit = val),
-                    ),
-                  ],
-                ),
-              ),
-              const AppSizedBox(height: 14),
+                  ),
+                  const AppSizedBox(height: 14),
 
-              // Storage Location & Expiry Card
-              Container(
-                padding: EdgeInsetsDirectional.all(16.r),
-                decoration: _cardDecoration(),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Text(
-                      'مكان التخزين في البيت',
-                      style: AppTextStyles.semiBold14.copyWith(
-                        color: AppColors.onSurface,
-                      ),
+                  // Storage Location & Expiry Card
+                  Container(
+                    padding: EdgeInsetsDirectional.all(16.r),
+                    decoration: _cardDecoration(),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Text(
+                          'مكان التخزين في البيت',
+                          style: AppTextStyles.semiBold14.copyWith(
+                            color: AppColors.onSurface,
+                          ),
+                        ),
+                        const AppSizedBox(height: 12),
+                        _SelectableChipsWrap(
+                          items: _locations,
+                          selectedItem: _selectedLocation,
+                          onSelected: (val) =>
+                              setState(() => _selectedLocation = val),
+                        ),
+                        const AppSizedBox(height: 12),
+                        GestureDetector(
+                          onTap: _pickDate,
+                          child: Container(
+                            padding: EdgeInsetsDirectional.symmetric(
+                              horizontal: 14.w,
+                              vertical: 11.h,
+                            ),
+                            decoration: BoxDecoration(
+                              color: AppColors.surfaceContainerLow,
+                              borderRadius: BorderRadius.circular(14.r),
+                            ),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text(
+                                  'تاريخ الصلاحية (اختياري)',
+                                  style: AppTextStyles.regular12.copyWith(
+                                    color: AppColors.onSurfaceVariant,
+                                  ),
+                                ),
+                                Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Text(
+                                      _expiryDate != null
+                                          ? '${_expiryDate!.day}/${_expiryDate!.month}/${_expiryDate!.year}'
+                                          : 'اختاري التاريخ',
+                                      style: AppTextStyles.semiBold12.copyWith(
+                                        color: AppColors.primary,
+                                      ),
+                                    ),
+                                    const AppSizedBox(width: 6),
+                                    HugeIcon(
+                                      icon: HugeIcons.strokeRoundedCalendarPlus01,
+                                      size: 16.sp,
+                                      color: AppColors.primary,
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
-                    const AppSizedBox(height: 12),
-                    _SelectableChipsWrap(
-                      items: _locations,
-                      selectedItem: _selectedLocation,
-                      onSelected: (val) =>
-                          setState(() => _selectedLocation = val),
-                    ),
-                    const AppSizedBox(height: 12),
+                  ),
+
+                  // Live Smart Merge Banner
+                  if (existingMatch != null) ...[
+                    const AppSizedBox(height: 14),
                     Container(
                       padding: EdgeInsetsDirectional.symmetric(
                         horizontal: 14.w,
                         vertical: 11.h,
                       ),
                       decoration: BoxDecoration(
-                        color: AppColors.surfaceContainerLow,
+                        color: AppColors.tertiaryFixed.withValues(alpha: 0.65),
                         borderRadius: BorderRadius.circular(14.r),
                       ),
                       child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Text(
-                            'تاريخ الصلاحية (اختياري)',
-                            style: AppTextStyles.regular12.copyWith(
-                              color: AppColors.onSurfaceVariant,
-                            ),
+                          HugeIcon(
+                            icon: HugeIcons.strokeRoundedSparkles,
+                            size: 16.sp,
+                            color: AppColors.onTertiaryFixedVariant,
                           ),
-                          Text(
-                            '٢٨ نوفمبر ٢٠٢٦',
-                            style: AppTextStyles.semiBold12.copyWith(
-                              color: AppColors.primary,
+                          const AppSizedBox(width: 6),
+                          Flexible(
+                            child: Text(
+                              'موجود بالفعل ${existingMatch.formattedQuantity} ${existingMatch.displayName} — هيتم دمج الكمية تلقائياً',
+                              textAlign: TextAlign.center,
+                              style: AppTextStyles.semiBold12.copyWith(
+                                color: AppColors.onTertiaryFixedVariant,
+                              ),
                             ),
                           ),
                         ],
                       ),
                     ),
                   ],
-                ),
-              ),
-              const AppSizedBox(height: 14),
+                  const AppSizedBox(height: 16),
 
-              // Smart Merge Hint Banner
-              Container(
-                padding: EdgeInsetsDirectional.symmetric(
-                  horizontal: 14.w,
-                  vertical: 11.h,
-                ),
-                decoration: BoxDecoration(
-                  color: AppColors.tertiaryFixed.withValues(alpha: 0.65),
-                  borderRadius: BorderRadius.circular(14.r),
-                ),
-                child: Text(
-                  'موجود بالفعل ٥٠٠ جم طماطم — هيصبح الإجمالي ٢ كجم تلقائياً',
-                  textAlign: TextAlign.center,
-                  style: AppTextStyles.semiBold12.copyWith(
-                    color: AppColors.onTertiaryFixedVariant,
+                  AppButton(
+                    text: '+ إضافة لمطبخي',
+                    isLoading: state.isSubmitting,
+                    onPressed: _submit,
                   ),
-                ),
+                  const AppSizedBox(height: 80),
+                ],
               ),
-              const AppSizedBox(height: 16),
-
-              AppButton(
-                text: '+ إضافة لمطبخي',
-                onPressed: () => Navigator.of(context).pop(),
-              ),
-              const AppSizedBox(height: 32),
-            ],
-          ),
-        ),
+            ),
+          );
+        },
       ),
     );
   }
@@ -272,13 +429,11 @@ class _SelectableChipsWrap extends StatelessWidget {
     required this.items,
     required this.selectedItem,
     required this.onSelected,
-    this.showCheckIcon = false,
   });
 
   final List<String> items;
   final String selectedItem;
   final ValueChanged<String> onSelected;
-  final bool showCheckIcon;
 
   @override
   Widget build(BuildContext context) {
@@ -306,7 +461,7 @@ class _SelectableChipsWrap extends StatelessWidget {
               ),
             ),
             child: Text(
-              showCheckIcon && isSelected ? '$item ✓' : item,
+              item,
               style: AppTextStyles.semiBold12.copyWith(
                 color: isSelected
                     ? AppColors.onPrimary
