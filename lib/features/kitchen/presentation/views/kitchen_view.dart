@@ -15,7 +15,6 @@ import 'package:tadbirrah/features/kitchen/presentation/widgets/cookable_recipes
 import 'package:tadbirrah/features/kitchen/presentation/widgets/kitchen_category_filter_bar.dart';
 import 'package:tadbirrah/features/kitchen/presentation/widgets/kitchen_header_section.dart';
 import 'package:tadbirrah/features/kitchen/presentation/widgets/kitchen_ingredient_card.dart';
-import 'package:tadbirrah/features/kitchen/presentation/widgets/smart_kitchen_tip_card.dart';
 
 class KitchenView extends StatelessWidget {
   const KitchenView({super.key});

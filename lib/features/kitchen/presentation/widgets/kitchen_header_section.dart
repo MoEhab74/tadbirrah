@@ -4,6 +4,7 @@ import 'package:hugeicons/hugeicons.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
+import 'package:tadbirrah/core/widgets/family_top_bar.dart';
 
 class KitchenHeaderSection extends StatelessWidget {
   const KitchenHeaderSection({
@@ -20,61 +21,7 @@ class KitchenHeaderSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Row(
-          children: [
-            Container(
-              width: 42.w,
-              height: 42.w,
-              padding: EdgeInsets.all(6.r),
-              decoration: BoxDecoration(
-                color: AppColors.surfaceContainerLow,
-                shape: BoxShape.circle,
-                border: Border.all(
-                  color: AppColors.outlineVariant.withValues(alpha: 0.6),
-                ),
-              ),
-              child: Image.asset('assets/images/app_logo_light.png'),
-            ),
-            const AppSizedBox(width: 10),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'أهلاً يا أهل البيت',
-                    style: AppTextStyles.semiBold12.copyWith(
-                      color: AppColors.secondary,
-                    ),
-                  ),
-                  Text(
-                    familyName,
-                    style: AppTextStyles.semiBold16.copyWith(
-                      color: AppColors.onSurface,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            Container(
-              width: 40.w,
-              height: 40.w,
-              decoration: BoxDecoration(
-                color: AppColors.surfaceContainerLowest,
-                shape: BoxShape.circle,
-                border: Border.all(
-                  color: AppColors.outlineVariant.withValues(alpha: 0.5),
-                ),
-              ),
-              child: Center(
-                child: HugeIcon(
-                  icon: HugeIcons.strokeRoundedNotification02,
-                  size: 20.sp,
-                  color: AppColors.onSurface,
-                ),
-              ),
-            ),
-          ],
-        ),
+        FamilyTopBar(familyName: familyName),
         const AppSizedBox(height: 14),
         Divider(
           color: AppColors.outlineVariant.withValues(alpha: 0.35),
@@ -87,11 +34,29 @@ class KitchenHeaderSection extends StatelessWidget {
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  'مطبخي',
-                  style: AppTextStyles.semiBold24.copyWith(
-                    color: AppColors.onSurface,
-                  ),
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      'مطبخي',
+                      style: AppTextStyles.semiBold24.copyWith(
+                        color: AppColors.onSurface,
+                      ),
+                    ),
+                    const AppSizedBox(width: 8),
+                    Container(
+                      padding: EdgeInsets.all(6.r),
+                      decoration: BoxDecoration(
+                        color: AppColors.primaryContainer,
+                        borderRadius: BorderRadius.circular(10.r),
+                      ),
+                      child: HugeIcon(
+                        icon: HugeIcons.strokeRoundedKitchenUtensils,
+                        size: 16.sp,
+                        color: AppColors.onPrimary,
+                      ),
+                    ),
+                  ],
                 ),
                 const AppSizedBox(height: 2),
                 Text(
