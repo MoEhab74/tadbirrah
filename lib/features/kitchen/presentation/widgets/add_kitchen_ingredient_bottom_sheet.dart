@@ -42,6 +42,7 @@ class _AddKitchenIngredientBottomSheetState
     'درج الثلاجة',
     'الفريزر',
     'دولاب الخزين',
+    'المطبخ',
   ];
 
   final _searchController = TextEditingController();

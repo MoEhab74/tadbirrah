@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:bloc/bloc.dart';
 import 'package:tadbirrah/core/shared/household/data/models/household_model.dart';
 import 'package:tadbirrah/core/shared/household/data/repos/household_repo.dart';
@@ -13,16 +15,62 @@ class FavoritesCubit extends Cubit<FavoritesState> {
   final KitchenRepo kitchenRepo;
   final HouseholdRepo householdRepo;
   final RecipeRecommendationEngine recommendationEngine;
+  late final StreamSubscription<FavoriteChangeEvent> _favoritesSub;
+  late final StreamSubscription<void> _pantrySub;
 
   FavoritesCubit({
     required this.favoritesRepo,
     required this.kitchenRepo,
     required this.householdRepo,
     required this.recommendationEngine,
-  }) : super(const FavoritesState());
+  }) : super(const FavoritesState()) {
+    _favoritesSub = favoritesRepo.onFavoritesChanged.listen(_onFavoriteChanged);
+    _pantrySub = kitchenRepo.onPantryChanged.listen((_) => _refreshPantry());
+  }
 
-  Future<void> loadFavorites() async {
-    emit(state.copyWith(status: FavoritesStatus.loading));
+  Future<void> _refreshPantry() async {
+    if (isClosed || state.favorites.isEmpty) return;
+    final pantryResult = await kitchenRepo.getPantryItems();
+    if (isClosed) return;
+
+    pantryResult.fold(
+      (_) {},
+      (pantryItems) {
+        final household = state.household ?? const HouseholdModel(id: '');
+        final recipes = state.favorites.map((e) => e.recipe).toList();
+        final evaluated = recommendationEngine.evaluateRecipes(
+          recipes: recipes,
+          household: household,
+          pantryItems: pantryItems,
+        );
+        emit(state.copyWith(favorites: evaluated));
+      },
+    );
+  }
+
+  void _onFavoriteChanged(FavoriteChangeEvent event) {
+    if (isClosed) return;
+    if (event.isFavorite) {
+      loadFavorites(showLoading: false);
+    } else {
+      final updated = state.favorites
+          .where((item) => item.recipe.id != event.recipeId)
+          .toList();
+      final hasCategory = state.selectedCategory == 'الكل' ||
+          updated.any((item) => item.recipe.category == state.selectedCategory);
+      emit(
+        state.copyWith(
+          favorites: updated,
+          selectedCategory: hasCategory ? state.selectedCategory : 'الكل',
+        ),
+      );
+    }
+  }
+
+  Future<void> loadFavorites({bool showLoading = true}) async {
+    if (showLoading) {
+      emit(state.copyWith(status: FavoritesStatus.loading));
+    }
 
     final householdFuture = householdRepo.getHousehold();
     final pantryFuture = kitchenRepo.getPantryItems();
@@ -106,5 +154,12 @@ class FavoritesCubit extends Cubit<FavoritesState> {
       ),
       (_) {},
     );
+  }
+
+  @override
+  Future<void> close() {
+    _favoritesSub.cancel();
+    _pantrySub.cancel();
+    return super.close();
   }
 }

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:dartz/dartz.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:tadbirrah/core/errors/errors/error_model.dart';
@@ -6,8 +8,12 @@ import 'package:tadbirrah/features/kitchen/data/repos/kitchen_repo.dart';
 
 class KitchenRepoImpl implements KitchenRepo {
   final SupabaseClient supabaseClient;
+  final _pantryChangesController = StreamController<void>.broadcast();
 
   KitchenRepoImpl({required this.supabaseClient});
+
+  @override
+  Stream<void> get onPantryChanged => _pantryChangesController.stream;
 
   String? get _userId => supabaseClient.auth.currentUser?.id;
 
@@ -67,7 +73,9 @@ class KitchenRepoImpl implements KitchenRepo {
           .select('*, ingredients(*)')
           .single();
 
-      return Right(PantryItemModel.fromJson(response));
+      final item = PantryItemModel.fromJson(response);
+      _pantryChangesController.add(null);
+      return Right(item);
     } on PostgrestException catch (e) {
       return Left(ErrorModel(errorMessage: e.message));
     } catch (_) {
@@ -102,7 +110,9 @@ class KitchenRepoImpl implements KitchenRepo {
           .select('*, ingredients(*)')
           .single();
 
-      return Right(PantryItemModel.fromJson(response));
+      final item = PantryItemModel.fromJson(response);
+      _pantryChangesController.add(null);
+      return Right(item);
     } on PostgrestException catch (e) {
       return Left(ErrorModel(errorMessage: e.message));
     } catch (_) {
@@ -116,6 +126,7 @@ class KitchenRepoImpl implements KitchenRepo {
   Future<Either<ErrorModel, void>> deletePantryItem(String id) async {
     try {
       await supabaseClient.from('pantry_items').delete().eq('id', id);
+      _pantryChangesController.add(null);
       return const Right(null);
     } on PostgrestException catch (e) {
       return Left(ErrorModel(errorMessage: e.message));

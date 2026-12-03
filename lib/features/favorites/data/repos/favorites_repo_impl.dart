@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:dartz/dartz.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:tadbirrah/core/errors/errors/error_model.dart';
@@ -6,8 +8,13 @@ import 'package:tadbirrah/features/home/data/models/recipe_model.dart';
 
 class FavoritesRepoImpl implements FavoritesRepo {
   final SupabaseClient supabaseClient;
+  final _changesController = StreamController<FavoriteChangeEvent>.broadcast();
 
   FavoritesRepoImpl({required this.supabaseClient});
+
+  @override
+  Stream<FavoriteChangeEvent> get onFavoritesChanged =>
+      _changesController.stream;
 
   String? get _userId => supabaseClient.auth.currentUser?.id;
 
@@ -87,6 +94,11 @@ class FavoritesRepoImpl implements FavoritesRepo {
           'recipe_id': recipeId,
         });
       }
+
+      _changesController.add((
+        recipeId: recipeId,
+        isFavorite: !isCurrentlyFavorite,
+      ));
 
       return const Right(null);
     } on PostgrestException catch (e) {

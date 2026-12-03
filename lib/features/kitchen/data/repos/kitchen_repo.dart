@@ -3,6 +3,8 @@ import 'package:tadbirrah/core/errors/errors/error_model.dart';
 import 'package:tadbirrah/features/kitchen/data/models/pantry_item_model.dart';
 
 abstract class KitchenRepo {
+  Stream<void> get onPantryChanged;
+
   Future<Either<ErrorModel, List<PantryItemModel>>> getPantryItems();
 
   Future<Either<ErrorModel, PantryItemModel>> addPantryItem({

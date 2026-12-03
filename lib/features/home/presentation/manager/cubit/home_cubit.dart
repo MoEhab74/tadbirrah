@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:bloc/bloc.dart';
 import 'package:tadbirrah/core/shared/household/data/models/household_model.dart';
 import 'package:tadbirrah/core/shared/household/data/repos/household_repo.dart';
@@ -17,6 +19,8 @@ class HomeCubit extends Cubit<HomeState> {
   final HouseholdRepo householdRepo;
   final FavoritesRepo favoritesRepo;
   final RecipeRecommendationEngine recommendationEngine;
+  late final StreamSubscription<FavoriteChangeEvent> _favoritesSub;
+  late final StreamSubscription<void> _pantrySub;
 
   HomeCubit({
     required this.homeRepo,
@@ -24,7 +28,49 @@ class HomeCubit extends Cubit<HomeState> {
     required this.householdRepo,
     required this.favoritesRepo,
     required this.recommendationEngine,
-  }) : super(const HomeState());
+  }) : super(const HomeState()) {
+    _favoritesSub = favoritesRepo.onFavoritesChanged.listen(_onFavoriteChanged);
+    _pantrySub = kitchenRepo.onPantryChanged.listen((_) => _refreshPantry());
+  }
+
+  Future<void> _refreshPantry() async {
+    if (isClosed || state.allRecipes.isEmpty) return;
+    final pantryResult = await kitchenRepo.getPantryItems();
+    if (isClosed) return;
+
+    pantryResult.fold(
+      (_) {},
+      (pantryItems) {
+        final household = state.household ?? const HouseholdModel(id: '');
+        final recommendations = recommendationEngine.recommend(
+          allRecipes: state.allRecipes,
+          household: household,
+          pantryItems: pantryItems,
+          recentMealLogRecipeIds: state.recentMealLogIds,
+          budgetOverride: state.activeBudget,
+        );
+
+        emit(
+          state.copyWith(
+            pantryItems: pantryItems,
+            recommendedRecipes: recommendations,
+            currentOffset: 0,
+          ),
+        );
+      },
+    );
+  }
+
+  void _onFavoriteChanged(FavoriteChangeEvent event) {
+    if (isClosed) return;
+    final updated = Set<String>.of(state.favoriteRecipeIds);
+    if (event.isFavorite) {
+      updated.add(event.recipeId);
+    } else {
+      updated.remove(event.recipeId);
+    }
+    emit(state.copyWith(favoriteRecipeIds: updated));
+  }
 
   Future<void> loadHomeData() async {
     emit(state.copyWith(status: HomeStatus.loading));
@@ -146,5 +192,12 @@ class HomeCubit extends Cubit<HomeState> {
     );
 
     await householdRepo.updateHousehold(updatedHousehold);
+  }
+
+  @override
+  Future<void> close() {
+    _favoritesSub.cancel();
+    _pantrySub.cancel();
+    return super.close();
   }
 }

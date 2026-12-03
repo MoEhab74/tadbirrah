@@ -50,6 +50,7 @@ class FavoritesState {
         .toList();
   }
 
+  // Factory constructor for creating a new FavoritesState instance with updated values
   FavoritesState copyWith({
     FavoritesStatus? status,
     HouseholdModel? household,
