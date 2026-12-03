@@ -1,19 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:go_router/go_router.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:tadbirrah/core/functions/animated_snack_bar.dart';
-import 'package:tadbirrah/core/routing/app_routes.dart';
 import 'package:tadbirrah/core/shared/household/cubit/household_cubit.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
-import 'package:tadbirrah/core/widgets/app_buttom.dart';
+import 'package:tadbirrah/core/widgets/app_shimmer.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
 import 'package:tadbirrah/core/widgets/app_text_field_widget.dart';
 import 'package:tadbirrah/features/kitchen/presentation/manager/cubit/kitchen_cubit.dart';
 import 'package:tadbirrah/features/kitchen/presentation/widgets/add_kitchen_ingredient_bottom_sheet.dart';
-import 'package:tadbirrah/features/kitchen/presentation/widgets/cookable_recipes_banner.dart';
 import 'package:tadbirrah/features/kitchen/presentation/widgets/kitchen_category_filter_bar.dart';
 import 'package:tadbirrah/features/kitchen/presentation/widgets/kitchen_header_section.dart';
 import 'package:tadbirrah/features/kitchen/presentation/widgets/kitchen_ingredient_card.dart';
@@ -79,12 +76,12 @@ class KitchenView extends StatelessWidget {
                     KitchenHeaderSection(
                       familyName: familyName,
                       totalItemsCount: state.pantryItems.length,
+                      onAddTap: () =>
+                          AddKitchenIngredientBottomSheet.show(context),
                     ),
-                    // const AppSizedBox(height: 16),
-                    // const SmartKitchenTipCard(),
-                    const AppSizedBox(height: 16),
+                    const AppSizedBox(height: 14),
                     AppTextFormField(
-                      hintText: 'دور على مكون، خزين، أو نوع...',
+                      hintText: 'دوري على مكون، خزين، أو نوع...',
                       prefixIcon: Icon(
                         Icons.search_rounded,
                         size: 20.sp,
@@ -99,21 +96,6 @@ class KitchenView extends StatelessWidget {
                       onSelected: cubit.selectCategory,
                     ),
                     const AppSizedBox(height: 16),
-                    AppButton(
-                      text: 'إضافة مكون جديد للمطبخ',
-                      icon: HugeIcons.strokeRoundedAddCircle,
-                      onPressed: () =>
-                          AddKitchenIngredientBottomSheet.show(context),
-                    ),
-                    const AppSizedBox(height: 6),
-                    Text(
-                      'اختاري من قائمة المكونات المعتمدة - لا تكرار للأصناف',
-                      textAlign: TextAlign.center,
-                      style: AppTextStyles.regular12.copyWith(
-                        color: AppColors.onSurfaceVariant,
-                      ),
-                    ),
-                    const AppSizedBox(height: 18),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
@@ -134,10 +116,7 @@ class KitchenView extends StatelessWidget {
                     const AppSizedBox(height: 12),
                     if (state.status == KitchenStatus.loading &&
                         state.pantryItems.isEmpty)
-                      const Padding(
-                        padding: EdgeInsets.symmetric(vertical: 32),
-                        child: Center(child: CircularProgressIndicator()),
-                      )
+                      const KitchenListSkeleton()
                     else if (items.isEmpty)
                       Padding(
                         padding: EdgeInsets.symmetric(vertical: 28.h),
@@ -176,15 +155,40 @@ class KitchenView extends StatelessWidget {
                             icon: _iconForCategory(item.category),
                             onIncrement: () => cubit.incrementQuantity(item),
                             onDecrement: () => cubit.decrementQuantity(item),
-                            onDelete: () => cubit.deleteItem(item.id),
+                            onDelete: () {
+                              cubit.deleteItem(item.id);
+                              ScaffoldMessenger.of(context)
+                                ..hideCurrentSnackBar()
+                                ..showSnackBar(
+                                  SnackBar(
+                                    behavior: SnackBarBehavior.floating,
+                                    margin: EdgeInsetsDirectional.fromSTEB(
+                                      16.w,
+                                      0,
+                                      16.w,
+                                      90.h,
+                                    ),
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(14.r),
+                                    ),
+                                    content: Text(
+                                      'تم حذف "${item.displayName}" من مطبخك',
+                                      style: AppTextStyles.semiBold12.copyWith(
+                                        color: Colors.white,
+                                      ),
+                                    ),
+                                    action: SnackBarAction(
+                                      label: 'تراجع',
+                                      textColor: AppColors.primaryFixedDim,
+                                      onPressed: () =>
+                                          cubit.restoreDeletedItem(item),
+                                    ),
+                                  ),
+                                );
+                            },
                           );
                         },
                       ),
-                    const AppSizedBox(height: 18),
-                    CookableRecipesBanner(
-                      cookableRecipesCount: state.cookableRecipesCount,
-                      onShowRecipesTap: () => context.go(AppRoutes.home),
-                    ),
                   ],
                 ),
               ),

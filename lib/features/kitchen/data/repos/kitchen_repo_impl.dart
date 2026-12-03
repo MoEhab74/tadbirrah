@@ -136,30 +136,4 @@ class KitchenRepoImpl implements KitchenRepo {
       );
     }
   }
-
-  @override
-  Future<Either<ErrorModel, Map<String, Set<String>>>>
-      getRecipeRequiredIngredients() async {
-    try {
-      final response = await supabaseClient
-          .from('recipe_ingredients')
-          .select('recipe_id, ingredient_id')
-          .eq('is_optional', false);
-
-      final Map<String, Set<String>> recipeMap = {};
-      for (final row in response as List<dynamic>) {
-        final recipeId = row['recipe_id'] as String;
-        final ingredientId = row['ingredient_id'] as String;
-        recipeMap.putIfAbsent(recipeId, () => <String>{}).add(ingredientId);
-      }
-
-      return Right(recipeMap);
-    } on PostgrestException catch (e) {
-      return Left(ErrorModel(errorMessage: e.message));
-    } catch (_) {
-      return const Left(
-        ErrorModel(errorMessage: 'تعذر حساب عدد الوصفات المتاحة.'),
-      );
-    }
-  }
 }

@@ -24,8 +24,4 @@ abstract class KitchenRepo {
   });
 
   Future<Either<ErrorModel, void>> deletePantryItem(String id);
-
-  /// Returns a map of `recipeId -> Set of required ingredientIds`.
-  Future<Either<ErrorModel, Map<String, Set<String>>>>
-      getRecipeRequiredIngredients();
 }

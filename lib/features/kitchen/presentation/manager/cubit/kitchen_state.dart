@@ -7,7 +7,6 @@ class KitchenState {
   final bool isSubmitting;
   final List<PantryItemModel> pantryItems;
   final List<IngredientModel> catalogIngredients;
-  final Map<String, Set<String>> recipeRequirements;
   final String searchQuery;
   final String selectedCategory;
   final String? errorMessage;
@@ -17,7 +16,6 @@ class KitchenState {
     this.isSubmitting = false,
     this.pantryItems = const [],
     this.catalogIngredients = const [],
-    this.recipeRequirements = const {},
     this.searchQuery = '',
     this.selectedCategory = 'الكل',
     this.errorMessage,
@@ -46,24 +44,6 @@ class KitchenState {
     return counts;
   }
 
-  /// 3) How many recipes can be cooked completely with current pantry items
-  int get cookableRecipesCount {
-    if (pantryItems.isEmpty || recipeRequirements.isEmpty) return 0;
-
-    final myIngredientIds = pantryItems
-        .where((item) => item.ingredientId != null && item.quantity > 0)
-        .map((item) => item.ingredientId!)
-        .toSet();
-
-    int count = 0;
-    for (final requiredIds in recipeRequirements.values) {
-      if (requiredIds.isNotEmpty && myIngredientIds.containsAll(requiredIds)) {
-        count++;
-      }
-    }
-    return count;
-  }
-
   /// Helper for Smart Merge preview in Bottom Sheet
   PantryItemModel? findExistingByIngredientId(String ingredientId) {
     for (final item in pantryItems) {
@@ -77,7 +57,6 @@ class KitchenState {
     bool? isSubmitting,
     List<PantryItemModel>? pantryItems,
     List<IngredientModel>? catalogIngredients,
-    Map<String, Set<String>>? recipeRequirements,
     String? searchQuery,
     String? selectedCategory,
     String? errorMessage,
@@ -87,7 +66,6 @@ class KitchenState {
       isSubmitting: isSubmitting ?? this.isSubmitting,
       pantryItems: pantryItems ?? this.pantryItems,
       catalogIngredients: catalogIngredients ?? this.catalogIngredients,
-      recipeRequirements: recipeRequirements ?? this.recipeRequirements,
       searchQuery: searchQuery ?? this.searchQuery,
       selectedCategory: selectedCategory ?? this.selectedCategory,
       errorMessage: errorMessage,

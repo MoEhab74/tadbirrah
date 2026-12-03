@@ -6,6 +6,7 @@ import 'package:tadbirrah/core/functions/animated_snack_bar.dart';
 import 'package:tadbirrah/core/routing/app_routes.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
+import 'package:tadbirrah/core/widgets/app_shimmer.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
 import 'package:tadbirrah/core/widgets/family_top_bar.dart';
 import 'package:tadbirrah/features/home/data/models/recommended_recipe_model.dart';
@@ -103,9 +104,11 @@ class HomeView extends StatelessWidget {
                     // 3. Horizontal Recipe Suggestions Carousel
                     if (state.status == HomeStatus.loading &&
                         suggestions.isEmpty)
-                      SizedBox(
-                        height: 290.h,
-                        child: const Center(child: CircularProgressIndicator()),
+                      Padding(
+                        padding: EdgeInsetsDirectional.symmetric(
+                          horizontal: 24.w,
+                        ),
+                        child: const RecipeCardSkeleton(imageHeight: 150),
                       )
                     else if (suggestions.isEmpty)
                       Padding(
@@ -182,6 +185,21 @@ class _RecipesCarousel extends StatefulWidget {
 
 class _RecipesCarouselState extends State<_RecipesCarousel> {
   final _pageController = PageController(viewportFraction: 0.82);
+  int _currentIndex = 0;
+
+  @override
+  void didUpdateWidget(covariant _RecipesCarousel oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.suggestions != widget.suggestions &&
+        _pageController.hasClients) {
+      _currentIndex = 0;
+      _pageController.animateToPage(
+        0,
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.easeOutCubic,
+      );
+    }
+  }
 
   @override
   void dispose() {
@@ -191,67 +209,94 @@ class _RecipesCarouselState extends State<_RecipesCarousel> {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: 312.h,
-      child: PageView.builder(
-        controller: _pageController,
-        itemCount: widget.suggestions.length,
-        itemBuilder: (context, index) {
-          final item = widget.suggestions[index];
-          final recipe = item.recipe;
-          final isFav = widget.favoriteIds.contains(recipe.id);
+    return Column(
+      children: [
+        SizedBox(
+          height: 312.h,
+          child: PageView.builder(
+            controller: _pageController,
+            itemCount: widget.suggestions.length,
+            onPageChanged: (index) => setState(() => _currentIndex = index),
+            itemBuilder: (context, index) {
+              final item = widget.suggestions[index];
+              final recipe = item.recipe;
+              final isFav = widget.favoriteIds.contains(recipe.id);
 
-          return AnimatedBuilder(
-            animation: _pageController,
-            child: RecipeSuggestionCard(
-              title: recipe.nameAr,
-              matchPercent: item.matchPercent,
-              totalMinutes: recipe.totalTimeMin,
-              availableCount: item.availableCount,
-              totalIngredientsCount: item.totalRequiredCount,
-              missingCostEgp: item.missingCostEgp,
-              imageUrl: recipe.imageUrl,
-              isFavorite: isFav,
-              onFavoriteTap: () => widget.onFavoriteTap(recipe.id),
-              onViewRecipeTap: () {},
-            ),
-            builder: (context, child) {
-              final page = _pageController.hasClients &&
-                      _pageController.position.haveDimensions
-                  ? (_pageController.page ?? 0.0)
-                  : 0.0;
-              final distance = (page - index).abs().clamp(0.0, 1.0);
-              final scale = 1.0 - (distance * 0.10);
-              final opacity = 1.0 - (distance * 0.22);
-
-              return Transform.scale(
-                scale: scale,
-                child: Opacity(
-                  opacity: opacity,
-                  child: Padding(
-                    padding: EdgeInsetsDirectional.symmetric(vertical: 8.h),
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(22.r),
-                        boxShadow: [
-                          BoxShadow(
-                            color: AppColors.roastedEspresso.withValues(
-                              alpha: 0.10 * (1 - distance),
-                            ),
-                            blurRadius: 18 * (1 - distance),
-                            offset: const Offset(0, 8),
-                          ),
-                        ],
-                      ),
-                      child: child,
-                    ),
-                  ),
+              return AnimatedBuilder(
+                animation: _pageController,
+                child: RecipeSuggestionCard(
+                  title: recipe.nameAr,
+                  matchPercent: item.matchPercent,
+                  totalMinutes: recipe.totalTimeMin,
+                  availableCount: item.availableCount,
+                  totalIngredientsCount: item.totalRequiredCount,
+                  missingCostEgp: item.missingCostEgp,
+                  imageUrl: recipe.imageUrl,
+                  isFavorite: isFav,
+                  onFavoriteTap: () => widget.onFavoriteTap(recipe.id),
+                  onViewRecipeTap: () {},
                 ),
+                builder: (context, child) {
+                  final page = _pageController.hasClients &&
+                          _pageController.position.haveDimensions
+                      ? (_pageController.page ?? 0.0)
+                      : 0.0;
+                  final distance = (page - index).abs().clamp(0.0, 1.0);
+                  final scale = 1.0 - (distance * 0.10);
+                  final opacity = 1.0 - (distance * 0.22);
+
+                  return Transform.scale(
+                    scale: scale,
+                    child: Opacity(
+                      opacity: opacity,
+                      child: Padding(
+                        padding: EdgeInsetsDirectional.symmetric(vertical: 8.h),
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(22.r),
+                            boxShadow: [
+                              BoxShadow(
+                                color: AppColors.roastedEspresso.withValues(
+                                  alpha: 0.10 * (1 - distance),
+                                ),
+                                blurRadius: 18 * (1 - distance),
+                                offset: const Offset(0, 8),
+                              ),
+                            ],
+                          ),
+                          child: child,
+                        ),
+                      ),
+                    ),
+                  );
+                },
               );
             },
-          );
-        },
-      ),
+          ),
+        ),
+        if (widget.suggestions.length > 1) ...[
+          const AppSizedBox(height: 8),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: List.generate(widget.suggestions.length, (index) {
+              final isActive = index == _currentIndex;
+              return AnimatedContainer(
+                duration: const Duration(milliseconds: 220),
+                curve: Curves.easeOutCubic,
+                margin: EdgeInsets.symmetric(horizontal: 3.w),
+                width: isActive ? 20.w : 7.w,
+                height: 7.h,
+                decoration: BoxDecoration(
+                  color: isActive
+                      ? AppColors.primary
+                      : AppColors.outlineVariant.withValues(alpha: 0.6),
+                  borderRadius: BorderRadius.circular(100.r),
+                ),
+              );
+            }),
+          ),
+        ],
+      ],
     );
   }
 }

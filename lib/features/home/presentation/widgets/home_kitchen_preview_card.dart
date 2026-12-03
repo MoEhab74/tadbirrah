@@ -3,7 +3,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
-import 'package:tadbirrah/core/widgets/app_buttom.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
 
 class HomeKitchenPreviewCard extends StatelessWidget {
@@ -98,11 +97,41 @@ class HomeKitchenPreviewCard extends StatelessWidget {
               }).toList(),
             ),
           const AppSizedBox(height: 14),
-          AppButton(
-            text: 'افتح مطبخي وسجّل المتاح',
-            height: 46.h,
-            icon: HugeIcons.strokeRoundedKitchenUtensils,
-            onPressed: onOpenKitchenTap,
+          Material(
+            color: AppColors.surfaceContainerLow,
+            borderRadius: BorderRadius.circular(14.r),
+            child: InkWell(
+              onTap: onOpenKitchenTap,
+              borderRadius: BorderRadius.circular(14.r),
+              splashColor: AppColors.primary.withValues(alpha: 0.10),
+              child: Container(
+                height: 48.h,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(14.r),
+                  border: Border.all(
+                    color: AppColors.primary.withValues(alpha: 0.28),
+                  ),
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    HugeIcon(
+                      icon: HugeIcons.strokeRoundedKitchenUtensils,
+                      size: 18.sp,
+                      color: AppColors.primary,
+                    ),
+                    const AppSizedBox(width: 8),
+                    Text(
+                      'افتحي مطبخي وسجّلي المتاح',
+                      style: AppTextStyles.semiBold14.copyWith(
+                        color: AppColors.primary,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
           ),
         ],
       ),

@@ -11,10 +11,12 @@ class KitchenHeaderSection extends StatelessWidget {
     super.key,
     required this.familyName,
     required this.totalItemsCount,
+    this.onAddTap,
   });
 
   final String familyName;
   final int totalItemsCount;
+  final VoidCallback? onAddTap;
 
   @override
   Widget build(BuildContext context) {
@@ -42,41 +44,43 @@ class KitchenHeaderSection extends StatelessWidget {
                 ),
                 const AppSizedBox(height: 2),
                 Text(
-                  'كل مكونات البيت في مكان واحد',
+                  '$totalItemsCount صنف متوفر في البيت',
                   style: AppTextStyles.regular12.copyWith(
                     color: AppColors.onSurfaceVariant,
                   ),
                 ),
               ],
             ),
-            Container(
-              padding: EdgeInsetsDirectional.symmetric(
-                horizontal: 12.w,
-                vertical: 6.h,
-              ),
-              decoration: BoxDecoration(
-                color: AppColors.surfaceContainerHigh,
+            Material(
+              color: AppColors.primary,
+              borderRadius: BorderRadius.circular(100.r),
+              child: InkWell(
+                onTap: onAddTap,
                 borderRadius: BorderRadius.circular(100.r),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Container(
-                    width: 6.w,
-                    height: 6.w,
-                    decoration: const BoxDecoration(
-                      color: AppColors.primary,
-                      shape: BoxShape.circle,
-                    ),
+                child: Padding(
+                  padding: EdgeInsetsDirectional.symmetric(
+                    horizontal: 14.w,
+                    vertical: 9.h,
                   ),
-                  const AppSizedBox(width: 6),
-                  Text(
-                    '$totalItemsCount صنف متوفر في البيت',
-                    style: AppTextStyles.semiBold12.copyWith(
-                      color: AppColors.primary,
-                    ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      HugeIcon(
+                        icon: HugeIcons.strokeRoundedAdd01,
+                        size: 16.sp,
+                        color: AppColors.onPrimary,
+                      ),
+                      const AppSizedBox(width: 6),
+                      Text(
+                        'إضافة مكون',
+                        style: AppTextStyles.semiBold12.copyWith(
+                          color: AppColors.onPrimary,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ],
                   ),
-                ],
+                ),
               ),
             ),
           ],

@@ -156,6 +156,20 @@ class FavoritesCubit extends Cubit<FavoritesState> {
     );
   }
 
+  /// Restores a recently removed favorite (used for Undo SnackBar)
+  Future<void> restoreFavorite(RecommendedRecipeModel item) async {
+    final alreadyExists =
+        state.favorites.any((e) => e.recipe.id == item.recipe.id);
+    if (!alreadyExists) {
+      emit(state.copyWith(favorites: [item, ...state.favorites]));
+    }
+
+    await favoritesRepo.toggleFavorite(
+      recipeId: item.recipe.id,
+      isCurrentlyFavorite: false,
+    );
+  }
+
   @override
   Future<void> close() {
     _favoritesSub.cancel();

@@ -61,7 +61,7 @@ class _RefreshSuggestionsCardState extends State<RefreshSuggestionsCard> {
                     ),
                     const AppSizedBox(height: 2),
                     Text(
-                      'هات بدائل تانية على قد ميزانيتك',
+                      'هاتي بدائل تانية على قد ميزانيتك',
                       style: AppTextStyles.regular12.copyWith(
                         color: AppColors.onSurfaceVariant,
                       ),
@@ -94,7 +94,7 @@ class _RefreshSuggestionsCardState extends State<RefreshSuggestionsCard> {
                     ),
                     const AppSizedBox(width: 6),
                     Text(
-                      'غيّرهم',
+                      'غيّريهم',
                       style: AppTextStyles.semiBold12.copyWith(
                         color: AppColors.onPrimary,
                         fontWeight: FontWeight.w700,

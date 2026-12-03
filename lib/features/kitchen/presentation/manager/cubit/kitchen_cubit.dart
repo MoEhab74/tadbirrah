@@ -23,11 +23,9 @@ class KitchenCubit extends Cubit<KitchenState> {
 
     final pantryFuture = kitchenRepo.getPantryItems();
     final catalogFuture = householdRepo.getAllIngredients();
-    final recipesFuture = kitchenRepo.getRecipeRequiredIngredients();
 
     final pantryResult = await pantryFuture;
     final catalogResult = await catalogFuture;
-    final recipesResult = await recipesFuture;
 
     pantryResult.fold(
       (error) => emit(
@@ -38,14 +36,12 @@ class KitchenCubit extends Cubit<KitchenState> {
       ),
       (pantryItems) {
         final catalog = catalogResult.getOrElse(() => state.catalogIngredients);
-        final recipes = recipesResult.getOrElse(() => state.recipeRequirements);
 
         emit(
           state.copyWith(
             status: KitchenStatus.success,
             pantryItems: pantryItems,
             catalogIngredients: catalog,
-            recipeRequirements: recipes,
           ),
         );
       },
@@ -192,6 +188,27 @@ class KitchenCubit extends Cubit<KitchenState> {
           pantryItems: updatedList,
           selectedCategory: validCategory ? state.selectedCategory : 'الكل',
         ));
+      },
+    );
+  }
+
+  /// Restores a recently deleted pantry item (used for Undo SnackBar)
+  Future<void> restoreDeletedItem(PantryItemModel item) async {
+    final ingredientId = item.ingredientId;
+    if (ingredientId == null) return;
+
+    final result = await kitchenRepo.addPantryItem(
+      ingredientId: ingredientId,
+      quantity: item.quantity,
+      unit: item.unit,
+      storageLocation: item.storageLocation,
+      expiryDate: item.expiryDate,
+    );
+
+    result.fold(
+      (error) => emit(state.copyWith(errorMessage: error.errorMessage)),
+      (restoredItem) {
+        emit(state.copyWith(pantryItems: [restoredItem, ...state.pantryItems]));
       },
     );
   }

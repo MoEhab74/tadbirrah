@@ -106,8 +106,8 @@ class KitchenIngredientCard extends StatelessWidget {
           const AppSizedBox(width: 8),
           Container(
             padding: EdgeInsetsDirectional.symmetric(
-              horizontal: 6.w,
-              vertical: 4.h,
+              horizontal: 4.w,
+              vertical: 2.h,
             ),
             decoration: BoxDecoration(
               color: AppColors.surface,
@@ -119,16 +119,26 @@ class KitchenIngredientCard extends StatelessWidget {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                InkWell(
-                  onTap: onIncrement,
-                  child: Icon(
-                    Icons.add_rounded,
-                    size: 16.sp,
-                    color: AppColors.primary,
+                Material(
+                  color: Colors.transparent,
+                  child: InkWell(
+                    onTap: onIncrement,
+                    borderRadius: BorderRadius.circular(8.r),
+                    child: SizedBox(
+                      width: 30.w,
+                      height: 30.w,
+                      child: Center(
+                        child: Icon(
+                          Icons.add_rounded,
+                          size: 18.sp,
+                          color: AppColors.primary,
+                        ),
+                      ),
+                    ),
                   ),
                 ),
                 Padding(
-                  padding: EdgeInsetsDirectional.symmetric(horizontal: 6.w),
+                  padding: EdgeInsetsDirectional.symmetric(horizontal: 4.w),
                   child: Text(
                     quantityText,
                     style: AppTextStyles.semiBold12.copyWith(
@@ -136,26 +146,44 @@ class KitchenIngredientCard extends StatelessWidget {
                     ),
                   ),
                 ),
-                InkWell(
-                  onTap: onDecrement,
-                  child: Icon(
-                    Icons.remove_rounded,
-                    size: 16.sp,
-                    color: AppColors.onSurfaceVariant,
+                Material(
+                  color: Colors.transparent,
+                  child: InkWell(
+                    onTap: onDecrement,
+                    borderRadius: BorderRadius.circular(8.r),
+                    child: SizedBox(
+                      width: 30.w,
+                      height: 30.w,
+                      child: Center(
+                        child: Icon(
+                          Icons.remove_rounded,
+                          size: 18.sp,
+                          color: AppColors.onSurfaceVariant,
+                        ),
+                      ),
+                    ),
                   ),
                 ),
               ],
             ),
           ),
-          const AppSizedBox(width: 6),
-          InkWell(
-            onTap: onDelete,
-            child: Padding(
-              padding: EdgeInsets.all(4.r),
-              child: HugeIcon(
-                icon: HugeIcons.strokeRoundedDelete02,
-                size: 18.sp,
-                color: AppColors.outline,
+          const AppSizedBox(width: 8),
+          Material(
+            color: AppColors.surfaceContainerLow,
+            borderRadius: BorderRadius.circular(10.r),
+            child: InkWell(
+              onTap: onDelete,
+              borderRadius: BorderRadius.circular(10.r),
+              child: SizedBox(
+                width: 34.w,
+                height: 34.w,
+                child: Center(
+                  child: HugeIcon(
+                    icon: HugeIcons.strokeRoundedDelete02,
+                    size: 18.sp,
+                    color: AppColors.outline,
+                  ),
+                ),
               ),
             ),
           ),
