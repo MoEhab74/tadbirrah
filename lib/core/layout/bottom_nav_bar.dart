@@ -32,15 +32,19 @@ class CustomBottomNavBar extends StatelessWidget {
       top: false,
       child: Padding(
         padding: EdgeInsetsDirectional.fromSTEB(20.w, 0, 20.w, 6.h),
+        // The first layer of the Glassmorphism effect: a container with a shadow and rounded corners
         child: Container(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(30.r),
             boxShadow: AppShadows.floating,
           ),
+          // The second layer of the Glassmorphism effect: a ClipRRect to detect the rounded corners for the BackdropFilter
           child: ClipRRect(
             borderRadius: BorderRadius.circular(30.r),
+            // The third layer of the Glassmorphism effect: a BackdropFilter to apply the blur effect
             child: BackdropFilter(
               filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14),
+              // The fourth layer of the Glassmorphism effect: a container with a gradient and border to create the glass-like appearance
               child: Container(
                 height: 68.h,
                 padding: EdgeInsets.symmetric(horizontal: 8.w),

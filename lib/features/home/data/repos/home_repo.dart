@@ -6,11 +6,4 @@ abstract class HomeRepo {
   Future<Either<ErrorModel, List<RecipeModel>>> getAllRecipesWithIngredients();
 
   Future<Either<ErrorModel, Set<String>>> getRecentMealLogIds({int days = 7});
-
-  Future<Either<ErrorModel, Set<String>>> getFavoriteRecipeIds();
-
-  Future<Either<ErrorModel, void>> toggleFavorite({
-    required String recipeId,
-    required bool isCurrentlyFavorite,
-  });
 }

@@ -1,6 +1,7 @@
 import 'package:bloc/bloc.dart';
 import 'package:tadbirrah/core/shared/household/data/models/household_model.dart';
 import 'package:tadbirrah/core/shared/household/data/repos/household_repo.dart';
+import 'package:tadbirrah/features/favorites/data/repos/favorites_repo.dart';
 import 'package:tadbirrah/features/home/data/models/recipe_model.dart';
 import 'package:tadbirrah/features/home/data/models/recommended_recipe_model.dart';
 import 'package:tadbirrah/features/home/data/repos/home_repo.dart';
@@ -14,12 +15,14 @@ class HomeCubit extends Cubit<HomeState> {
   final HomeRepo homeRepo;
   final KitchenRepo kitchenRepo;
   final HouseholdRepo householdRepo;
+  final FavoritesRepo favoritesRepo;
   final RecipeRecommendationEngine recommendationEngine;
 
   HomeCubit({
     required this.homeRepo,
     required this.kitchenRepo,
     required this.householdRepo,
+    required this.favoritesRepo,
     required this.recommendationEngine,
   }) : super(const HomeState());
 
@@ -31,7 +34,7 @@ class HomeCubit extends Cubit<HomeState> {
     final pantryFuture = kitchenRepo.getPantryItems();
     final recipesFuture = homeRepo.getAllRecipesWithIngredients();
     final mealLogsFuture = homeRepo.getRecentMealLogIds();
-    final favoritesFuture = homeRepo.getFavoriteRecipeIds();
+    final favoritesFuture = favoritesRepo.getFavoriteRecipeIds();
 
     final householdResult = await householdFuture;
     final pantryResult = await pantryFuture;
@@ -101,7 +104,7 @@ class HomeCubit extends Cubit<HomeState> {
 
     emit(state.copyWith(favoriteRecipeIds: updatedFavs));
 
-    final result = await homeRepo.toggleFavorite(
+    final result = await favoritesRepo.toggleFavorite(
       recipeId: recipeId,
       isCurrentlyFavorite: isCurrentlyFav,
     );
