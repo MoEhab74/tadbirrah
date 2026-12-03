@@ -14,6 +14,7 @@ import 'package:tadbirrah/core/shared/household/data/repos/household_repo_impl.d
 import 'package:tadbirrah/features/household_setup/presentation/manager/cubit/household_setup_cubit.dart';
 import 'package:tadbirrah/features/favorites/data/repos/favorites_repo.dart';
 import 'package:tadbirrah/features/favorites/data/repos/favorites_repo_impl.dart';
+import 'package:tadbirrah/features/favorites/presentation/manager/cubit/favorites_cubit.dart';
 import 'package:tadbirrah/features/home/data/repos/home_repo.dart';
 import 'package:tadbirrah/features/home/data/repos/home_repo_impl.dart';
 import 'package:tadbirrah/features/home/data/services/recipe_recommendation_engine.dart';
@@ -145,6 +146,15 @@ Future<void> setupGetIt() async {
   // Favorites
   getIt.registerLazySingleton<FavoritesRepo>(
     () => FavoritesRepoImpl(supabaseClient: getIt<SupabaseClient>()),
+  );
+
+  getIt.registerFactory<FavoritesCubit>(
+    () => FavoritesCubit(
+      favoritesRepo: getIt<FavoritesRepo>(),
+      kitchenRepo: getIt<KitchenRepo>(),
+      householdRepo: getIt<HouseholdRepo>(),
+      recommendationEngine: getIt<RecipeRecommendationEngine>(),
+    ),
   );
 
   // Home
