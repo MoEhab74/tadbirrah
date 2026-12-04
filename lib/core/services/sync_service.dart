@@ -50,10 +50,19 @@ class SyncService {
             final data = jsonDecode(item.payload!) as Map<String, dynamic>;
             await supabaseClient.from(item.targetTable).upsert(data);
           } else if (item.operation == 'delete') {
-            await supabaseClient
-                .from(item.targetTable)
-                .delete()
-                .eq('id', item.recordId);
+            if (item.targetTable == 'favorites') {
+              final userId = supabaseClient.auth.currentUser!.id;
+              await supabaseClient
+                  .from('favorites')
+                  .delete()
+                  .eq('household_id', userId)
+                  .eq('recipe_id', item.recordId);
+            } else {
+              await supabaseClient
+                  .from(item.targetTable)
+                  .delete()
+                  .eq('id', item.recordId);
+            }
           }
 
           // Remove from queue only after Supabase confirms success

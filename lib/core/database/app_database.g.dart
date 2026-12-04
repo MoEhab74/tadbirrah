@@ -1254,6 +1254,242 @@ class SyncQueueCompanion extends UpdateCompanion<SyncQueueData> {
   }
 }
 
+class $CachedFavoritesTable extends CachedFavorites
+    with TableInfo<$CachedFavoritesTable, CachedFavorite> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $CachedFavoritesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _recipeIdMeta =
+      const VerificationMeta('recipeId');
+  @override
+  late final GeneratedColumn<String> recipeId = GeneratedColumn<String>(
+      'recipe_id', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _recipeJsonMeta =
+      const VerificationMeta('recipeJson');
+  @override
+  late final GeneratedColumn<String> recipeJson = GeneratedColumn<String>(
+      'recipe_json', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _savedAtMeta =
+      const VerificationMeta('savedAt');
+  @override
+  late final GeneratedColumn<DateTime> savedAt = GeneratedColumn<DateTime>(
+      'saved_at', aliasedName, false,
+      type: DriftSqlType.dateTime,
+      requiredDuringInsert: false,
+      defaultValue: currentDateAndTime);
+  @override
+  List<GeneratedColumn> get $columns => [recipeId, recipeJson, savedAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'cached_favorites';
+  @override
+  VerificationContext validateIntegrity(Insertable<CachedFavorite> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('recipe_id')) {
+      context.handle(_recipeIdMeta,
+          recipeId.isAcceptableOrUnknown(data['recipe_id']!, _recipeIdMeta));
+    } else if (isInserting) {
+      context.missing(_recipeIdMeta);
+    }
+    if (data.containsKey('recipe_json')) {
+      context.handle(
+          _recipeJsonMeta,
+          recipeJson.isAcceptableOrUnknown(
+              data['recipe_json']!, _recipeJsonMeta));
+    } else if (isInserting) {
+      context.missing(_recipeJsonMeta);
+    }
+    if (data.containsKey('saved_at')) {
+      context.handle(_savedAtMeta,
+          savedAt.isAcceptableOrUnknown(data['saved_at']!, _savedAtMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {recipeId};
+  @override
+  CachedFavorite map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return CachedFavorite(
+      recipeId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}recipe_id'])!,
+      recipeJson: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}recipe_json'])!,
+      savedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}saved_at'])!,
+    );
+  }
+
+  @override
+  $CachedFavoritesTable createAlias(String alias) {
+    return $CachedFavoritesTable(attachedDatabase, alias);
+  }
+}
+
+class CachedFavorite extends DataClass implements Insertable<CachedFavorite> {
+  final String recipeId;
+  final String recipeJson;
+  final DateTime savedAt;
+  const CachedFavorite(
+      {required this.recipeId,
+      required this.recipeJson,
+      required this.savedAt});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['recipe_id'] = Variable<String>(recipeId);
+    map['recipe_json'] = Variable<String>(recipeJson);
+    map['saved_at'] = Variable<DateTime>(savedAt);
+    return map;
+  }
+
+  CachedFavoritesCompanion toCompanion(bool nullToAbsent) {
+    return CachedFavoritesCompanion(
+      recipeId: Value(recipeId),
+      recipeJson: Value(recipeJson),
+      savedAt: Value(savedAt),
+    );
+  }
+
+  factory CachedFavorite.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return CachedFavorite(
+      recipeId: serializer.fromJson<String>(json['recipeId']),
+      recipeJson: serializer.fromJson<String>(json['recipeJson']),
+      savedAt: serializer.fromJson<DateTime>(json['savedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'recipeId': serializer.toJson<String>(recipeId),
+      'recipeJson': serializer.toJson<String>(recipeJson),
+      'savedAt': serializer.toJson<DateTime>(savedAt),
+    };
+  }
+
+  CachedFavorite copyWith(
+          {String? recipeId, String? recipeJson, DateTime? savedAt}) =>
+      CachedFavorite(
+        recipeId: recipeId ?? this.recipeId,
+        recipeJson: recipeJson ?? this.recipeJson,
+        savedAt: savedAt ?? this.savedAt,
+      );
+  CachedFavorite copyWithCompanion(CachedFavoritesCompanion data) {
+    return CachedFavorite(
+      recipeId: data.recipeId.present ? data.recipeId.value : this.recipeId,
+      recipeJson:
+          data.recipeJson.present ? data.recipeJson.value : this.recipeJson,
+      savedAt: data.savedAt.present ? data.savedAt.value : this.savedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CachedFavorite(')
+          ..write('recipeId: $recipeId, ')
+          ..write('recipeJson: $recipeJson, ')
+          ..write('savedAt: $savedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(recipeId, recipeJson, savedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is CachedFavorite &&
+          other.recipeId == this.recipeId &&
+          other.recipeJson == this.recipeJson &&
+          other.savedAt == this.savedAt);
+}
+
+class CachedFavoritesCompanion extends UpdateCompanion<CachedFavorite> {
+  final Value<String> recipeId;
+  final Value<String> recipeJson;
+  final Value<DateTime> savedAt;
+  final Value<int> rowid;
+  const CachedFavoritesCompanion({
+    this.recipeId = const Value.absent(),
+    this.recipeJson = const Value.absent(),
+    this.savedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  CachedFavoritesCompanion.insert({
+    required String recipeId,
+    required String recipeJson,
+    this.savedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  })  : recipeId = Value(recipeId),
+        recipeJson = Value(recipeJson);
+  static Insertable<CachedFavorite> custom({
+    Expression<String>? recipeId,
+    Expression<String>? recipeJson,
+    Expression<DateTime>? savedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (recipeId != null) 'recipe_id': recipeId,
+      if (recipeJson != null) 'recipe_json': recipeJson,
+      if (savedAt != null) 'saved_at': savedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  CachedFavoritesCompanion copyWith(
+      {Value<String>? recipeId,
+      Value<String>? recipeJson,
+      Value<DateTime>? savedAt,
+      Value<int>? rowid}) {
+    return CachedFavoritesCompanion(
+      recipeId: recipeId ?? this.recipeId,
+      recipeJson: recipeJson ?? this.recipeJson,
+      savedAt: savedAt ?? this.savedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (recipeId.present) {
+      map['recipe_id'] = Variable<String>(recipeId.value);
+    }
+    if (recipeJson.present) {
+      map['recipe_json'] = Variable<String>(recipeJson.value);
+    }
+    if (savedAt.present) {
+      map['saved_at'] = Variable<DateTime>(savedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CachedFavoritesCompanion(')
+          ..write('recipeId: $recipeId, ')
+          ..write('recipeJson: $recipeJson, ')
+          ..write('savedAt: $savedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -1262,12 +1498,14 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $CachedPantryItemsTable cachedPantryItems =
       $CachedPantryItemsTable(this);
   late final $SyncQueueTable syncQueue = $SyncQueueTable(this);
+  late final $CachedFavoritesTable cachedFavorites =
+      $CachedFavoritesTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
   @override
   List<DatabaseSchemaEntity> get allSchemaEntities =>
-      [cachedIngredients, cachedPantryItems, syncQueue];
+      [cachedIngredients, cachedPantryItems, syncQueue, cachedFavorites];
 }
 
 typedef $$CachedIngredientsTableCreateCompanionBuilder
@@ -1901,6 +2139,150 @@ typedef $$SyncQueueTableProcessedTableManager = ProcessedTableManager<
     ),
     SyncQueueData,
     PrefetchHooks Function()>;
+typedef $$CachedFavoritesTableCreateCompanionBuilder = CachedFavoritesCompanion
+    Function({
+  required String recipeId,
+  required String recipeJson,
+  Value<DateTime> savedAt,
+  Value<int> rowid,
+});
+typedef $$CachedFavoritesTableUpdateCompanionBuilder = CachedFavoritesCompanion
+    Function({
+  Value<String> recipeId,
+  Value<String> recipeJson,
+  Value<DateTime> savedAt,
+  Value<int> rowid,
+});
+
+class $$CachedFavoritesTableFilterComposer
+    extends Composer<_$AppDatabase, $CachedFavoritesTable> {
+  $$CachedFavoritesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get recipeId => $composableBuilder(
+      column: $table.recipeId, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get recipeJson => $composableBuilder(
+      column: $table.recipeJson, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get savedAt => $composableBuilder(
+      column: $table.savedAt, builder: (column) => ColumnFilters(column));
+}
+
+class $$CachedFavoritesTableOrderingComposer
+    extends Composer<_$AppDatabase, $CachedFavoritesTable> {
+  $$CachedFavoritesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get recipeId => $composableBuilder(
+      column: $table.recipeId, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get recipeJson => $composableBuilder(
+      column: $table.recipeJson, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get savedAt => $composableBuilder(
+      column: $table.savedAt, builder: (column) => ColumnOrderings(column));
+}
+
+class $$CachedFavoritesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $CachedFavoritesTable> {
+  $$CachedFavoritesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get recipeId =>
+      $composableBuilder(column: $table.recipeId, builder: (column) => column);
+
+  GeneratedColumn<String> get recipeJson => $composableBuilder(
+      column: $table.recipeJson, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get savedAt =>
+      $composableBuilder(column: $table.savedAt, builder: (column) => column);
+}
+
+class $$CachedFavoritesTableTableManager extends RootTableManager<
+    _$AppDatabase,
+    $CachedFavoritesTable,
+    CachedFavorite,
+    $$CachedFavoritesTableFilterComposer,
+    $$CachedFavoritesTableOrderingComposer,
+    $$CachedFavoritesTableAnnotationComposer,
+    $$CachedFavoritesTableCreateCompanionBuilder,
+    $$CachedFavoritesTableUpdateCompanionBuilder,
+    (
+      CachedFavorite,
+      BaseReferences<_$AppDatabase, $CachedFavoritesTable, CachedFavorite>
+    ),
+    CachedFavorite,
+    PrefetchHooks Function()> {
+  $$CachedFavoritesTableTableManager(
+      _$AppDatabase db, $CachedFavoritesTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$CachedFavoritesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$CachedFavoritesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$CachedFavoritesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<String> recipeId = const Value.absent(),
+            Value<String> recipeJson = const Value.absent(),
+            Value<DateTime> savedAt = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              CachedFavoritesCompanion(
+            recipeId: recipeId,
+            recipeJson: recipeJson,
+            savedAt: savedAt,
+            rowid: rowid,
+          ),
+          createCompanionCallback: ({
+            required String recipeId,
+            required String recipeJson,
+            Value<DateTime> savedAt = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              CachedFavoritesCompanion.insert(
+            recipeId: recipeId,
+            recipeJson: recipeJson,
+            savedAt: savedAt,
+            rowid: rowid,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ));
+}
+
+typedef $$CachedFavoritesTableProcessedTableManager = ProcessedTableManager<
+    _$AppDatabase,
+    $CachedFavoritesTable,
+    CachedFavorite,
+    $$CachedFavoritesTableFilterComposer,
+    $$CachedFavoritesTableOrderingComposer,
+    $$CachedFavoritesTableAnnotationComposer,
+    $$CachedFavoritesTableCreateCompanionBuilder,
+    $$CachedFavoritesTableUpdateCompanionBuilder,
+    (
+      CachedFavorite,
+      BaseReferences<_$AppDatabase, $CachedFavoritesTable, CachedFavorite>
+    ),
+    CachedFavorite,
+    PrefetchHooks Function()>;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -1911,4 +2293,6 @@ class $AppDatabaseManager {
       $$CachedPantryItemsTableTableManager(_db, _db.cachedPantryItems);
   $$SyncQueueTableTableManager get syncQueue =>
       $$SyncQueueTableTableManager(_db, _db.syncQueue);
+  $$CachedFavoritesTableTableManager get cachedFavorites =>
+      $$CachedFavoritesTableTableManager(_db, _db.cachedFavorites);
 }

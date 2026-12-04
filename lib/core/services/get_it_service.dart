@@ -170,7 +170,12 @@ Future<void> setupGetIt() async {
 
   // Favorites
   getIt.registerLazySingleton<FavoritesRepo>(
-    () => FavoritesRepoImpl(supabaseClient: getIt<SupabaseClient>()),
+    () => FavoritesRepoImpl(
+      supabaseClient: getIt<SupabaseClient>(),
+      appDatabase: getIt<AppDatabase>(),
+      connectivityService: getIt<ConnectivityService>(),
+      syncService: getIt<SyncService>(),
+    ),
   );
 
   getIt.registerFactory<FavoritesCubit>(

@@ -49,14 +49,25 @@ class SyncQueue extends Table {
   DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
 }
 
+// Cached favorites table for storing favorite recipes locally for offline access.
+class CachedFavorites extends Table {
+  TextColumn get recipeId => text()();
+  TextColumn get recipeJson => text()(); // JSON الكامل بتاع الوصفة بمقاديرها
+  DateTimeColumn get savedAt => dateTime().withDefault(currentDateAndTime)();
+
+  @override
+  Set<Column> get primaryKey => {recipeId};
+}
+
 // DAO (Data Access Object) for the local database,
 // providing methods to interact with cached ingredients, pantry items, and sync queue.
-@DriftDatabase(tables: [CachedIngredients, CachedPantryItems, SyncQueue])
+@DriftDatabase(
+    tables: [CachedIngredients, CachedPantryItems, SyncQueue, CachedFavorites])
 class AppDatabase extends _$AppDatabase {
   AppDatabase() : super(_openConnection());
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -66,6 +77,9 @@ class AppDatabase extends _$AppDatabase {
           }
           if (from < 3) {
             await m.createTable(syncQueue);
+          }
+          if (from < 4) {
+            await m.createTable(cachedFavorites);
           }
         },
       );
@@ -166,5 +180,31 @@ class AppDatabase extends _$AppDatabase {
           ..limit(1))
         .get();
     return rows.isNotEmpty;
+  }
+
+    // ==========================================
+  // CachedFavorites operations
+  // ==========================================
+
+  Future<List<CachedFavorite>> getAllCachedFavorites() {
+    return (select(cachedFavorites)
+          ..orderBy([(t) => OrderingTerm.desc(t.savedAt)]))
+        .get();
+  }
+
+  Future<void> replaceAllFavorites(
+    List<CachedFavoritesCompanion> items,
+  ) async {
+    await transaction(() async {
+      await delete(cachedFavorites).go();
+      await batch((b) {
+        b.insertAllOnConflictUpdate(cachedFavorites, items);
+      });
+    });
+  }
+
+  Future<void> deleteCachedFavorite(String recipeId) async {
+    await (delete(cachedFavorites)..where((t) => t.recipeId.equals(recipeId)))
+        .go();
   }
 }
