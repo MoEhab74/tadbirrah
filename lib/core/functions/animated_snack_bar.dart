@@ -67,6 +67,41 @@ class AppSnackBar {
     );
   }
 
+  /// Bottom floating SnackBar with an Undo action that always auto-dismisses.
+  static void showUndo(
+    BuildContext context, {
+    required String message,
+    required VoidCallback onUndo,
+    String actionLabel = 'تراجع',
+    Duration duration = const Duration(seconds: 4),
+  }) {
+    final messenger = ScaffoldMessenger.of(context);
+    messenger.hideCurrentSnackBar();
+    final controller = messenger.showSnackBar(
+      SnackBar(
+        duration: duration,
+        behavior: SnackBarBehavior.floating,
+        backgroundColor: AppColors.inverseSurface,
+        margin: EdgeInsetsDirectional.fromSTEB(16.w, 0, 16.w, 16.h),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(14.r),
+        ),
+        content: Text(
+          message,
+          style: AppTextStyles.semiBold12.copyWith(
+            color: AppColors.inverseOnSurface,
+          ),
+        ),
+        action: SnackBarAction(
+          label: actionLabel,
+          textColor: AppColors.primaryFixedDim,
+          onPressed: onUndo,
+        ),
+      ),
+    );
+    Future.delayed(duration, controller.close);
+  }
+
   static void _show(
     BuildContext context, {
     required String message,

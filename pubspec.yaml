@@ -50,9 +50,11 @@ dependencies:
   flutter_dotenv: ^6.0.2
   google_sign_in: ^6.2.1
 
-  # Database
+  # Database & Offline Sync
   drift: ^2.28.0
   drift_flutter: ^0.2.4
+  connectivity_plus: ^6.1.4
+  uuid: ^4.5.1
 
 dev_dependencies:
   flutter_test:

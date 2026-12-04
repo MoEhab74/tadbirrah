@@ -1,20 +1,32 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:dartz/dartz.dart';
-import 'package:drift/drift.dart';
+import 'package:drift/drift.dart' show Value;
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:tadbirrah/core/database/app_database.dart';
 import 'package:tadbirrah/core/errors/errors/error_model.dart';
+import 'package:tadbirrah/core/services/connectivity_service.dart';
+import 'package:tadbirrah/core/services/sync_service.dart';
 import 'package:tadbirrah/core/shared/household/data/models/ingredient_model.dart';
 import 'package:tadbirrah/features/kitchen/data/models/pantry_item_model.dart';
 import 'package:tadbirrah/features/kitchen/data/repos/kitchen_repo.dart';
+import 'package:uuid/uuid.dart';
 
 class KitchenRepoImpl implements KitchenRepo {
   final SupabaseClient supabaseClient;
-  final _pantryChangesController = StreamController<void>.broadcast();
   final AppDatabase appDatabase;
+  final ConnectivityService connectivityService;
+  final SyncService syncService;
+  final _pantryChangesController = StreamController<void>.broadcast();
+  final _uuid = const Uuid();
 
-  KitchenRepoImpl({required this.supabaseClient, required this.appDatabase});
+  KitchenRepoImpl({
+    required this.supabaseClient,
+    required this.appDatabase,
+    required this.connectivityService,
+    required this.syncService,
+  });
 
   @override
   Stream<void> get onPantryChanged => _pantryChangesController.stream;
@@ -23,12 +35,23 @@ class KitchenRepoImpl implements KitchenRepo {
 
   @override
   Future<Either<ErrorModel, List<PantryItemModel>>> getPantryItems() async {
-    try {
-      final userId = _userId;
-      if (userId == null) {
-        return const Left(ErrorModel(errorMessage: 'يرجى تسجيل الدخول أولاً.'));
-      }
+    final userId = _userId;
+    if (userId == null) {
+      return const Left(ErrorModel(errorMessage: 'يرجى تسجيل الدخول أولاً.'));
+    }
 
+    // 1) If offline, read immediately from Drift (0ms, no Supabase warnings!)
+    if (!await connectivityService.isConnected) {
+      final cached = await appDatabase.getAllCachedPantryItems();
+      return Right(cached.map(_toModel).toList());
+    }
+
+    // 2) Push any pending offline edits to Supabase BEFORE pulling fresh data
+    if (await appDatabase.hasPendingSyncForTable('pantry_items')) {
+      await syncService.syncPendingChanges();
+    }
+
+    try {
       final response = await supabaseClient
           .from('pantry_items')
           .select('*, ingredients(*)')
@@ -39,22 +62,17 @@ class KitchenRepoImpl implements KitchenRepo {
           .map((e) => PantryItemModel.fromJson(e as Map<String, dynamic>))
           .toList();
 
-      // 1) Cache the fetched pantry items locally for future offline use.
-      final companions = items.map((item) => _toCompanion(item)).toList();
+      final companions = items.map(_toCompanion).toList();
       await appDatabase.replacePantryItems(companions);
-      _pantryChangesController.add(null);
 
       return Right(items);
     } on PostgrestException catch (e) {
       return Left(ErrorModel(errorMessage: e.message));
     } catch (_) {
-      // 2) Offline fallback: read cached pantry items from Drift.
       final cached = await appDatabase.getAllCachedPantryItems();
       if (cached.isNotEmpty) {
-        final models = cached.map((row) => _toModel(row)).toList();
-        return Right(models);
+        return Right(cached.map(_toModel).toList());
       }
-
       return const Left(
         ErrorModel(errorMessage: 'تعذر تحميل مكونات المطبخ، حاول مرة أخرى.'),
       );
@@ -69,38 +87,78 @@ class KitchenRepoImpl implements KitchenRepo {
     required String storageLocation,
     DateTime? expiryDate,
   }) async {
-    try {
-      final userId = _userId;
-      if (userId == null) {
-        return const Left(ErrorModel(errorMessage: 'يرجى تسجيل الدخول أولاً.'));
-      }
+    final userId = _userId;
+    if (userId == null) {
+      return const Left(ErrorModel(errorMessage: 'يرجى تسجيل الدخول أولاً.'));
+    }
 
+    // 1) Generate UUID locally so local & remote rows share the exact same ID
+    final newId = _uuid.v4();
+    final cachedIng = await appDatabase.getCachedIngredientById(ingredientId);
+    final localItem = PantryItemModel(
+      id: newId,
+      householdId: userId,
+      ingredientId: ingredientId,
+      quantity: quantity,
+      unit: unit,
+      storageLocation: storageLocation,
+      expiryDate: expiryDate,
+      ingredient: cachedIng != null
+          ? IngredientModel(
+              id: cachedIng.id,
+              nameAr: cachedIng.nameAr,
+              category: cachedIng.category,
+              defaultUnit: cachedIng.defaultUnit,
+              avgPricePerUnit: cachedIng.avgPricePerUnit,
+            )
+          : null,
+    );
+
+    // 2) Save locally in Drift immediately (0ms UI response)
+    await appDatabase.addOrUpdatePantryItem(_toCompanion(localItem));
+    _pantryChangesController.add(null);
+
+    final payload = <String, dynamic>{
+      'id': newId,
+      'household_id': userId,
+      'ingredient_id': ingredientId,
+      'quantity': quantity,
+      'unit': unit,
+      'storage_location': storageLocation,
+      if (expiryDate != null)
+        'expiry_date': expiryDate.toIso8601String().split('T').first,
+    };
+
+    // 3) If offline -> enqueue in SyncQueue and return immediately!
+    if (!await connectivityService.isConnected) {
+      await appDatabase.enqueueSync(
+        tableName: 'pantry_items',
+        operation: 'upsert',
+        recordId: newId,
+        payload: jsonEncode(payload),
+      );
+      return Right(localItem);
+    }
+
+    // 4) If online -> send to Supabase (enqueue if request fails)
+    try {
       final response = await supabaseClient
           .from('pantry_items')
-          .insert({
-            'household_id': userId,
-            'ingredient_id': ingredientId,
-            'quantity': quantity,
-            'unit': unit,
-            'storage_location': storageLocation,
-            if (expiryDate != null)
-              'expiry_date': expiryDate.toIso8601String().split('T').first,
-          })
+          .upsert(payload)
           .select('*, ingredients(*)')
           .single();
 
-      final item = PantryItemModel.fromJson(response);
-      // 3) Cache the new pantry item locally.
-      final companion = _toCompanion(item);
-      await appDatabase.addOrUpdatePantryItem(companion);
-      _pantryChangesController.add(null);
-      return Right(item);
-    } on PostgrestException catch (e) {
-      return Left(ErrorModel(errorMessage: e.message));
+      final serverItem = PantryItemModel.fromJson(response);
+      await appDatabase.addOrUpdatePantryItem(_toCompanion(serverItem));
+      return Right(serverItem);
     } catch (_) {
-      return const Left(
-        ErrorModel(errorMessage: 'تعذر إضافة المكون للمطبخ، حاول مرة أخرى.'),
+      await appDatabase.enqueueSync(
+        tableName: 'pantry_items',
+        operation: 'upsert',
+        recordId: newId,
+        payload: jsonEncode(payload),
       );
+      return Right(localItem);
     }
   }
 
@@ -112,52 +170,98 @@ class KitchenRepoImpl implements KitchenRepo {
     String? storageLocation,
     DateTime? expiryDate,
   }) async {
-    try {
-      final data = <String, dynamic>{
-        'quantity': quantity,
-        'updated_at': DateTime.now().toUtc().toIso8601String(),
-        if (unit != null) 'unit': unit,
-        if (storageLocation != null) 'storage_location': storageLocation,
-        if (expiryDate != null)
-          'expiry_date': expiryDate.toIso8601String().split('T').first,
-      };
+    // 1) Update locally in Drift immediately
+    final existingRow = await appDatabase.getCachedPantryItemById(id);
+    if (existingRow == null) {
+      return const Left(
+        ErrorModel(errorMessage: 'تعذر العثور على المكون للتحديث.'),
+      );
+    }
 
+    final localItem = _toModel(existingRow).copyWith(
+      quantity: quantity,
+      unit: unit,
+      storageLocation: storageLocation,
+      expiryDate: expiryDate,
+    );
+
+    await appDatabase.addOrUpdatePantryItem(_toCompanion(localItem));
+    _pantryChangesController.add(null);
+
+    final payload = <String, dynamic>{
+      'id': localItem.id,
+      'household_id': localItem.householdId,
+      if (localItem.ingredientId != null)
+        'ingredient_id': localItem.ingredientId,
+      if (localItem.customName != null) 'custom_name': localItem.customName,
+      'quantity': localItem.quantity,
+      'unit': localItem.unit,
+      'storage_location': localItem.storageLocation,
+      'updated_at': DateTime.now().toUtc().toIso8601String(),
+      if (localItem.expiryDate != null)
+        'expiry_date': localItem.expiryDate!.toIso8601String().split('T').first,
+    };
+
+    // 2) If offline -> enqueue in SyncQueue and return immediately!
+    if (!await connectivityService.isConnected) {
+      await appDatabase.enqueueSync(
+        tableName: 'pantry_items',
+        operation: 'upsert',
+        recordId: id,
+        payload: jsonEncode(payload),
+      );
+      return Right(localItem);
+    }
+
+    // 3) If online -> send to Supabase (enqueue if request fails)
+    try {
       final response = await supabaseClient
           .from('pantry_items')
-          .update(data)
-          .eq('id', id)
+          .upsert(payload)
           .select('*, ingredients(*)')
           .single();
 
-      final item = PantryItemModel.fromJson(response);
-      // 4) Update the cached pantry item locally.
-      final companion = _toCompanion(item);
-      await appDatabase.addOrUpdatePantryItem(companion);
-      _pantryChangesController.add(null);
-      return Right(item);
-    } on PostgrestException catch (e) {
-      return Left(ErrorModel(errorMessage: e.message));
+      final serverItem = PantryItemModel.fromJson(response);
+      await appDatabase.addOrUpdatePantryItem(_toCompanion(serverItem));
+      return Right(serverItem);
     } catch (_) {
-      return const Left(
-        ErrorModel(errorMessage: 'تعذر تحديث كمية المكون، حاول مرة أخرى.'),
+      await appDatabase.enqueueSync(
+        tableName: 'pantry_items',
+        operation: 'upsert',
+        recordId: id,
+        payload: jsonEncode(payload),
       );
+      return Right(localItem);
     }
   }
 
   @override
   Future<Either<ErrorModel, void>> deletePantryItem(String id) async {
+    // 1) Delete locally in Drift immediately
+    await appDatabase.deletePantryItem(id);
+    _pantryChangesController.add(null);
+
+    // 2) If offline -> enqueue in SyncQueue and return immediately!
+    if (!await connectivityService.isConnected) {
+      await appDatabase.enqueueSync(
+        tableName: 'pantry_items',
+        operation: 'delete',
+        recordId: id,
+      );
+      return const Right(null);
+    }
+
+    // 3) If online -> delete from Supabase (enqueue if request fails)
     try {
       await supabaseClient.from('pantry_items').delete().eq('id', id);
-      // 5) Delete the pantry item from the local cache.
-      await appDatabase.deletePantryItem(id);
-      _pantryChangesController.add(null);
       return const Right(null);
-    } on PostgrestException catch (e) {
-      return Left(ErrorModel(errorMessage: e.message));
     } catch (_) {
-      return const Left(
-        ErrorModel(errorMessage: 'تعذر حذف المكون، حاول مرة أخرى.'),
+      await appDatabase.enqueueSync(
+        tableName: 'pantry_items',
+        operation: 'delete',
+        recordId: id,
       );
+      return const Right(null);
     }
   }
 

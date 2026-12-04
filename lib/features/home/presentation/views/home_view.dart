@@ -6,6 +6,7 @@ import 'package:tadbirrah/core/functions/animated_snack_bar.dart';
 import 'package:tadbirrah/core/routing/app_routes.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
+import 'package:tadbirrah/core/widgets/app_offline_widget.dart';
 import 'package:tadbirrah/core/widgets/app_shimmer.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
 import 'package:tadbirrah/core/widgets/family_top_bar.dart';
@@ -31,7 +32,8 @@ class HomeView extends StatelessWidget {
         child: BlocConsumer<HomeCubit, HomeState>(
           listenWhen: (prev, curr) =>
               curr.errorMessage != null &&
-              prev.errorMessage != curr.errorMessage,
+              prev.errorMessage != curr.errorMessage &&
+              curr.recommendedRecipes.isNotEmpty,
           listener: (context, state) {
             if (state.errorMessage != null) {
               AppSnackBar.showError(context, message: state.errorMessage!);
@@ -39,6 +41,8 @@ class HomeView extends StatelessWidget {
           },
           builder: (context, state) {
             final suggestions = state.visibleSuggestions;
+            final isOfflineFailure =
+                state.status == HomeStatus.failure && suggestions.isEmpty;
 
             return RefreshIndicator(
               onRefresh: cubit.loadHomeData,
@@ -48,115 +52,140 @@ class HomeView extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    // 1. Shared Top Bar + Budget Card + Header
+                    // 1. Shared Top Bar
                     Padding(
                       padding: EdgeInsetsDirectional.symmetric(horizontal: 16.w),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          FamilyTopBar(familyName: state.familyName),
-                          const AppSizedBox(height: 16),
-                          HomeBudgetCard(
-                            dailyBudget: state.effectiveBudget,
-                            familySize: state.familySize,
-                            onEditBudgetTap: () => EditBudgetBottomSheet.show(
-                              context,
-                              currentBudget: state.effectiveBudget,
-                              onBudgetSelected: cubit.updateDailyBudget,
-                            ),
-                          ),
-                          const AppSizedBox(height: 20),
+                      child: FamilyTopBar(familyName: state.familyName),
+                    ),
 
-                          // 2. Today's Suggestions Header
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(
-                                'اقتراحات النهارده',
-                                style: AppTextStyles.semiBold20.copyWith(
-                                  color: AppColors.onSurface,
-                                ),
+                    if (isOfflineFailure)
+                      Padding(
+                        padding: EdgeInsetsDirectional.symmetric(
+                          horizontal: 16.w,
+                        ),
+                        child: AppOfflineWidget(
+                          subtitle:
+                              'وصّلي بالإنترنت عشان نجيبلك اقتراحات النهارده على قد ميزانيتك ومطبخك.',
+                          onRetry: cubit.loadHomeData,
+                          secondaryActionLabel: 'افتحي مطبخي (شغال أوفلاين)',
+                          onSecondaryAction: () =>
+                              context.go(AppRoutes.kitchen),
+                        ),
+                      )
+                    else ...[
+                      // Budget Card + Today's Suggestions Header
+                      Padding(
+                        padding: EdgeInsetsDirectional.symmetric(
+                          horizontal: 16.w,
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            const AppSizedBox(height: 16),
+                            HomeBudgetCard(
+                              dailyBudget: state.effectiveBudget,
+                              familySize: state.familySize,
+                              onEditBudgetTap: () => EditBudgetBottomSheet.show(
+                                context,
+                                currentBudget: state.effectiveBudget,
+                                onBudgetSelected: cubit.updateDailyBudget,
                               ),
-                              Container(
-                                padding: EdgeInsetsDirectional.symmetric(
-                                  horizontal: 10.w,
-                                  vertical: 5.h,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: AppColors.tertiaryFixed
-                                      .withValues(alpha: 0.7),
-                                  borderRadius: BorderRadius.circular(100.r),
-                                ),
-                                child: Text(
-                                  '${state.recommendedRecipes.length} وصفة مناسبة',
-                                  style: AppTextStyles.semiBold12.copyWith(
-                                    color: AppColors.onTertiaryFixedVariant,
+                            ),
+                            const AppSizedBox(height: 20),
+
+                            // 2. Today's Suggestions Header
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text(
+                                  'اقتراحات النهارده',
+                                  style: AppTextStyles.semiBold20.copyWith(
+                                    color: AppColors.onSurface,
                                   ),
                                 ),
-                              ),
-                            ],
-                          ),
-                        ],
+                                Container(
+                                  padding: EdgeInsetsDirectional.symmetric(
+                                    horizontal: 10.w,
+                                    vertical: 5.h,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: AppColors.tertiaryFixed
+                                        .withValues(alpha: 0.7),
+                                    borderRadius: BorderRadius.circular(100.r),
+                                  ),
+                                  child: Text(
+                                    '${state.recommendedRecipes.length} وصفة مناسبة',
+                                    style: AppTextStyles.semiBold12.copyWith(
+                                      color: AppColors.onTertiaryFixedVariant,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
-                    const AppSizedBox(height: 12),
+                      const AppSizedBox(height: 12),
 
-                    // 3. Horizontal Recipe Suggestions Carousel
-                    if (state.status == HomeStatus.loading &&
-                        suggestions.isEmpty)
+                      // 3. Horizontal Recipe Suggestions Carousel
+                      if (state.status == HomeStatus.loading &&
+                          suggestions.isEmpty)
+                        Padding(
+                          padding: EdgeInsetsDirectional.symmetric(
+                            horizontal: 24.w,
+                          ),
+                          child: const RecipeCardSkeleton(imageHeight: 150),
+                        )
+                      else if (suggestions.isEmpty)
+                        Padding(
+                          padding: EdgeInsetsDirectional.symmetric(
+                            horizontal: 20.w,
+                            vertical: 32.h,
+                          ),
+                          child: Text(
+                            'مفيش وصفات متاحة حالياً، جربي تزودي الميزانية أو تسحبي لتحت للتحديث.',
+                            textAlign: TextAlign.center,
+                            style: AppTextStyles.semiBold14.copyWith(
+                              color: AppColors.onSurfaceVariant,
+                            ),
+                          ),
+                        )
+                      else
+                        _RecipesCarousel(
+                          suggestions: suggestions,
+                          favoriteIds: state.favoriteRecipeIds,
+                          onFavoriteTap: cubit.toggleFavorite,
+                        ),
+                      const AppSizedBox(height: 16),
+
+                      // 4. Shuffle Suggestions + Kitchen Preview + Quick Actions
                       Padding(
                         padding: EdgeInsetsDirectional.symmetric(
-                          horizontal: 24.w,
+                          horizontal: 16.w,
                         ),
-                        child: const RecipeCardSkeleton(imageHeight: 150),
-                      )
-                    else if (suggestions.isEmpty)
-                      Padding(
-                        padding: EdgeInsetsDirectional.symmetric(
-                          horizontal: 20.w,
-                          vertical: 32.h,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            RefreshSuggestionsCard(
+                              onTap: cubit.shuffleSuggestions,
+                            ),
+                            const AppSizedBox(height: 16),
+                            HomeKitchenPreviewCard(
+                              totalPantryItems: state.pantryItems.length,
+                              previewItems: state.previewPantryLabels,
+                              onOpenKitchenTap: () =>
+                                  context.go(AppRoutes.kitchen),
+                            ),
+                            const AppSizedBox(height: 16),
+                            HomeQuickActionsRow(
+                              totalRecipesCount: state.allRecipes.length,
+                              onAllRecipesTap: () {},
+                              onFamilyVotingTap: () {},
+                            ),
+                          ],
                         ),
-                        child: Text(
-                          'مفيش وصفات متاحة حالياً، جربي تزودي الميزانية أو تسحبي لتحت للتحديث.',
-                          textAlign: TextAlign.center,
-                          style: AppTextStyles.semiBold14.copyWith(
-                            color: AppColors.onSurfaceVariant,
-                          ),
-                        ),
-                      )
-                    else
-                      _RecipesCarousel(
-                        suggestions: suggestions,
-                        favoriteIds: state.favoriteRecipeIds,
-                        onFavoriteTap: cubit.toggleFavorite,
                       ),
-                    const AppSizedBox(height: 16),
-
-                    // 4. Shuffle Suggestions + Kitchen Preview + Quick Actions
-                    Padding(
-                      padding: EdgeInsetsDirectional.symmetric(horizontal: 16.w),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          RefreshSuggestionsCard(
-                            onTap: cubit.shuffleSuggestions,
-                          ),
-                          const AppSizedBox(height: 16),
-                          HomeKitchenPreviewCard(
-                            totalPantryItems: state.pantryItems.length,
-                            previewItems: state.previewPantryLabels,
-                            onOpenKitchenTap: () =>
-                                context.go(AppRoutes.kitchen),
-                          ),
-                          const AppSizedBox(height: 16),
-                          HomeQuickActionsRow(
-                            totalRecipesCount: state.allRecipes.length,
-                            onAllRecipesTap: () {},
-                            onFamilyVotingTap: () {},
-                          ),
-                        ],
-                      ),
-                    ),
+                    ],
                   ],
                 ),
               ),

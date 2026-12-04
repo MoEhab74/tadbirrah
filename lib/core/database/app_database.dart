@@ -1,6 +1,8 @@
 import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
 
+// The name of the generated part file for the Drift database.
+// This file defines the local database schema and operations for caching ingredients and pantry items.
 part 'app_database.g.dart';
 
 // A local cache table for ingredients fetched from Supabase.
@@ -37,18 +39,33 @@ class CachedPantryItems extends Table {
   Set<Column> get primaryKey => {id};
 }
 
-@DriftDatabase(tables: [CachedIngredients, CachedPantryItems])
+/// Outbox table storing offline mutations until internet is restored.
+class SyncQueue extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get targetTable => text()();
+  TextColumn get operation => text()(); // 'upsert' | 'delete'
+  TextColumn get recordId => text()();
+  TextColumn get payload => text().nullable()();
+  DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
+}
+
+// DAO (Data Access Object) for the local database,
+// providing methods to interact with cached ingredients, pantry items, and sync queue.
+@DriftDatabase(tables: [CachedIngredients, CachedPantryItems, SyncQueue])
 class AppDatabase extends _$AppDatabase {
   AppDatabase() : super(_openConnection());
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
         onUpgrade: (m, from, to) async {
           if (from < 2) {
             await m.createTable(cachedPantryItems);
+          }
+          if (from < 3) {
+            await m.createTable(syncQueue);
           }
         },
       );
@@ -101,5 +118,53 @@ class AppDatabase extends _$AppDatabase {
   // Delete a pantry item from the local database by its ID.
   Future<void> deletePantryItem(String id) async {
     await (delete(cachedPantryItems)..where((tbl) => tbl.id.equals(id))).go();
+  }
+
+  // Get a single cached pantry item by ID (used for offline updates).
+  Future<CachedPantryItem?> getCachedPantryItemById(String id) {
+    return (select(cachedPantryItems)..where((tbl) => tbl.id.equals(id)))
+        .getSingleOrNull();
+  }
+
+  // Get a single cached ingredient by ID (used for offline pantry additions).
+  Future<CachedIngredient?> getCachedIngredientById(String id) {
+    return (select(cachedIngredients)..where((tbl) => tbl.id.equals(id)))
+        .getSingleOrNull();
+  }
+
+  // ==========================================
+  // SyncQueue (Outbox) operations
+  // ==========================================
+
+  Future<void> enqueueSync({
+    required String tableName,
+    required String operation,
+    required String recordId,
+    String? payload,
+  }) async {
+    await into(syncQueue).insert(
+      SyncQueueCompanion.insert(
+        targetTable: tableName,
+        operation: operation,
+        recordId: recordId,
+        payload: Value(payload),
+      ),
+    );
+  }
+
+  Future<List<SyncQueueData>> getPendingSyncItems() {
+    return (select(syncQueue)..orderBy([(t) => OrderingTerm.asc(t.id)])).get();
+  }
+
+  Future<void> deleteSyncItem(int id) async {
+    await (delete(syncQueue)..where((t) => t.id.equals(id))).go();
+  }
+
+  Future<bool> hasPendingSyncForTable(String table) async {
+    final rows = await (select(syncQueue)
+          ..where((t) => t.targetTable.equals(table))
+          ..limit(1))
+        .get();
+    return rows.isNotEmpty;
   }
 }

@@ -157,34 +157,12 @@ class KitchenView extends StatelessWidget {
                             onDecrement: () => cubit.decrementQuantity(item),
                             onDelete: () {
                               cubit.deleteItem(item.id);
-                              ScaffoldMessenger.of(context)
-                                ..hideCurrentSnackBar()
-                                ..showSnackBar(
-                                  SnackBar(
-                                    behavior: SnackBarBehavior.floating,
-                                    margin: EdgeInsetsDirectional.fromSTEB(
-                                      16.w,
-                                      0,
-                                      16.w,
-                                      90.h,
-                                    ),
-                                    shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(14.r),
-                                    ),
-                                    content: Text(
-                                      'تم حذف "${item.displayName}" من مطبخك',
-                                      style: AppTextStyles.semiBold12.copyWith(
-                                        color: Colors.white,
-                                      ),
-                                    ),
-                                    action: SnackBarAction(
-                                      label: 'تراجع',
-                                      textColor: AppColors.primaryFixedDim,
-                                      onPressed: () =>
-                                          cubit.restoreDeletedItem(item),
-                                    ),
-                                  ),
-                                );
+                              AppSnackBar.showUndo(
+                                context,
+                                message:
+                                    'تم حذف "${item.displayName}" من مطبخك',
+                                onUndo: () => cubit.restoreDeletedItem(item),
+                              );
                             },
                           );
                         },

@@ -77,18 +77,21 @@ class HouseholdRepoImpl implements HouseholdRepo {
           .map((json) => IngredientModel.fromJson(json as Map<String, dynamic>))
           .toList();
 
+      // Map the fetched ingredients to Drift companions and save them in the local database for offline access.
+      final companions = ingredients
+          .map(
+            (item) => CachedIngredientsCompanion.insert(
+              id: item.id,
+              nameAr: item.nameAr,
+              category: item.category,
+              defaultUnit: item.defaultUnit,
+              avgPricePerUnit: Value(item.avgPricePerUnit),
+            ),
+          )
+          .toList();
+
       await appDatabase.saveIngredients(
-        ingredients
-            .map(
-              (item) => CachedIngredientsCompanion.insert(
-                id: item.id,
-                nameAr: item.nameAr,
-                category: item.category,
-                defaultUnit: item.defaultUnit,
-                avgPricePerUnit: Value(item.avgPricePerUnit),
-              ),
-            )
-            .toList(),
+        companions,
       );
 
       return Right(ingredients);

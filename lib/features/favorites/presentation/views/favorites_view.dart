@@ -5,8 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:tadbirrah/core/functions/animated_snack_bar.dart';
 import 'package:tadbirrah/core/routing/app_routes.dart';
 import 'package:tadbirrah/core/shared/household/cubit/household_cubit.dart';
-import 'package:tadbirrah/core/theme/styles/app_colors.dart';
-import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
+import 'package:tadbirrah/core/widgets/app_offline_widget.dart';
 import 'package:tadbirrah/core/widgets/app_shimmer.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
 import 'package:tadbirrah/features/favorites/presentation/manager/cubit/favorites_cubit.dart';
@@ -31,7 +30,8 @@ class FavoritesView extends StatelessWidget {
         child: BlocConsumer<FavoritesCubit, FavoritesState>(
           listenWhen: (prev, curr) =>
               curr.errorMessage != null &&
-              prev.errorMessage != curr.errorMessage,
+              prev.errorMessage != curr.errorMessage &&
+              curr.favorites.isNotEmpty,
           listener: (context, state) {
             if (state.errorMessage != null) {
               AppSnackBar.showError(context, message: state.errorMessage!);
@@ -65,6 +65,15 @@ class FavoritesView extends StatelessWidget {
                           RecipeCardSkeleton(imageHeight: 165),
                         ],
                       )
+                    else if (state.status == FavoritesStatus.failure &&
+                        state.favorites.isEmpty)
+                      AppOfflineWidget(
+                        subtitle:
+                            'وصّلي بالإنترنت عشان نعرض وجباتك المفضلة ونحسب جاهزيتها من مطبخك.',
+                        onRetry: cubit.loadFavorites,
+                        secondaryActionLabel: 'افتحي مطبخي (شغال أوفلاين)',
+                        onSecondaryAction: () => context.go(AppRoutes.kitchen),
+                      )
                     else if (state.favorites.isEmpty)
                       FavoritesEmptyState(
                         onExploreTap: () => context.go(AppRoutes.home),
@@ -96,34 +105,12 @@ class FavoritesView extends StatelessWidget {
                             item: item,
                             onRemoveFavorite: () {
                               cubit.removeFavorite(item.recipe.id);
-                              ScaffoldMessenger.of(context)
-                                ..hideCurrentSnackBar()
-                                ..showSnackBar(
-                                  SnackBar(
-                                    behavior: SnackBarBehavior.floating,
-                                    margin: EdgeInsetsDirectional.fromSTEB(
-                                      16.w,
-                                      0,
-                                      16.w,
-                                      90.h,
-                                    ),
-                                    shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(14.r),
-                                    ),
-                                    content: Text(
-                                      'تمت إزالة "${item.recipe.nameAr}" من المفضلة',
-                                      style: AppTextStyles.semiBold12.copyWith(
-                                        color: Colors.white,
-                                      ),
-                                    ),
-                                    action: SnackBarAction(
-                                      label: 'تراجع',
-                                      textColor: AppColors.primaryFixedDim,
-                                      onPressed: () =>
-                                          cubit.restoreFavorite(item),
-                                    ),
-                                  ),
-                                );
+                              AppSnackBar.showUndo(
+                                context,
+                                message:
+                                    'تمت إزالة "${item.recipe.nameAr}" من المفضلة',
+                                onUndo: () => cubit.restoreFavorite(item),
+                              );
                             },
                             onViewRecipeTap: () {},
                           );

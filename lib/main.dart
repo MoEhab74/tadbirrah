@@ -9,6 +9,7 @@ import 'package:tadbirrah/core/routing/app_routes.dart';
 import 'package:tadbirrah/core/services/household_setup_service.dart';
 import 'package:tadbirrah/core/services/logged_in_service.dart';
 import 'package:tadbirrah/core/services/onboarding_service.dart';
+import 'package:tadbirrah/core/services/sync_service.dart';
 import 'core/cache/cache_helper.dart';
 import 'core/routing/app_router.dart';
 import 'core/services/get_it_service.dart';
@@ -35,6 +36,9 @@ void main() async {
     publishableKey:
         ApiKeys.supabasePublishableKey ?? 'YOUR_SUPABASE_PUBLISHABLE_KEY',
   );
+
+  // Start offline-to-online sync listener
+  getIt<SyncService>().startListening();
   // Determine the initial route based on onboarding, auth, and household setup status
   final initialLocation = await _getInitialLocation();
   AppRouter.init(initialLocation);
