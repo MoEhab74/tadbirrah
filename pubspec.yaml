@@ -24,10 +24,8 @@ dependencies:
   # Networking
   dio: ^5.8.0+1
   pretty_dio_logger: ^1.4.0
-  retrofit: 4.4.2 # <-- شيلنا الـ ^ عشان يلتزم بالإصدار المتوافق مع الـ generator
 
   # Functional & Error Handling
-  json_annotation: ^4.9.0
   dartz: ^0.10.1
 
   # Local Storage
@@ -52,13 +50,16 @@ dependencies:
   flutter_dotenv: ^6.0.2
   google_sign_in: ^6.2.1
 
+  # Database
+  drift: ^2.28.0
+  drift_flutter: ^0.2.4
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^5.0.0
-  build_runner: ^2.4.15
-  json_serializable: ^6.9.4
-  retrofit_generator: ^9.1.9
+  build_runner: ^2.7.0
+  drift_dev: ^2.28.0
 
 flutter_assets:
   assets_path: assets/

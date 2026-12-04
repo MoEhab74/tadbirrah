@@ -23,6 +23,7 @@ class EditBudgetBottomSheet extends StatelessWidget {
   }) {
     return showModalBottomSheet<void>(
       context: context,
+      useRootNavigator: true,
       backgroundColor: Colors.transparent,
       builder: (_) => EditBudgetBottomSheet(
         currentBudget: currentBudget,
@@ -106,7 +107,6 @@ class EditBudgetBottomSheet extends StatelessWidget {
               );
             }).toList(),
           ),
-          const AppSizedBox(height: 72),
         ],
       ),
     );

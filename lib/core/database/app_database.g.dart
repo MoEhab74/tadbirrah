@@ -1,0 +1,1391 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'app_database.dart';
+
+// ignore_for_file: type=lint
+class $CachedIngredientsTable extends CachedIngredients
+    with TableInfo<$CachedIngredientsTable, CachedIngredient> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $CachedIngredientsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+      'id', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _nameArMeta = const VerificationMeta('nameAr');
+  @override
+  late final GeneratedColumn<String> nameAr = GeneratedColumn<String>(
+      'name_ar', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _categoryMeta =
+      const VerificationMeta('category');
+  @override
+  late final GeneratedColumn<String> category = GeneratedColumn<String>(
+      'category', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _defaultUnitMeta =
+      const VerificationMeta('defaultUnit');
+  @override
+  late final GeneratedColumn<String> defaultUnit = GeneratedColumn<String>(
+      'default_unit', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _avgPricePerUnitMeta =
+      const VerificationMeta('avgPricePerUnit');
+  @override
+  late final GeneratedColumn<double> avgPricePerUnit = GeneratedColumn<double>(
+      'avg_price_per_unit', aliasedName, false,
+      type: DriftSqlType.double,
+      requiredDuringInsert: false,
+      defaultValue: const Constant(0.0));
+  @override
+  List<GeneratedColumn> get $columns =>
+      [id, nameAr, category, defaultUnit, avgPricePerUnit];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'cached_ingredients';
+  @override
+  VerificationContext validateIntegrity(Insertable<CachedIngredient> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('name_ar')) {
+      context.handle(_nameArMeta,
+          nameAr.isAcceptableOrUnknown(data['name_ar']!, _nameArMeta));
+    } else if (isInserting) {
+      context.missing(_nameArMeta);
+    }
+    if (data.containsKey('category')) {
+      context.handle(_categoryMeta,
+          category.isAcceptableOrUnknown(data['category']!, _categoryMeta));
+    } else if (isInserting) {
+      context.missing(_categoryMeta);
+    }
+    if (data.containsKey('default_unit')) {
+      context.handle(
+          _defaultUnitMeta,
+          defaultUnit.isAcceptableOrUnknown(
+              data['default_unit']!, _defaultUnitMeta));
+    } else if (isInserting) {
+      context.missing(_defaultUnitMeta);
+    }
+    if (data.containsKey('avg_price_per_unit')) {
+      context.handle(
+          _avgPricePerUnitMeta,
+          avgPricePerUnit.isAcceptableOrUnknown(
+              data['avg_price_per_unit']!, _avgPricePerUnitMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  CachedIngredient map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return CachedIngredient(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      nameAr: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}name_ar'])!,
+      category: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}category'])!,
+      defaultUnit: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}default_unit'])!,
+      avgPricePerUnit: attachedDatabase.typeMapping.read(
+          DriftSqlType.double, data['${effectivePrefix}avg_price_per_unit'])!,
+    );
+  }
+
+  @override
+  $CachedIngredientsTable createAlias(String alias) {
+    return $CachedIngredientsTable(attachedDatabase, alias);
+  }
+}
+
+class CachedIngredient extends DataClass
+    implements Insertable<CachedIngredient> {
+  final String id;
+  final String nameAr;
+  final String category;
+  final String defaultUnit;
+  final double avgPricePerUnit;
+  const CachedIngredient(
+      {required this.id,
+      required this.nameAr,
+      required this.category,
+      required this.defaultUnit,
+      required this.avgPricePerUnit});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['name_ar'] = Variable<String>(nameAr);
+    map['category'] = Variable<String>(category);
+    map['default_unit'] = Variable<String>(defaultUnit);
+    map['avg_price_per_unit'] = Variable<double>(avgPricePerUnit);
+    return map;
+  }
+
+  CachedIngredientsCompanion toCompanion(bool nullToAbsent) {
+    return CachedIngredientsCompanion(
+      id: Value(id),
+      nameAr: Value(nameAr),
+      category: Value(category),
+      defaultUnit: Value(defaultUnit),
+      avgPricePerUnit: Value(avgPricePerUnit),
+    );
+  }
+
+  factory CachedIngredient.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return CachedIngredient(
+      id: serializer.fromJson<String>(json['id']),
+      nameAr: serializer.fromJson<String>(json['nameAr']),
+      category: serializer.fromJson<String>(json['category']),
+      defaultUnit: serializer.fromJson<String>(json['defaultUnit']),
+      avgPricePerUnit: serializer.fromJson<double>(json['avgPricePerUnit']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'nameAr': serializer.toJson<String>(nameAr),
+      'category': serializer.toJson<String>(category),
+      'defaultUnit': serializer.toJson<String>(defaultUnit),
+      'avgPricePerUnit': serializer.toJson<double>(avgPricePerUnit),
+    };
+  }
+
+  CachedIngredient copyWith(
+          {String? id,
+          String? nameAr,
+          String? category,
+          String? defaultUnit,
+          double? avgPricePerUnit}) =>
+      CachedIngredient(
+        id: id ?? this.id,
+        nameAr: nameAr ?? this.nameAr,
+        category: category ?? this.category,
+        defaultUnit: defaultUnit ?? this.defaultUnit,
+        avgPricePerUnit: avgPricePerUnit ?? this.avgPricePerUnit,
+      );
+  CachedIngredient copyWithCompanion(CachedIngredientsCompanion data) {
+    return CachedIngredient(
+      id: data.id.present ? data.id.value : this.id,
+      nameAr: data.nameAr.present ? data.nameAr.value : this.nameAr,
+      category: data.category.present ? data.category.value : this.category,
+      defaultUnit:
+          data.defaultUnit.present ? data.defaultUnit.value : this.defaultUnit,
+      avgPricePerUnit: data.avgPricePerUnit.present
+          ? data.avgPricePerUnit.value
+          : this.avgPricePerUnit,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CachedIngredient(')
+          ..write('id: $id, ')
+          ..write('nameAr: $nameAr, ')
+          ..write('category: $category, ')
+          ..write('defaultUnit: $defaultUnit, ')
+          ..write('avgPricePerUnit: $avgPricePerUnit')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, nameAr, category, defaultUnit, avgPricePerUnit);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is CachedIngredient &&
+          other.id == this.id &&
+          other.nameAr == this.nameAr &&
+          other.category == this.category &&
+          other.defaultUnit == this.defaultUnit &&
+          other.avgPricePerUnit == this.avgPricePerUnit);
+}
+
+class CachedIngredientsCompanion extends UpdateCompanion<CachedIngredient> {
+  final Value<String> id;
+  final Value<String> nameAr;
+  final Value<String> category;
+  final Value<String> defaultUnit;
+  final Value<double> avgPricePerUnit;
+  final Value<int> rowid;
+  const CachedIngredientsCompanion({
+    this.id = const Value.absent(),
+    this.nameAr = const Value.absent(),
+    this.category = const Value.absent(),
+    this.defaultUnit = const Value.absent(),
+    this.avgPricePerUnit = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  CachedIngredientsCompanion.insert({
+    required String id,
+    required String nameAr,
+    required String category,
+    required String defaultUnit,
+    this.avgPricePerUnit = const Value.absent(),
+    this.rowid = const Value.absent(),
+  })  : id = Value(id),
+        nameAr = Value(nameAr),
+        category = Value(category),
+        defaultUnit = Value(defaultUnit);
+  static Insertable<CachedIngredient> custom({
+    Expression<String>? id,
+    Expression<String>? nameAr,
+    Expression<String>? category,
+    Expression<String>? defaultUnit,
+    Expression<double>? avgPricePerUnit,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (nameAr != null) 'name_ar': nameAr,
+      if (category != null) 'category': category,
+      if (defaultUnit != null) 'default_unit': defaultUnit,
+      if (avgPricePerUnit != null) 'avg_price_per_unit': avgPricePerUnit,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  CachedIngredientsCompanion copyWith(
+      {Value<String>? id,
+      Value<String>? nameAr,
+      Value<String>? category,
+      Value<String>? defaultUnit,
+      Value<double>? avgPricePerUnit,
+      Value<int>? rowid}) {
+    return CachedIngredientsCompanion(
+      id: id ?? this.id,
+      nameAr: nameAr ?? this.nameAr,
+      category: category ?? this.category,
+      defaultUnit: defaultUnit ?? this.defaultUnit,
+      avgPricePerUnit: avgPricePerUnit ?? this.avgPricePerUnit,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (nameAr.present) {
+      map['name_ar'] = Variable<String>(nameAr.value);
+    }
+    if (category.present) {
+      map['category'] = Variable<String>(category.value);
+    }
+    if (defaultUnit.present) {
+      map['default_unit'] = Variable<String>(defaultUnit.value);
+    }
+    if (avgPricePerUnit.present) {
+      map['avg_price_per_unit'] = Variable<double>(avgPricePerUnit.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CachedIngredientsCompanion(')
+          ..write('id: $id, ')
+          ..write('nameAr: $nameAr, ')
+          ..write('category: $category, ')
+          ..write('defaultUnit: $defaultUnit, ')
+          ..write('avgPricePerUnit: $avgPricePerUnit, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $CachedPantryItemsTable extends CachedPantryItems
+    with TableInfo<$CachedPantryItemsTable, CachedPantryItem> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $CachedPantryItemsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+      'id', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _householdIdMeta =
+      const VerificationMeta('householdId');
+  @override
+  late final GeneratedColumn<String> householdId = GeneratedColumn<String>(
+      'household_id', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _ingredientIdMeta =
+      const VerificationMeta('ingredientId');
+  @override
+  late final GeneratedColumn<String> ingredientId = GeneratedColumn<String>(
+      'ingredient_id', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _customNameMeta =
+      const VerificationMeta('customName');
+  @override
+  late final GeneratedColumn<String> customName = GeneratedColumn<String>(
+      'custom_name', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _quantityMeta =
+      const VerificationMeta('quantity');
+  @override
+  late final GeneratedColumn<double> quantity = GeneratedColumn<double>(
+      'quantity', aliasedName, false,
+      type: DriftSqlType.double, requiredDuringInsert: true);
+  static const VerificationMeta _unitMeta = const VerificationMeta('unit');
+  @override
+  late final GeneratedColumn<String> unit = GeneratedColumn<String>(
+      'unit', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _storageLocationMeta =
+      const VerificationMeta('storageLocation');
+  @override
+  late final GeneratedColumn<String> storageLocation = GeneratedColumn<String>(
+      'storage_location', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _addedAtMeta =
+      const VerificationMeta('addedAt');
+  @override
+  late final GeneratedColumn<DateTime> addedAt = GeneratedColumn<DateTime>(
+      'added_at', aliasedName, false,
+      type: DriftSqlType.dateTime,
+      requiredDuringInsert: false,
+      defaultValue: currentDateAndTime);
+  static const VerificationMeta _ingredientNameArMeta =
+      const VerificationMeta('ingredientNameAr');
+  @override
+  late final GeneratedColumn<String> ingredientNameAr = GeneratedColumn<String>(
+      'ingredient_name_ar', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _ingredientCategoryMeta =
+      const VerificationMeta('ingredientCategory');
+  @override
+  late final GeneratedColumn<String> ingredientCategory =
+      GeneratedColumn<String>('ingredient_category', aliasedName, true,
+          type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _ingredientAvgPricePerUnitMeta =
+      const VerificationMeta('ingredientAvgPricePerUnit');
+  @override
+  late final GeneratedColumn<double> ingredientAvgPricePerUnit =
+      GeneratedColumn<double>(
+          'ingredient_avg_price_per_unit', aliasedName, false,
+          type: DriftSqlType.double,
+          requiredDuringInsert: false,
+          defaultValue: const Constant(0.0));
+  @override
+  List<GeneratedColumn> get $columns => [
+        id,
+        householdId,
+        ingredientId,
+        customName,
+        quantity,
+        unit,
+        storageLocation,
+        addedAt,
+        ingredientNameAr,
+        ingredientCategory,
+        ingredientAvgPricePerUnit
+      ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'cached_pantry_items';
+  @override
+  VerificationContext validateIntegrity(Insertable<CachedPantryItem> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('household_id')) {
+      context.handle(
+          _householdIdMeta,
+          householdId.isAcceptableOrUnknown(
+              data['household_id']!, _householdIdMeta));
+    } else if (isInserting) {
+      context.missing(_householdIdMeta);
+    }
+    if (data.containsKey('ingredient_id')) {
+      context.handle(
+          _ingredientIdMeta,
+          ingredientId.isAcceptableOrUnknown(
+              data['ingredient_id']!, _ingredientIdMeta));
+    } else if (isInserting) {
+      context.missing(_ingredientIdMeta);
+    }
+    if (data.containsKey('custom_name')) {
+      context.handle(
+          _customNameMeta,
+          customName.isAcceptableOrUnknown(
+              data['custom_name']!, _customNameMeta));
+    }
+    if (data.containsKey('quantity')) {
+      context.handle(_quantityMeta,
+          quantity.isAcceptableOrUnknown(data['quantity']!, _quantityMeta));
+    } else if (isInserting) {
+      context.missing(_quantityMeta);
+    }
+    if (data.containsKey('unit')) {
+      context.handle(
+          _unitMeta, unit.isAcceptableOrUnknown(data['unit']!, _unitMeta));
+    } else if (isInserting) {
+      context.missing(_unitMeta);
+    }
+    if (data.containsKey('storage_location')) {
+      context.handle(
+          _storageLocationMeta,
+          storageLocation.isAcceptableOrUnknown(
+              data['storage_location']!, _storageLocationMeta));
+    } else if (isInserting) {
+      context.missing(_storageLocationMeta);
+    }
+    if (data.containsKey('added_at')) {
+      context.handle(_addedAtMeta,
+          addedAt.isAcceptableOrUnknown(data['added_at']!, _addedAtMeta));
+    }
+    if (data.containsKey('ingredient_name_ar')) {
+      context.handle(
+          _ingredientNameArMeta,
+          ingredientNameAr.isAcceptableOrUnknown(
+              data['ingredient_name_ar']!, _ingredientNameArMeta));
+    }
+    if (data.containsKey('ingredient_category')) {
+      context.handle(
+          _ingredientCategoryMeta,
+          ingredientCategory.isAcceptableOrUnknown(
+              data['ingredient_category']!, _ingredientCategoryMeta));
+    }
+    if (data.containsKey('ingredient_avg_price_per_unit')) {
+      context.handle(
+          _ingredientAvgPricePerUnitMeta,
+          ingredientAvgPricePerUnit.isAcceptableOrUnknown(
+              data['ingredient_avg_price_per_unit']!,
+              _ingredientAvgPricePerUnitMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  CachedPantryItem map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return CachedPantryItem(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      householdId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}household_id'])!,
+      ingredientId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}ingredient_id'])!,
+      customName: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}custom_name']),
+      quantity: attachedDatabase.typeMapping
+          .read(DriftSqlType.double, data['${effectivePrefix}quantity'])!,
+      unit: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}unit'])!,
+      storageLocation: attachedDatabase.typeMapping.read(
+          DriftSqlType.string, data['${effectivePrefix}storage_location'])!,
+      addedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}added_at'])!,
+      ingredientNameAr: attachedDatabase.typeMapping.read(
+          DriftSqlType.string, data['${effectivePrefix}ingredient_name_ar']),
+      ingredientCategory: attachedDatabase.typeMapping.read(
+          DriftSqlType.string, data['${effectivePrefix}ingredient_category']),
+      ingredientAvgPricePerUnit: attachedDatabase.typeMapping.read(
+          DriftSqlType.double,
+          data['${effectivePrefix}ingredient_avg_price_per_unit'])!,
+    );
+  }
+
+  @override
+  $CachedPantryItemsTable createAlias(String alias) {
+    return $CachedPantryItemsTable(attachedDatabase, alias);
+  }
+}
+
+class CachedPantryItem extends DataClass
+    implements Insertable<CachedPantryItem> {
+  final String id;
+  final String householdId;
+  final String ingredientId;
+  final String? customName;
+  final double quantity;
+  final String unit;
+  final String storageLocation;
+  final DateTime addedAt;
+  final String? ingredientNameAr;
+  final String? ingredientCategory;
+  final double ingredientAvgPricePerUnit;
+  const CachedPantryItem(
+      {required this.id,
+      required this.householdId,
+      required this.ingredientId,
+      this.customName,
+      required this.quantity,
+      required this.unit,
+      required this.storageLocation,
+      required this.addedAt,
+      this.ingredientNameAr,
+      this.ingredientCategory,
+      required this.ingredientAvgPricePerUnit});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['household_id'] = Variable<String>(householdId);
+    map['ingredient_id'] = Variable<String>(ingredientId);
+    if (!nullToAbsent || customName != null) {
+      map['custom_name'] = Variable<String>(customName);
+    }
+    map['quantity'] = Variable<double>(quantity);
+    map['unit'] = Variable<String>(unit);
+    map['storage_location'] = Variable<String>(storageLocation);
+    map['added_at'] = Variable<DateTime>(addedAt);
+    if (!nullToAbsent || ingredientNameAr != null) {
+      map['ingredient_name_ar'] = Variable<String>(ingredientNameAr);
+    }
+    if (!nullToAbsent || ingredientCategory != null) {
+      map['ingredient_category'] = Variable<String>(ingredientCategory);
+    }
+    map['ingredient_avg_price_per_unit'] =
+        Variable<double>(ingredientAvgPricePerUnit);
+    return map;
+  }
+
+  CachedPantryItemsCompanion toCompanion(bool nullToAbsent) {
+    return CachedPantryItemsCompanion(
+      id: Value(id),
+      householdId: Value(householdId),
+      ingredientId: Value(ingredientId),
+      customName: customName == null && nullToAbsent
+          ? const Value.absent()
+          : Value(customName),
+      quantity: Value(quantity),
+      unit: Value(unit),
+      storageLocation: Value(storageLocation),
+      addedAt: Value(addedAt),
+      ingredientNameAr: ingredientNameAr == null && nullToAbsent
+          ? const Value.absent()
+          : Value(ingredientNameAr),
+      ingredientCategory: ingredientCategory == null && nullToAbsent
+          ? const Value.absent()
+          : Value(ingredientCategory),
+      ingredientAvgPricePerUnit: Value(ingredientAvgPricePerUnit),
+    );
+  }
+
+  factory CachedPantryItem.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return CachedPantryItem(
+      id: serializer.fromJson<String>(json['id']),
+      householdId: serializer.fromJson<String>(json['householdId']),
+      ingredientId: serializer.fromJson<String>(json['ingredientId']),
+      customName: serializer.fromJson<String?>(json['customName']),
+      quantity: serializer.fromJson<double>(json['quantity']),
+      unit: serializer.fromJson<String>(json['unit']),
+      storageLocation: serializer.fromJson<String>(json['storageLocation']),
+      addedAt: serializer.fromJson<DateTime>(json['addedAt']),
+      ingredientNameAr: serializer.fromJson<String?>(json['ingredientNameAr']),
+      ingredientCategory:
+          serializer.fromJson<String?>(json['ingredientCategory']),
+      ingredientAvgPricePerUnit:
+          serializer.fromJson<double>(json['ingredientAvgPricePerUnit']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'householdId': serializer.toJson<String>(householdId),
+      'ingredientId': serializer.toJson<String>(ingredientId),
+      'customName': serializer.toJson<String?>(customName),
+      'quantity': serializer.toJson<double>(quantity),
+      'unit': serializer.toJson<String>(unit),
+      'storageLocation': serializer.toJson<String>(storageLocation),
+      'addedAt': serializer.toJson<DateTime>(addedAt),
+      'ingredientNameAr': serializer.toJson<String?>(ingredientNameAr),
+      'ingredientCategory': serializer.toJson<String?>(ingredientCategory),
+      'ingredientAvgPricePerUnit':
+          serializer.toJson<double>(ingredientAvgPricePerUnit),
+    };
+  }
+
+  CachedPantryItem copyWith(
+          {String? id,
+          String? householdId,
+          String? ingredientId,
+          Value<String?> customName = const Value.absent(),
+          double? quantity,
+          String? unit,
+          String? storageLocation,
+          DateTime? addedAt,
+          Value<String?> ingredientNameAr = const Value.absent(),
+          Value<String?> ingredientCategory = const Value.absent(),
+          double? ingredientAvgPricePerUnit}) =>
+      CachedPantryItem(
+        id: id ?? this.id,
+        householdId: householdId ?? this.householdId,
+        ingredientId: ingredientId ?? this.ingredientId,
+        customName: customName.present ? customName.value : this.customName,
+        quantity: quantity ?? this.quantity,
+        unit: unit ?? this.unit,
+        storageLocation: storageLocation ?? this.storageLocation,
+        addedAt: addedAt ?? this.addedAt,
+        ingredientNameAr: ingredientNameAr.present
+            ? ingredientNameAr.value
+            : this.ingredientNameAr,
+        ingredientCategory: ingredientCategory.present
+            ? ingredientCategory.value
+            : this.ingredientCategory,
+        ingredientAvgPricePerUnit:
+            ingredientAvgPricePerUnit ?? this.ingredientAvgPricePerUnit,
+      );
+  CachedPantryItem copyWithCompanion(CachedPantryItemsCompanion data) {
+    return CachedPantryItem(
+      id: data.id.present ? data.id.value : this.id,
+      householdId:
+          data.householdId.present ? data.householdId.value : this.householdId,
+      ingredientId: data.ingredientId.present
+          ? data.ingredientId.value
+          : this.ingredientId,
+      customName:
+          data.customName.present ? data.customName.value : this.customName,
+      quantity: data.quantity.present ? data.quantity.value : this.quantity,
+      unit: data.unit.present ? data.unit.value : this.unit,
+      storageLocation: data.storageLocation.present
+          ? data.storageLocation.value
+          : this.storageLocation,
+      addedAt: data.addedAt.present ? data.addedAt.value : this.addedAt,
+      ingredientNameAr: data.ingredientNameAr.present
+          ? data.ingredientNameAr.value
+          : this.ingredientNameAr,
+      ingredientCategory: data.ingredientCategory.present
+          ? data.ingredientCategory.value
+          : this.ingredientCategory,
+      ingredientAvgPricePerUnit: data.ingredientAvgPricePerUnit.present
+          ? data.ingredientAvgPricePerUnit.value
+          : this.ingredientAvgPricePerUnit,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CachedPantryItem(')
+          ..write('id: $id, ')
+          ..write('householdId: $householdId, ')
+          ..write('ingredientId: $ingredientId, ')
+          ..write('customName: $customName, ')
+          ..write('quantity: $quantity, ')
+          ..write('unit: $unit, ')
+          ..write('storageLocation: $storageLocation, ')
+          ..write('addedAt: $addedAt, ')
+          ..write('ingredientNameAr: $ingredientNameAr, ')
+          ..write('ingredientCategory: $ingredientCategory, ')
+          ..write('ingredientAvgPricePerUnit: $ingredientAvgPricePerUnit')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+      id,
+      householdId,
+      ingredientId,
+      customName,
+      quantity,
+      unit,
+      storageLocation,
+      addedAt,
+      ingredientNameAr,
+      ingredientCategory,
+      ingredientAvgPricePerUnit);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is CachedPantryItem &&
+          other.id == this.id &&
+          other.householdId == this.householdId &&
+          other.ingredientId == this.ingredientId &&
+          other.customName == this.customName &&
+          other.quantity == this.quantity &&
+          other.unit == this.unit &&
+          other.storageLocation == this.storageLocation &&
+          other.addedAt == this.addedAt &&
+          other.ingredientNameAr == this.ingredientNameAr &&
+          other.ingredientCategory == this.ingredientCategory &&
+          other.ingredientAvgPricePerUnit == this.ingredientAvgPricePerUnit);
+}
+
+class CachedPantryItemsCompanion extends UpdateCompanion<CachedPantryItem> {
+  final Value<String> id;
+  final Value<String> householdId;
+  final Value<String> ingredientId;
+  final Value<String?> customName;
+  final Value<double> quantity;
+  final Value<String> unit;
+  final Value<String> storageLocation;
+  final Value<DateTime> addedAt;
+  final Value<String?> ingredientNameAr;
+  final Value<String?> ingredientCategory;
+  final Value<double> ingredientAvgPricePerUnit;
+  final Value<int> rowid;
+  const CachedPantryItemsCompanion({
+    this.id = const Value.absent(),
+    this.householdId = const Value.absent(),
+    this.ingredientId = const Value.absent(),
+    this.customName = const Value.absent(),
+    this.quantity = const Value.absent(),
+    this.unit = const Value.absent(),
+    this.storageLocation = const Value.absent(),
+    this.addedAt = const Value.absent(),
+    this.ingredientNameAr = const Value.absent(),
+    this.ingredientCategory = const Value.absent(),
+    this.ingredientAvgPricePerUnit = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  CachedPantryItemsCompanion.insert({
+    required String id,
+    required String householdId,
+    required String ingredientId,
+    this.customName = const Value.absent(),
+    required double quantity,
+    required String unit,
+    required String storageLocation,
+    this.addedAt = const Value.absent(),
+    this.ingredientNameAr = const Value.absent(),
+    this.ingredientCategory = const Value.absent(),
+    this.ingredientAvgPricePerUnit = const Value.absent(),
+    this.rowid = const Value.absent(),
+  })  : id = Value(id),
+        householdId = Value(householdId),
+        ingredientId = Value(ingredientId),
+        quantity = Value(quantity),
+        unit = Value(unit),
+        storageLocation = Value(storageLocation);
+  static Insertable<CachedPantryItem> custom({
+    Expression<String>? id,
+    Expression<String>? householdId,
+    Expression<String>? ingredientId,
+    Expression<String>? customName,
+    Expression<double>? quantity,
+    Expression<String>? unit,
+    Expression<String>? storageLocation,
+    Expression<DateTime>? addedAt,
+    Expression<String>? ingredientNameAr,
+    Expression<String>? ingredientCategory,
+    Expression<double>? ingredientAvgPricePerUnit,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (householdId != null) 'household_id': householdId,
+      if (ingredientId != null) 'ingredient_id': ingredientId,
+      if (customName != null) 'custom_name': customName,
+      if (quantity != null) 'quantity': quantity,
+      if (unit != null) 'unit': unit,
+      if (storageLocation != null) 'storage_location': storageLocation,
+      if (addedAt != null) 'added_at': addedAt,
+      if (ingredientNameAr != null) 'ingredient_name_ar': ingredientNameAr,
+      if (ingredientCategory != null) 'ingredient_category': ingredientCategory,
+      if (ingredientAvgPricePerUnit != null)
+        'ingredient_avg_price_per_unit': ingredientAvgPricePerUnit,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  CachedPantryItemsCompanion copyWith(
+      {Value<String>? id,
+      Value<String>? householdId,
+      Value<String>? ingredientId,
+      Value<String?>? customName,
+      Value<double>? quantity,
+      Value<String>? unit,
+      Value<String>? storageLocation,
+      Value<DateTime>? addedAt,
+      Value<String?>? ingredientNameAr,
+      Value<String?>? ingredientCategory,
+      Value<double>? ingredientAvgPricePerUnit,
+      Value<int>? rowid}) {
+    return CachedPantryItemsCompanion(
+      id: id ?? this.id,
+      householdId: householdId ?? this.householdId,
+      ingredientId: ingredientId ?? this.ingredientId,
+      customName: customName ?? this.customName,
+      quantity: quantity ?? this.quantity,
+      unit: unit ?? this.unit,
+      storageLocation: storageLocation ?? this.storageLocation,
+      addedAt: addedAt ?? this.addedAt,
+      ingredientNameAr: ingredientNameAr ?? this.ingredientNameAr,
+      ingredientCategory: ingredientCategory ?? this.ingredientCategory,
+      ingredientAvgPricePerUnit:
+          ingredientAvgPricePerUnit ?? this.ingredientAvgPricePerUnit,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (householdId.present) {
+      map['household_id'] = Variable<String>(householdId.value);
+    }
+    if (ingredientId.present) {
+      map['ingredient_id'] = Variable<String>(ingredientId.value);
+    }
+    if (customName.present) {
+      map['custom_name'] = Variable<String>(customName.value);
+    }
+    if (quantity.present) {
+      map['quantity'] = Variable<double>(quantity.value);
+    }
+    if (unit.present) {
+      map['unit'] = Variable<String>(unit.value);
+    }
+    if (storageLocation.present) {
+      map['storage_location'] = Variable<String>(storageLocation.value);
+    }
+    if (addedAt.present) {
+      map['added_at'] = Variable<DateTime>(addedAt.value);
+    }
+    if (ingredientNameAr.present) {
+      map['ingredient_name_ar'] = Variable<String>(ingredientNameAr.value);
+    }
+    if (ingredientCategory.present) {
+      map['ingredient_category'] = Variable<String>(ingredientCategory.value);
+    }
+    if (ingredientAvgPricePerUnit.present) {
+      map['ingredient_avg_price_per_unit'] =
+          Variable<double>(ingredientAvgPricePerUnit.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CachedPantryItemsCompanion(')
+          ..write('id: $id, ')
+          ..write('householdId: $householdId, ')
+          ..write('ingredientId: $ingredientId, ')
+          ..write('customName: $customName, ')
+          ..write('quantity: $quantity, ')
+          ..write('unit: $unit, ')
+          ..write('storageLocation: $storageLocation, ')
+          ..write('addedAt: $addedAt, ')
+          ..write('ingredientNameAr: $ingredientNameAr, ')
+          ..write('ingredientCategory: $ingredientCategory, ')
+          ..write('ingredientAvgPricePerUnit: $ingredientAvgPricePerUnit, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+abstract class _$AppDatabase extends GeneratedDatabase {
+  _$AppDatabase(QueryExecutor e) : super(e);
+  $AppDatabaseManager get managers => $AppDatabaseManager(this);
+  late final $CachedIngredientsTable cachedIngredients =
+      $CachedIngredientsTable(this);
+  late final $CachedPantryItemsTable cachedPantryItems =
+      $CachedPantryItemsTable(this);
+  @override
+  Iterable<TableInfo<Table, Object?>> get allTables =>
+      allSchemaEntities.whereType<TableInfo<Table, Object?>>();
+  @override
+  List<DatabaseSchemaEntity> get allSchemaEntities =>
+      [cachedIngredients, cachedPantryItems];
+}
+
+typedef $$CachedIngredientsTableCreateCompanionBuilder
+    = CachedIngredientsCompanion Function({
+  required String id,
+  required String nameAr,
+  required String category,
+  required String defaultUnit,
+  Value<double> avgPricePerUnit,
+  Value<int> rowid,
+});
+typedef $$CachedIngredientsTableUpdateCompanionBuilder
+    = CachedIngredientsCompanion Function({
+  Value<String> id,
+  Value<String> nameAr,
+  Value<String> category,
+  Value<String> defaultUnit,
+  Value<double> avgPricePerUnit,
+  Value<int> rowid,
+});
+
+class $$CachedIngredientsTableFilterComposer
+    extends Composer<_$AppDatabase, $CachedIngredientsTable> {
+  $$CachedIngredientsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get nameAr => $composableBuilder(
+      column: $table.nameAr, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get category => $composableBuilder(
+      column: $table.category, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get defaultUnit => $composableBuilder(
+      column: $table.defaultUnit, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get avgPricePerUnit => $composableBuilder(
+      column: $table.avgPricePerUnit,
+      builder: (column) => ColumnFilters(column));
+}
+
+class $$CachedIngredientsTableOrderingComposer
+    extends Composer<_$AppDatabase, $CachedIngredientsTable> {
+  $$CachedIngredientsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get nameAr => $composableBuilder(
+      column: $table.nameAr, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get category => $composableBuilder(
+      column: $table.category, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get defaultUnit => $composableBuilder(
+      column: $table.defaultUnit, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get avgPricePerUnit => $composableBuilder(
+      column: $table.avgPricePerUnit,
+      builder: (column) => ColumnOrderings(column));
+}
+
+class $$CachedIngredientsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $CachedIngredientsTable> {
+  $$CachedIngredientsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get nameAr =>
+      $composableBuilder(column: $table.nameAr, builder: (column) => column);
+
+  GeneratedColumn<String> get category =>
+      $composableBuilder(column: $table.category, builder: (column) => column);
+
+  GeneratedColumn<String> get defaultUnit => $composableBuilder(
+      column: $table.defaultUnit, builder: (column) => column);
+
+  GeneratedColumn<double> get avgPricePerUnit => $composableBuilder(
+      column: $table.avgPricePerUnit, builder: (column) => column);
+}
+
+class $$CachedIngredientsTableTableManager extends RootTableManager<
+    _$AppDatabase,
+    $CachedIngredientsTable,
+    CachedIngredient,
+    $$CachedIngredientsTableFilterComposer,
+    $$CachedIngredientsTableOrderingComposer,
+    $$CachedIngredientsTableAnnotationComposer,
+    $$CachedIngredientsTableCreateCompanionBuilder,
+    $$CachedIngredientsTableUpdateCompanionBuilder,
+    (
+      CachedIngredient,
+      BaseReferences<_$AppDatabase, $CachedIngredientsTable, CachedIngredient>
+    ),
+    CachedIngredient,
+    PrefetchHooks Function()> {
+  $$CachedIngredientsTableTableManager(
+      _$AppDatabase db, $CachedIngredientsTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$CachedIngredientsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$CachedIngredientsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$CachedIngredientsTableAnnotationComposer(
+                  $db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<String> id = const Value.absent(),
+            Value<String> nameAr = const Value.absent(),
+            Value<String> category = const Value.absent(),
+            Value<String> defaultUnit = const Value.absent(),
+            Value<double> avgPricePerUnit = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              CachedIngredientsCompanion(
+            id: id,
+            nameAr: nameAr,
+            category: category,
+            defaultUnit: defaultUnit,
+            avgPricePerUnit: avgPricePerUnit,
+            rowid: rowid,
+          ),
+          createCompanionCallback: ({
+            required String id,
+            required String nameAr,
+            required String category,
+            required String defaultUnit,
+            Value<double> avgPricePerUnit = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              CachedIngredientsCompanion.insert(
+            id: id,
+            nameAr: nameAr,
+            category: category,
+            defaultUnit: defaultUnit,
+            avgPricePerUnit: avgPricePerUnit,
+            rowid: rowid,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ));
+}
+
+typedef $$CachedIngredientsTableProcessedTableManager = ProcessedTableManager<
+    _$AppDatabase,
+    $CachedIngredientsTable,
+    CachedIngredient,
+    $$CachedIngredientsTableFilterComposer,
+    $$CachedIngredientsTableOrderingComposer,
+    $$CachedIngredientsTableAnnotationComposer,
+    $$CachedIngredientsTableCreateCompanionBuilder,
+    $$CachedIngredientsTableUpdateCompanionBuilder,
+    (
+      CachedIngredient,
+      BaseReferences<_$AppDatabase, $CachedIngredientsTable, CachedIngredient>
+    ),
+    CachedIngredient,
+    PrefetchHooks Function()>;
+typedef $$CachedPantryItemsTableCreateCompanionBuilder
+    = CachedPantryItemsCompanion Function({
+  required String id,
+  required String householdId,
+  required String ingredientId,
+  Value<String?> customName,
+  required double quantity,
+  required String unit,
+  required String storageLocation,
+  Value<DateTime> addedAt,
+  Value<String?> ingredientNameAr,
+  Value<String?> ingredientCategory,
+  Value<double> ingredientAvgPricePerUnit,
+  Value<int> rowid,
+});
+typedef $$CachedPantryItemsTableUpdateCompanionBuilder
+    = CachedPantryItemsCompanion Function({
+  Value<String> id,
+  Value<String> householdId,
+  Value<String> ingredientId,
+  Value<String?> customName,
+  Value<double> quantity,
+  Value<String> unit,
+  Value<String> storageLocation,
+  Value<DateTime> addedAt,
+  Value<String?> ingredientNameAr,
+  Value<String?> ingredientCategory,
+  Value<double> ingredientAvgPricePerUnit,
+  Value<int> rowid,
+});
+
+class $$CachedPantryItemsTableFilterComposer
+    extends Composer<_$AppDatabase, $CachedPantryItemsTable> {
+  $$CachedPantryItemsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get householdId => $composableBuilder(
+      column: $table.householdId, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get ingredientId => $composableBuilder(
+      column: $table.ingredientId, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get customName => $composableBuilder(
+      column: $table.customName, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get quantity => $composableBuilder(
+      column: $table.quantity, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get unit => $composableBuilder(
+      column: $table.unit, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get storageLocation => $composableBuilder(
+      column: $table.storageLocation,
+      builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get addedAt => $composableBuilder(
+      column: $table.addedAt, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get ingredientNameAr => $composableBuilder(
+      column: $table.ingredientNameAr,
+      builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get ingredientCategory => $composableBuilder(
+      column: $table.ingredientCategory,
+      builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get ingredientAvgPricePerUnit => $composableBuilder(
+      column: $table.ingredientAvgPricePerUnit,
+      builder: (column) => ColumnFilters(column));
+}
+
+class $$CachedPantryItemsTableOrderingComposer
+    extends Composer<_$AppDatabase, $CachedPantryItemsTable> {
+  $$CachedPantryItemsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get householdId => $composableBuilder(
+      column: $table.householdId, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get ingredientId => $composableBuilder(
+      column: $table.ingredientId,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get customName => $composableBuilder(
+      column: $table.customName, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get quantity => $composableBuilder(
+      column: $table.quantity, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get unit => $composableBuilder(
+      column: $table.unit, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get storageLocation => $composableBuilder(
+      column: $table.storageLocation,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get addedAt => $composableBuilder(
+      column: $table.addedAt, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get ingredientNameAr => $composableBuilder(
+      column: $table.ingredientNameAr,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get ingredientCategory => $composableBuilder(
+      column: $table.ingredientCategory,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get ingredientAvgPricePerUnit => $composableBuilder(
+      column: $table.ingredientAvgPricePerUnit,
+      builder: (column) => ColumnOrderings(column));
+}
+
+class $$CachedPantryItemsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $CachedPantryItemsTable> {
+  $$CachedPantryItemsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get householdId => $composableBuilder(
+      column: $table.householdId, builder: (column) => column);
+
+  GeneratedColumn<String> get ingredientId => $composableBuilder(
+      column: $table.ingredientId, builder: (column) => column);
+
+  GeneratedColumn<String> get customName => $composableBuilder(
+      column: $table.customName, builder: (column) => column);
+
+  GeneratedColumn<double> get quantity =>
+      $composableBuilder(column: $table.quantity, builder: (column) => column);
+
+  GeneratedColumn<String> get unit =>
+      $composableBuilder(column: $table.unit, builder: (column) => column);
+
+  GeneratedColumn<String> get storageLocation => $composableBuilder(
+      column: $table.storageLocation, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get addedAt =>
+      $composableBuilder(column: $table.addedAt, builder: (column) => column);
+
+  GeneratedColumn<String> get ingredientNameAr => $composableBuilder(
+      column: $table.ingredientNameAr, builder: (column) => column);
+
+  GeneratedColumn<String> get ingredientCategory => $composableBuilder(
+      column: $table.ingredientCategory, builder: (column) => column);
+
+  GeneratedColumn<double> get ingredientAvgPricePerUnit => $composableBuilder(
+      column: $table.ingredientAvgPricePerUnit, builder: (column) => column);
+}
+
+class $$CachedPantryItemsTableTableManager extends RootTableManager<
+    _$AppDatabase,
+    $CachedPantryItemsTable,
+    CachedPantryItem,
+    $$CachedPantryItemsTableFilterComposer,
+    $$CachedPantryItemsTableOrderingComposer,
+    $$CachedPantryItemsTableAnnotationComposer,
+    $$CachedPantryItemsTableCreateCompanionBuilder,
+    $$CachedPantryItemsTableUpdateCompanionBuilder,
+    (
+      CachedPantryItem,
+      BaseReferences<_$AppDatabase, $CachedPantryItemsTable, CachedPantryItem>
+    ),
+    CachedPantryItem,
+    PrefetchHooks Function()> {
+  $$CachedPantryItemsTableTableManager(
+      _$AppDatabase db, $CachedPantryItemsTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$CachedPantryItemsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$CachedPantryItemsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$CachedPantryItemsTableAnnotationComposer(
+                  $db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<String> id = const Value.absent(),
+            Value<String> householdId = const Value.absent(),
+            Value<String> ingredientId = const Value.absent(),
+            Value<String?> customName = const Value.absent(),
+            Value<double> quantity = const Value.absent(),
+            Value<String> unit = const Value.absent(),
+            Value<String> storageLocation = const Value.absent(),
+            Value<DateTime> addedAt = const Value.absent(),
+            Value<String?> ingredientNameAr = const Value.absent(),
+            Value<String?> ingredientCategory = const Value.absent(),
+            Value<double> ingredientAvgPricePerUnit = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              CachedPantryItemsCompanion(
+            id: id,
+            householdId: householdId,
+            ingredientId: ingredientId,
+            customName: customName,
+            quantity: quantity,
+            unit: unit,
+            storageLocation: storageLocation,
+            addedAt: addedAt,
+            ingredientNameAr: ingredientNameAr,
+            ingredientCategory: ingredientCategory,
+            ingredientAvgPricePerUnit: ingredientAvgPricePerUnit,
+            rowid: rowid,
+          ),
+          createCompanionCallback: ({
+            required String id,
+            required String householdId,
+            required String ingredientId,
+            Value<String?> customName = const Value.absent(),
+            required double quantity,
+            required String unit,
+            required String storageLocation,
+            Value<DateTime> addedAt = const Value.absent(),
+            Value<String?> ingredientNameAr = const Value.absent(),
+            Value<String?> ingredientCategory = const Value.absent(),
+            Value<double> ingredientAvgPricePerUnit = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              CachedPantryItemsCompanion.insert(
+            id: id,
+            householdId: householdId,
+            ingredientId: ingredientId,
+            customName: customName,
+            quantity: quantity,
+            unit: unit,
+            storageLocation: storageLocation,
+            addedAt: addedAt,
+            ingredientNameAr: ingredientNameAr,
+            ingredientCategory: ingredientCategory,
+            ingredientAvgPricePerUnit: ingredientAvgPricePerUnit,
+            rowid: rowid,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ));
+}
+
+typedef $$CachedPantryItemsTableProcessedTableManager = ProcessedTableManager<
+    _$AppDatabase,
+    $CachedPantryItemsTable,
+    CachedPantryItem,
+    $$CachedPantryItemsTableFilterComposer,
+    $$CachedPantryItemsTableOrderingComposer,
+    $$CachedPantryItemsTableAnnotationComposer,
+    $$CachedPantryItemsTableCreateCompanionBuilder,
+    $$CachedPantryItemsTableUpdateCompanionBuilder,
+    (
+      CachedPantryItem,
+      BaseReferences<_$AppDatabase, $CachedPantryItemsTable, CachedPantryItem>
+    ),
+    CachedPantryItem,
+    PrefetchHooks Function()>;
+
+class $AppDatabaseManager {
+  final _$AppDatabase _db;
+  $AppDatabaseManager(this._db);
+  $$CachedIngredientsTableTableManager get cachedIngredients =>
+      $$CachedIngredientsTableTableManager(_db, _db.cachedIngredients);
+  $$CachedPantryItemsTableTableManager get cachedPantryItems =>
+      $$CachedPantryItemsTableTableManager(_db, _db.cachedPantryItems);
+}

@@ -4,6 +4,7 @@ import 'package:get_it/get_it.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:tadbirrah/core/cache/cache_helper.dart';
+import 'package:tadbirrah/core/database/app_database.dart';
 import 'package:tadbirrah/core/services/household_setup_service.dart';
 import 'package:tadbirrah/features/auth/data/repos/auth_repo.dart';
 import 'package:tadbirrah/features/auth/data/repos/auth_repo_impl.dart';
@@ -59,6 +60,9 @@ Future<void> setupGetIt() async {
   getIt.registerLazySingleton<HouseholdSetupService>(
     () => HouseholdSetupService(),
   );
+
+  // Database
+  getIt.registerLazySingleton<AppDatabase>(() => AppDatabase());
 
   // Dio & Interceptors
   getIt.registerLazySingleton<DioInterceptor>(
@@ -116,7 +120,9 @@ Future<void> setupGetIt() async {
 
   // Shared Household
   getIt.registerLazySingleton<HouseholdRepo>(
-    () => HouseholdRepoImpl(supabaseClient: getIt<SupabaseClient>()),
+    () => HouseholdRepoImpl(
+        supabaseClient: getIt<SupabaseClient>(),
+        appDatabase: getIt<AppDatabase>()),
   );
 
   getIt.registerFactory<HouseholdCubit>(
@@ -133,7 +139,9 @@ Future<void> setupGetIt() async {
 
   // Kitchen
   getIt.registerLazySingleton<KitchenRepo>(
-    () => KitchenRepoImpl(supabaseClient: getIt<SupabaseClient>()),
+    () => KitchenRepoImpl(
+        supabaseClient: getIt<SupabaseClient>(),
+        appDatabase: getIt<AppDatabase>()),
   );
 
   getIt.registerFactory<KitchenCubit>(

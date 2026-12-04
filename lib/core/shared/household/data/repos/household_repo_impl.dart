@@ -1,5 +1,7 @@
 import 'package:dartz/dartz.dart';
+import 'package:drift/drift.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:tadbirrah/core/database/app_database.dart';
 import 'package:tadbirrah/core/errors/errors/error_model.dart';
 import 'package:tadbirrah/core/shared/household/data/models/household_model.dart';
 import 'package:tadbirrah/core/shared/household/data/models/ingredient_model.dart';
@@ -7,8 +9,9 @@ import 'package:tadbirrah/core/shared/household/data/repos/household_repo.dart';
 
 class HouseholdRepoImpl implements HouseholdRepo {
   final SupabaseClient supabaseClient;
+  final AppDatabase appDatabase;
 
-  HouseholdRepoImpl({required this.supabaseClient});
+  HouseholdRepoImpl({required this.supabaseClient, required this.appDatabase});
 
   @override
   Future<Either<ErrorModel, HouseholdModel>> getHousehold() async {
@@ -45,6 +48,25 @@ class HouseholdRepoImpl implements HouseholdRepo {
 
   @override
   Future<Either<ErrorModel, List<IngredientModel>>> getAllIngredients() async {
+    // 1) Get all cached ingredients from the local database first without making a network request to Supabase.
+    // This is faster and works offline.
+    final cached = await appDatabase.getAllCachedIngredients();
+    if (cached.isNotEmpty) {
+      final models = cached
+          .map(
+            (row) => IngredientModel(
+              id: row.id,
+              nameAr: row.nameAr,
+              category: row.category,
+              defaultUnit: row.defaultUnit,
+              avgPricePerUnit: row.avgPricePerUnit,
+            ),
+          )
+          .toList();
+      return Right(models);
+    }
+
+    // 2) If no cached ingredients are found, fetch from Supabase and cache them locally for future use.
     try {
       final response = await supabaseClient
           .from('ingredients')
@@ -55,6 +77,20 @@ class HouseholdRepoImpl implements HouseholdRepo {
           .map((json) => IngredientModel.fromJson(json as Map<String, dynamic>))
           .toList();
 
+      await appDatabase.saveIngredients(
+        ingredients
+            .map(
+              (item) => CachedIngredientsCompanion.insert(
+                id: item.id,
+                nameAr: item.nameAr,
+                category: item.category,
+                defaultUnit: item.defaultUnit,
+                avgPricePerUnit: Value(item.avgPricePerUnit),
+              ),
+            )
+            .toList(),
+      );
+
       return Right(ingredients);
     } on PostgrestException catch (e) {
       return Left(
@@ -63,7 +99,7 @@ class HouseholdRepoImpl implements HouseholdRepo {
           errorMessage: e.message,
         ),
       );
-    } catch (e) {
+    } catch (_) {
       return const Left(
         ErrorModel(
           errorMessage: 'تعذر تحميل المكونات، تأكد من الاتصال بالإنترنت.',

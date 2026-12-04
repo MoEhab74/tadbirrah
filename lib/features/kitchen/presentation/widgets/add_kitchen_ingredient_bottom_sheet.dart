@@ -21,6 +21,7 @@ class AddKitchenIngredientBottomSheet extends StatefulWidget {
     return showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
+      useRootNavigator: true,
       useSafeArea: true,
       backgroundColor: Colors.transparent,
       builder: (_) => BlocProvider.value(
@@ -404,7 +405,6 @@ class _AddKitchenIngredientBottomSheetState
                     isLoading: state.isSubmitting,
                     onPressed: _submit,
                   ),
-                  const AppSizedBox(height: 80),
                 ],
               ),
             ),

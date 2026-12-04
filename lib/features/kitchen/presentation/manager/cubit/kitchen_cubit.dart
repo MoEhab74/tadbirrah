@@ -26,17 +26,17 @@ class KitchenCubit extends Cubit<KitchenState> {
 
     final pantryResult = await pantryFuture;
     final catalogResult = await catalogFuture;
+    final catalog = catalogResult.getOrElse(() => state.catalogIngredients);
 
     pantryResult.fold(
       (error) => emit(
         state.copyWith(
           status: KitchenStatus.failure,
+          catalogIngredients: catalog,
           errorMessage: error.errorMessage,
         ),
       ),
       (pantryItems) {
-        final catalog = catalogResult.getOrElse(() => state.catalogIngredients);
-
         emit(
           state.copyWith(
             status: KitchenStatus.success,
