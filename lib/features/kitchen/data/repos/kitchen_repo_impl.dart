@@ -117,7 +117,8 @@ class KitchenRepoImpl implements KitchenRepo {
     // 2) Save locally in Drift immediately (0ms UI response)
     await appDatabase.addOrUpdatePantryItem(_toCompanion(localItem));
     _pantryChangesController.add(null);
-
+    
+    // 3) Prepare payload for Supabase to match the local row (same ID, same data)
     final payload = <String, dynamic>{
       'id': newId,
       'household_id': userId,

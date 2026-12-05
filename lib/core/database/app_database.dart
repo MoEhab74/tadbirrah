@@ -28,7 +28,8 @@ class CachedPantryItems extends Table {
   TextColumn get unit => text()();
   TextColumn get storageLocation => text()();
   DateTimeColumn get addedAt => dateTime().withDefault(currentDateAndTime)();
-
+  
+  // These fields why??
   TextColumn get ingredientNameAr => text().nullable()();
   TextColumn get ingredientCategory => text().nullable()();
   RealColumn get ingredientAvgPricePerUnit =>
