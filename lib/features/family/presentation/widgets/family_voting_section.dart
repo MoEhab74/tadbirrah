@@ -1,5 +1,7 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
 import 'package:tadbirrah/core/widgets/app_buttom.dart';
@@ -48,6 +50,7 @@ class FamilyVotingSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final _ = context.locale;
     final totalVotes = candidates.fold<int>(0, (sum, c) => sum + c.votes);
     final maxVotes = candidates.isEmpty
         ? 0
@@ -91,7 +94,7 @@ class FamilyVotingSection extends StatelessWidget {
         ),
         const AppSizedBox(height: 18),
         AppButton(
-          text: 'اعتماد الأكلة الفائزة',
+          text: LocaleKeys.familyConfirmWinner.tr(),
           height: 50,
           onPressed: onConfirmWinnerTap,
         ),
@@ -103,7 +106,7 @@ class FamilyVotingSection extends StatelessWidget {
             padding: EdgeInsets.symmetric(vertical: 8.h),
           ),
           child: Text(
-            'بدء جولة تصويت جديدة',
+            LocaleKeys.familyResetVoting.tr(),
             style: AppTextStyles.semiBold12.copyWith(
               color: AppColors.outline,
             ),

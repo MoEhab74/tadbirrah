@@ -1,8 +1,10 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:tadbirrah/core/functions/animated_snack_bar.dart';
+import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/routing/app_routes.dart';
 import 'package:tadbirrah/core/widgets/app_buttom.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
@@ -47,6 +49,7 @@ class _HouseholdViewState extends State<HouseholdView> {
 
   @override
   Widget build(BuildContext context) {
+    final _ = context.locale;
     final cubit = context.read<HouseholdSetupCubit>();
 
     return BlocListener<HouseholdSetupCubit, HouseholdSetupState>(
@@ -55,7 +58,7 @@ class _HouseholdViewState extends State<HouseholdView> {
         if (state.status == HouseholdSetupStatus.success) {
           AppSnackBar.showSuccess(
             context,
-            message: 'تم حفظ ملف البيت بنجاح! أهلاً بيكم في تدبيرة',
+            message: LocaleKeys.setupSaveSuccess.tr(),
           );
           debugPrint('Household setup completed. Navigating to Home screen.');
           context.go(AppRoutes.home);
@@ -157,7 +160,7 @@ class _HouseholdViewState extends State<HouseholdView> {
                       state.status == HouseholdSetupStatus.loading,
                   builder: (context, isLoading) {
                     return AppButton(
-                      text: 'حفظ ملف البيت وابدأ الاقتراحات',
+                      text: LocaleKeys.setupSaveAndStart.tr(),
                       isLoading: isLoading,
                       onPressed: cubit.completeHouseholdSetup,
                     );

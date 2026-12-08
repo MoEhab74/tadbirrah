@@ -1,6 +1,8 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hugeicons/hugeicons.dart';
+import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
 import 'package:tadbirrah/core/widgets/app_buttom.dart';
@@ -16,6 +18,7 @@ class FamilyVotingEmptyState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final _ = context.locale;
     return Padding(
       padding: EdgeInsetsDirectional.only(top: 32.h, start: 12.w, end: 12.w),
       child: Column(
@@ -123,7 +126,7 @@ class FamilyVotingEmptyState extends StatelessWidget {
           ),
           const AppSizedBox(height: 24),
           Text(
-            'مفيش وصفات للتصويت حالياً',
+            LocaleKeys.familyEmptyVotingTitle.tr(),
             textAlign: TextAlign.center,
             style: AppTextStyles.semiBold20.copyWith(
               color: AppColors.onSurface,
@@ -132,7 +135,7 @@ class FamilyVotingEmptyState extends StatelessWidget {
           ),
           const AppSizedBox(height: 8),
           Text(
-            'حدّثي الاقتراحات أو راجعي الميزانية ومكونات مطبخك عشان نرشحلكم أكلات تصوّتوا عليها.',
+            LocaleKeys.familyEmptyVotingSubtitle.tr(),
             textAlign: TextAlign.center,
             style: AppTextStyles.regular14.copyWith(
               color: AppColors.onSurfaceVariant,
@@ -143,7 +146,7 @@ class FamilyVotingEmptyState extends StatelessWidget {
           SizedBox(
             width: 240.w,
             child: AppButton(
-              text: 'تحديث الاقتراحات',
+              text: LocaleKeys.familyRefreshSuggestions.tr(),
               height: 50.h,
               icon: HugeIcons.strokeRoundedRefresh,
               onPressed: onRefreshTap,

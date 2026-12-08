@@ -1,8 +1,10 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:tadbirrah/core/functions/animated_snack_bar.dart';
+import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/routing/app_routes.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
@@ -24,6 +26,7 @@ class HomeView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final _ = context.locale;
     final cubit = context.read<HomeCubit>();
 
     return Scaffold(
@@ -64,10 +67,10 @@ class HomeView extends StatelessWidget {
                           horizontal: 16.w,
                         ),
                         child: AppOfflineWidget(
-                          subtitle:
-                              'وصّلي بالإنترنت عشان نجيبلك اقتراحات النهارده على قد ميزانيتك ومطبخك.',
+                          subtitle: LocaleKeys.homeOfflineSubtitle.tr(),
                           onRetry: cubit.loadHomeData,
-                          secondaryActionLabel: 'افتحي مطبخي (شغال أوفلاين)',
+                          secondaryActionLabel:
+                              LocaleKeys.familyOpenKitchenOffline.tr(),
                           onSecondaryAction: () =>
                               context.go(AppRoutes.kitchen),
                         ),
@@ -98,7 +101,7 @@ class HomeView extends StatelessWidget {
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 Text(
-                                  'اقتراحات النهارده',
+                                  LocaleKeys.homeTodaySuggestions.tr(),
                                   style: AppTextStyles.semiBold20.copyWith(
                                     color: AppColors.onSurface,
                                   ),
@@ -114,7 +117,12 @@ class HomeView extends StatelessWidget {
                                     borderRadius: BorderRadius.circular(100.r),
                                   ),
                                   child: Text(
-                                    '${state.recommendedRecipes.length} وصفة مناسبة',
+                                    LocaleKeys.homeSuitableRecipesCount.tr(
+                                      namedArgs: {
+                                        'count':
+                                            '${state.recommendedRecipes.length}',
+                                      },
+                                    ),
                                     style: AppTextStyles.semiBold12.copyWith(
                                       color: AppColors.onTertiaryFixedVariant,
                                     ),
@@ -143,7 +151,7 @@ class HomeView extends StatelessWidget {
                             vertical: 32.h,
                           ),
                           child: Text(
-                            'مفيش وصفات متاحة حالياً، جربي تزودي الميزانية أو تسحبي لتحت للتحديث.',
+                            LocaleKeys.homeNoSuggestions.tr(),
                             textAlign: TextAlign.center,
                             style: AppTextStyles.semiBold14.copyWith(
                               color: AppColors.onSurfaceVariant,

@@ -1,6 +1,8 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hugeicons/hugeicons.dart';
+import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
 import 'package:tadbirrah/core/widgets/app_buttom.dart';
@@ -34,6 +36,7 @@ class RecipeSuggestionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final _ = context.locale;
     final isReadyFromPantry = missingCostEgp <= 0;
 
     return GestureDetector(
@@ -84,7 +87,9 @@ class RecipeSuggestionCard extends StatelessWidget {
                         borderRadius: BorderRadius.circular(100.r),
                       ),
                       child: Text(
-                        '$matchPercent٪ من مطبخك',
+                        LocaleKeys.homeMatchFromKitchen.tr(
+                          namedArgs: {'percent': '$matchPercent'},
+                        ),
                         style: AppTextStyles.semiBold12.copyWith(
                           color: AppColors.tertiary,
                         ),
@@ -118,7 +123,9 @@ class RecipeSuggestionCard extends StatelessWidget {
                               ),
                               const AppSizedBox(width: 4),
                               Text(
-                                '$totalMinutes دقيقة',
+                                LocaleKeys.homeMinutesShort.tr(
+                                  namedArgs: {'minutes': '$totalMinutes'},
+                                ),
                                 style: AppTextStyles.semiBold12.copyWith(
                                   color: AppColors.onSurface,
                                 ),
@@ -178,7 +185,12 @@ class RecipeSuggestionCard extends StatelessWidget {
                   Row(
                     children: [
                       Text(
-                        'متوفر $availableCount من $totalIngredientsCount مكونات',
+                        LocaleKeys.homeAvailableIngredientsRatio.tr(
+                          namedArgs: {
+                            'available': '$availableCount',
+                            'total': '$totalIngredientsCount',
+                          },
+                        ),
                         style: AppTextStyles.regular12.copyWith(
                           color: AppColors.onSurfaceVariant,
                         ),
@@ -192,8 +204,10 @@ class RecipeSuggestionCard extends StatelessWidget {
                       Flexible(
                         child: Text(
                           isReadyFromPantry
-                              ? 'جاهزة من مطبخك (٠ ج.م)'
-                              : 'نواقصها ~$missingCostEgp ج.م',
+                              ? LocaleKeys.homeReadyFromPantry.tr()
+                              : LocaleKeys.homeMissingCostApprox.tr(
+                                  namedArgs: {'cost': '$missingCostEgp'},
+                                ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: AppTextStyles.semiBold12.copyWith(
@@ -207,7 +221,7 @@ class RecipeSuggestionCard extends StatelessWidget {
                   ),
                   const AppSizedBox(height: 12),
                   AppButton(
-                    text: 'شوفي الطريقة والمقادير',
+                    text: LocaleKeys.homeViewRecipeCta.tr(),
                     height: 52.h,
                     icon: HugeIcons.strokeRoundedChefHat,
                     onPressed: onViewRecipeTap,

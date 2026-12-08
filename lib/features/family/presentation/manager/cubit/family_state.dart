@@ -31,10 +31,12 @@ class FamilyState {
 
   String dislikedSummaryFor(List<String> dislikedIds) {
     if (dislikedIds.isEmpty) {
-      return 'لا توجد مكونات مستبعدة حالياً';
+      return LocaleKeys.familyDislikedEmpty.tr();
     }
     if (allIngredients.isEmpty) {
-      return '${dislikedIds.length} مكونات مستبعدة';
+      return LocaleKeys.familyDislikedCount.tr(
+        namedArgs: {'count': '${dislikedIds.length}'},
+      );
     }
     final map = {for (final ing in allIngredients) ing.id: ing.nameAr};
     final names = dislikedIds
@@ -43,7 +45,9 @@ class FamilyState {
         .where((name) => name.isNotEmpty)
         .toList();
     if (names.isEmpty) {
-      return '${dislikedIds.length} مكونات مستبعدة';
+      return LocaleKeys.familyDislikedCount.tr(
+        namedArgs: {'count': '${dislikedIds.length}'},
+      );
     }
     return names.join(' • ');
   }

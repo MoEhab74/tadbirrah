@@ -1,6 +1,8 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hugeicons/hugeicons.dart';
+import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
@@ -17,6 +19,7 @@ class FamilyTopBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final _ = context.locale;
     return Row(
       children: [
         Container(
@@ -38,7 +41,7 @@ class FamilyTopBar extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'أهلاً يا أهل البيت',
+                LocaleKeys.topBarWelcome.tr(),
                 style: AppTextStyles.semiBold12.copyWith(
                   color: AppColors.secondary,
                 ),

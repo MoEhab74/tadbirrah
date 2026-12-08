@@ -1,8 +1,10 @@
 import 'dart:ui';
 
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hugeicons/hugeicons.dart';
+import 'package:tadbirrah/core/localization/locale_keys.dart';
 import '../theme/styles/app_colors.dart';
 import '../theme/styles/app_shadows.dart';
 import '../theme/styles/app_text_styles.dart';
@@ -17,15 +19,16 @@ class CustomBottomNavBar extends StatelessWidget {
   final int currentIndex;
   final ValueChanged<int> onTap;
 
-  static const List<({List<List<dynamic>> icon, String label})> _items = [
-    (icon: HugeIcons.strokeRoundedHome01, label: 'الرئيسية'),
-    (icon: HugeIcons.strokeRoundedRefrigerator, label: 'مطبخي'),
-    (icon: HugeIcons.strokeRoundedFavourite, label: 'المفضلة'),
-    (icon: HugeIcons.strokeRoundedUserGroup03, label: 'العائلة'),
+  static const List<({List<List<dynamic>> icon, String labelKey})> _items = [
+    (icon: HugeIcons.strokeRoundedHome01, labelKey: LocaleKeys.navHome),
+    (icon: HugeIcons.strokeRoundedRefrigerator, labelKey: LocaleKeys.navKitchen),
+    (icon: HugeIcons.strokeRoundedFavourite, labelKey: LocaleKeys.navFavorites),
+    (icon: HugeIcons.strokeRoundedUserGroup03, labelKey: LocaleKeys.navFamily),
   ];
 
   @override
   Widget build(BuildContext context) {
+    final _ = context.locale;
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return SafeArea(
@@ -144,7 +147,7 @@ class CustomBottomNavBar extends StatelessWidget {
                               ),
                               SizedBox(height: 3.h),
                               Text(
-                                item.label,
+                                item.labelKey.tr(),
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: AppTextStyles.semiBold12.copyWith(

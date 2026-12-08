@@ -1,5 +1,7 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
@@ -18,6 +20,7 @@ class DailyBudgetCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final _ = context.locale;
     return Container(
       width: double.infinity,
       padding: EdgeInsets.all(20.r),
@@ -33,7 +36,7 @@ class DailyBudgetCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            'ميزانية وجبة الغداء الرئيسية (اليومية)',
+            LocaleKeys.setupDailyBudgetTitle.tr(),
             style: AppTextStyles.semiBold14.copyWith(
               color: AppColors.onSurface,
             ),
@@ -41,8 +44,10 @@ class DailyBudgetCard extends StatelessWidget {
           const AppSizedBox(height: 12),
           Text(
             selectedBudget != null
-                ? '$selectedBudget جنيه مصري'
-                : 'اختر ميزانية الغداء',
+                ? LocaleKeys.setupBudgetEgpFull.tr(
+                    namedArgs: {'amount': '$selectedBudget'},
+                  )
+                : LocaleKeys.setupPickBudgetPlaceholder.tr(),
             style: AppTextStyles.semiBold24.copyWith(
               color: selectedBudget != null
                   ? AppColors.primary
@@ -76,7 +81,9 @@ class DailyBudgetCard extends StatelessWidget {
                     ),
                   ),
                   child: Text(
-                    '$amount ج',
+                    LocaleKeys.setupBudgetEgpShort.tr(
+                      namedArgs: {'amount': '$amount'},
+                    ),
                     style: AppTextStyles.semiBold12.copyWith(
                       color: isSelected
                           ? AppColors.onPrimary

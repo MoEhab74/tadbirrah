@@ -1,6 +1,8 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hugeicons/hugeicons.dart';
+import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
@@ -19,6 +21,7 @@ class HomeKitchenPreviewCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final _ = context.locale;
     return Container(
       padding: EdgeInsetsDirectional.all(16.r),
       decoration: BoxDecoration(
@@ -41,7 +44,7 @@ class HomeKitchenPreviewCard extends StatelessWidget {
               const AppSizedBox(width: 8),
               Expanded(
                 child: Text(
-                  'مطبخك فيه إيه؟',
+                  LocaleKeys.homeKitchenPreviewTitle.tr(),
                   style: AppTextStyles.semiBold16.copyWith(
                     color: AppColors.onSurface,
                   ),
@@ -57,7 +60,9 @@ class HomeKitchenPreviewCard extends StatelessWidget {
                   borderRadius: BorderRadius.circular(100.r),
                 ),
                 child: Text(
-                  '$totalPantryItems مكون متاح',
+                  LocaleKeys.homeAvailableItemsCount.tr(
+                    namedArgs: {'count': '$totalPantryItems'},
+                  ),
                   style: AppTextStyles.semiBold12.copyWith(
                     color: AppColors.secondary,
                   ),
@@ -68,7 +73,7 @@ class HomeKitchenPreviewCard extends StatelessWidget {
           const AppSizedBox(height: 12),
           if (previewItems.isEmpty)
             Text(
-              'سجّلي المكونات اللي في تلاجتك عشان نقترحلك أكلات على قد الموجود.',
+              LocaleKeys.homeKitchenEmptyHint.tr(),
               style: AppTextStyles.regular12.copyWith(
                 color: AppColors.onSurfaceVariant,
               ),
@@ -122,7 +127,7 @@ class HomeKitchenPreviewCard extends StatelessWidget {
                     ),
                     const AppSizedBox(width: 8),
                     Text(
-                      'افتحي مطبخي وسجّلي المتاح',
+                      LocaleKeys.homeOpenKitchenCta.tr(),
                       style: AppTextStyles.semiBold14.copyWith(
                         color: AppColors.primary,
                         fontWeight: FontWeight.w700,

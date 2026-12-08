@@ -1,6 +1,8 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hugeicons/hugeicons.dart';
+import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
@@ -19,6 +21,7 @@ class HomeQuickActionsRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final _ = context.locale;
     return IntrinsicHeight(
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -28,8 +31,10 @@ class HomeQuickActionsRow extends StatelessWidget {
               icon: HugeIcons.strokeRoundedCookingPot,
               iconBgColor: AppColors.surfaceContainerHigh,
               iconColor: AppColors.primary,
-              title: 'كل الوصفات',
-              subtitle: '$totalRecipesCount وصفة مصرية',
+              title: LocaleKeys.homeAllRecipes.tr(),
+              subtitle: LocaleKeys.homeEgyptianRecipesCount.tr(
+                namedArgs: {'count': '$totalRecipesCount'},
+              ),
               onTap: onAllRecipesTap,
             ),
           ),
@@ -39,8 +44,8 @@ class HomeQuickActionsRow extends StatelessWidget {
               icon: HugeIcons.strokeRoundedUserGroup,
               iconBgColor: AppColors.tertiaryFixed.withValues(alpha: 0.7),
               iconColor: AppColors.tertiary,
-              title: 'التصويت العائلي',
-              subtitle: 'خلّي العيلة تختار سوا',
+              title: LocaleKeys.homeFamilyVoting.tr(),
+              subtitle: LocaleKeys.homeFamilyVotingSubtitle.tr(),
               onTap: onFamilyVotingTap,
             ),
           ),

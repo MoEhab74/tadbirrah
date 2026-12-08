@@ -1,5 +1,7 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
@@ -17,6 +19,7 @@ class SetupProgressHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final _ = context.locale;
     final progress = totalSteps == 0 ? 0.0 : completedSteps / totalSteps;
 
     return Column(
@@ -26,7 +29,7 @@ class SetupProgressHeader extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
-              'عرّفنا على بيتك',
+              LocaleKeys.setupTitle.tr(),
               style: AppTextStyles.bold22.copyWith(
                 color: AppColors.onSurface,
               ),
@@ -38,7 +41,12 @@ class SetupProgressHeader extends StatelessWidget {
                 borderRadius: BorderRadius.circular(20.r),
               ),
               child: Text(
-                'خطوة $completedSteps من $totalSteps',
+                LocaleKeys.setupStepProgress.tr(
+                  namedArgs: {
+                    'current': '$completedSteps',
+                    'total': '$totalSteps',
+                  },
+                ),
                 style: AppTextStyles.semiBold12.copyWith(
                   color: AppColors.onSurfaceVariant,
                 ),

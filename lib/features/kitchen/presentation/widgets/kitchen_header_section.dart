@@ -1,6 +1,8 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hugeicons/hugeicons.dart';
+import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
@@ -20,6 +22,7 @@ class KitchenHeaderSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final _ = context.locale;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -37,14 +40,16 @@ class KitchenHeaderSection extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'مطبخي',
+                  LocaleKeys.kitchenTitle.tr(),
                   style: AppTextStyles.semiBold24.copyWith(
                     color: AppColors.onSurface,
                   ),
                 ),
                 const AppSizedBox(height: 2),
                 Text(
-                  '$totalItemsCount صنف متوفر في البيت',
+                  LocaleKeys.kitchenItemsInHome.tr(
+                    namedArgs: {'count': '$totalItemsCount'},
+                  ),
                   style: AppTextStyles.regular12.copyWith(
                     color: AppColors.onSurfaceVariant,
                   ),
@@ -72,7 +77,7 @@ class KitchenHeaderSection extends StatelessWidget {
                       ),
                       const AppSizedBox(width: 6),
                       Text(
-                        'إضافة مكون',
+                        LocaleKeys.kitchenAddIngredient.tr(),
                         style: AppTextStyles.semiBold12.copyWith(
                           color: AppColors.onPrimary,
                           fontWeight: FontWeight.w700,

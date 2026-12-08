@@ -1,8 +1,10 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:tadbirrah/core/functions/animated_snack_bar.dart';
+import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/routing/app_routes.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
 import 'package:tadbirrah/features/auth/presentation/manager/cubit/auth_cubit.dart';
@@ -16,14 +18,15 @@ class AuthView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final _ = context.locale;
     return BlocListener<AuthCubit, AuthState>(
       listener: (context, state) {
         if (state is AuthSuccess) {
           AppSnackBar.showSuccess(
             context,
             message: state.isSignUp
-                ? 'أهلاً بيكم في تدبيرة! تم إنشاء حساب البيت بنجاح'
-                : 'أهلاً بعودتكم في تدبيرة!',
+                ? LocaleKeys.authSignupSuccess.tr()
+                : LocaleKeys.authLoginSuccess.tr(),
           );
           context.go(
             state.user.isHouseholdSetupCompleted
@@ -59,8 +62,8 @@ class AuthView extends StatelessWidget {
                           const AuthHeaderWidget(),
                           const AppSizedBox(height: 32),
                           AppSegmentedToggle(
-                            firstLabel: 'تسجيل الدخول',
-                            secondLabel: 'انشاء حساب جديد',
+                            firstLabel: LocaleKeys.authLoginTab.tr(),
+                            secondLabel: LocaleKeys.authRegisterTab.tr(),
                             isFirstSelected: isLogin,
                             onFirstTap: () => cubit.toggleAuthMode(true),
                             onSecondTap: () => cubit.toggleAuthMode(false),

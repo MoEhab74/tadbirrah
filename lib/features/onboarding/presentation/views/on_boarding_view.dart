@@ -1,8 +1,10 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hugeicons/hugeicons.dart';
+import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/routing/app_routes.dart';
 import 'package:tadbirrah/core/services/get_it_service.dart';
 import 'package:tadbirrah/core/services/onboarding_service.dart';
@@ -107,6 +109,7 @@ class _OnBoardingViewState extends State<OnBoardingView>
 
   @override
   Widget build(BuildContext context) {
+    final _ = context.locale;
     final bottomInset = MediaQuery.paddingOf(context).bottom;
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
@@ -153,7 +156,9 @@ class _OnBoardingViewState extends State<OnBoardingView>
                                     TextSpan(
                                       children: [
                                         TextSpan(
-                                          text: 'محتارين هتطبخوا إيه ',
+                                          text: LocaleKeys
+                                              .onboardingHeadlinePrefix
+                                              .tr(),
                                           style:
                                               AppTextStyles.semiBold28.copyWith(
                                             color: AppColors.onSurface,
@@ -161,7 +166,9 @@ class _OnBoardingViewState extends State<OnBoardingView>
                                           ),
                                         ),
                                         TextSpan(
-                                          text: 'النهاردة؟',
+                                          text: LocaleKeys
+                                              .onboardingHeadlineHighlight
+                                              .tr(),
                                           style:
                                               AppTextStyles.semiBold28.copyWith(
                                             color: AppColors.primary,
@@ -179,7 +186,9 @@ class _OnBoardingViewState extends State<OnBoardingView>
                                     TextSpan(
                                       children: [
                                         TextSpan(
-                                          text: 'مع ',
+                                          text: LocaleKeys
+                                              .onboardingSubtitlePrefix
+                                              .tr(),
                                           style:
                                               AppTextStyles.regular14.copyWith(
                                             color: AppColors.onSurfaceVariant,
@@ -187,7 +196,8 @@ class _OnBoardingViewState extends State<OnBoardingView>
                                           ),
                                         ),
                                         TextSpan(
-                                          text: 'تدبيرة',
+                                          text: LocaleKeys.onboardingBrandName
+                                              .tr(),
                                           style:
                                               AppTextStyles.semiBold14.copyWith(
                                             color: AppColors.primary,
@@ -195,8 +205,9 @@ class _OnBoardingViewState extends State<OnBoardingView>
                                           ),
                                         ),
                                         TextSpan(
-                                          text:
-                                              '، قرروا الغدا في ثواني حسب اللي في مطبخكم وميزانية البيت.',
+                                          text: LocaleKeys
+                                              .onboardingSubtitleSuffix
+                                              .tr(),
                                           style:
                                               AppTextStyles.regular14.copyWith(
                                             color: AppColors.onSurfaceVariant,
@@ -210,7 +221,7 @@ class _OnBoardingViewState extends State<OnBoardingView>
                                 const AppSizedBox(height: 22),
 
                                 // Compact 3-Column Bento Strip
-                                const Row(
+                                Row(
                                   children: [
                                     Expanded(
                                       child: OnBoardingPillarCard(
@@ -218,11 +229,14 @@ class _OnBoardingViewState extends State<OnBoardingView>
                                         iconBackgroundColor:
                                             AppColors.primaryFixed,
                                         iconColor: AppColors.primary,
-                                        title: 'حسب تلاجتك',
-                                        subtitle: 'بدون هدر',
+                                        title: LocaleKeys.onboardingPillar1Title
+                                            .tr(),
+                                        subtitle: LocaleKeys
+                                            .onboardingPillar1Subtitle
+                                            .tr(),
                                       ),
                                     ),
-                                    AppSizedBox(width: 10),
+                                    const AppSizedBox(width: 10),
                                     Expanded(
                                       child: OnBoardingPillarCard(
                                         icon: HugeIcons
@@ -231,19 +245,25 @@ class _OnBoardingViewState extends State<OnBoardingView>
                                             AppColors.tertiaryFixed,
                                         iconColor:
                                             AppColors.onTertiaryFixedVariant,
-                                        title: 'على قد الميزانية',
-                                        subtitle: 'بالجنيه المصري',
+                                        title: LocaleKeys.onboardingPillar2Title
+                                            .tr(),
+                                        subtitle: LocaleKeys
+                                            .onboardingPillar2Subtitle
+                                            .tr(),
                                       ),
                                     ),
-                                    AppSizedBox(width: 10),
+                                    const AppSizedBox(width: 10),
                                     Expanded(
                                       child: OnBoardingPillarCard(
                                         icon: HugeIcons.strokeRoundedHome01,
                                         iconBackgroundColor:
                                             AppColors.surfaceContainerLow,
                                         iconColor: AppColors.secondary,
-                                        title: 'رأي أهل البيت',
-                                        subtitle: 'تصويت سريع',
+                                        title: LocaleKeys.onboardingPillar3Title
+                                            .tr(),
+                                        subtitle: LocaleKeys
+                                            .onboardingPillar3Subtitle
+                                            .tr(),
                                       ),
                                     ),
                                   ],
@@ -286,7 +306,7 @@ class _OnBoardingViewState extends State<OnBoardingView>
                                         context.go(AppRoutes.auth);
                                       }
                                     },
-                                    text: 'ابدأ دلوقتي',
+                                    text: LocaleKeys.onboardingStartNow.tr(),
                                     icon: HugeIcons.strokeRoundedCookingPot,
                                     height: 54.h,
                                   ),
@@ -302,7 +322,7 @@ class _OnBoardingViewState extends State<OnBoardingView>
                                     ),
                                     const AppSizedBox(width: 6),
                                     Text(
-                                      'مصنوع بكل حب لكل مطبخ مصري أصيل',
+                                      LocaleKeys.onboardingMadeWithLove.tr(),
                                       style: AppTextStyles.medium14.copyWith(
                                         fontSize: 12.sp,
                                         color: AppColors.outline,

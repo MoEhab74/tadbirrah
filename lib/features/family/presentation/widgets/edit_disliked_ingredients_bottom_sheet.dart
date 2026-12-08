@@ -1,6 +1,8 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:tadbirrah/core/functions/normalize_arabic.dart';
+import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/shared/household/data/models/ingredient_model.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
@@ -98,6 +100,7 @@ class _EditDislikedIngredientsBottomSheetState
 
   @override
   Widget build(BuildContext context) {
+    final _ = context.locale;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final bottomInset = MediaQuery.viewInsetsOf(context).bottom;
     final bottomPadding = MediaQuery.paddingOf(context).bottom;
@@ -134,7 +137,7 @@ class _EditDislikedIngredientsBottomSheetState
                     children: [
                       Expanded(
                         child: Text(
-                          'مكونات لا نفضلها',
+                          LocaleKeys.familyDislikedTitle.tr(),
                           style: AppTextStyles.semiBold16.copyWith(
                             color: isDark
                                 ? AppColors.textPrimaryDark
@@ -154,7 +157,9 @@ class _EditDislikedIngredientsBottomSheetState
                             borderRadius: BorderRadius.circular(100.r),
                           ),
                           child: Text(
-                            '${selectedIds.length} محدد',
+                            LocaleKeys.familySelectedCount.tr(
+                              namedArgs: {'count': '${selectedIds.length}'},
+                            ),
                             style: AppTextStyles.semiBold12.copyWith(
                               color: AppColors.error,
                             ),
@@ -175,7 +180,7 @@ class _EditDislikedIngredientsBottomSheetState
                 builder: (context, query, _) {
                   return AppTextFormField(
                     controller: _searchController,
-                    hintText: 'ابحث عن مكون (مثلاً: بامية، كبدة، ثوم...)',
+                    hintText: LocaleKeys.familySearchIngredientHint.tr(),
                     prefixIcon: Icon(
                       Icons.search_rounded,
                       size: 20.sp,
@@ -210,7 +215,7 @@ class _EditDislikedIngredientsBottomSheetState
                   if (grouped.isEmpty) {
                     return Center(
                       child: Text(
-                        'مفيش مكونات مطابقة لبحثك',
+                        LocaleKeys.familyNoMatchingIngredients.tr(),
                         style: AppTextStyles.regular14.copyWith(
                           color: AppColors.onSurfaceVariant,
                         ),
@@ -311,7 +316,7 @@ class _EditDislikedIngredientsBottomSheetState
                 16.h + bottomPadding,
               ),
               child: AppButton(
-                text: 'حفظ التعديلات',
+                text: LocaleKeys.familySaveChanges.tr(),
                 height: 50,
                 onPressed: () {
                   final updatedIds = _selectedIdsNotifier.value.toList();

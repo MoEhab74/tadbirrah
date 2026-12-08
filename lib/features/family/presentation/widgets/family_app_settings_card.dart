@@ -1,5 +1,7 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
@@ -24,6 +26,7 @@ class FamilyAppSettingsCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final _ = context.locale;
     return Container(
       padding: EdgeInsetsDirectional.all(16.r),
       decoration: BoxDecoration(
@@ -44,7 +47,7 @@ class FamilyAppSettingsCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'تذكير الغداء اليومي',
+                      LocaleKeys.familyDailyReminder.tr(),
                       style: AppTextStyles.semiBold14.copyWith(
                         fontSize: 13.sp,
                         color: AppColors.onSurface,
@@ -52,7 +55,7 @@ class FamilyAppSettingsCard extends StatelessWidget {
                     ),
                     const AppSizedBox(height: 2),
                     Text(
-                      'يومياً الساعة ١١:٠٠ صباحاً',
+                      LocaleKeys.familyDailyReminderTime.tr(),
                       style: AppTextStyles.regular12.copyWith(
                         fontSize: 11.sp,
                         color: AppColors.onSurfaceVariant,
@@ -79,7 +82,7 @@ class FamilyAppSettingsCard extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'اللغة',
+                LocaleKeys.familyLanguage.tr(),
                 style: AppTextStyles.semiBold14.copyWith(
                   fontSize: 13.sp,
                   color: AppColors.onSurface,
@@ -103,15 +106,15 @@ class FamilyAppSettingsCard extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'المظهر',
+                LocaleKeys.familyTheme.tr(),
                 style: AppTextStyles.semiBold14.copyWith(
                   fontSize: 13.sp,
                   color: AppColors.onSurface,
                 ),
               ),
               _MiniSegmentedPills(
-                firstLabel: 'فاتح',
-                secondLabel: 'داكن',
+                firstLabel: LocaleKeys.familyThemeLight.tr(),
+                secondLabel: LocaleKeys.familyThemeDark.tr(),
                 isFirstSelected: isLightTheme,
                 onChanged: onThemeChanged,
               ),
@@ -138,6 +141,7 @@ class _MiniSegmentedPills extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final _ = context.locale;
     return Container(
       padding: EdgeInsets.all(3.r),
       decoration: BoxDecoration(

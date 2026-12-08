@@ -1,6 +1,8 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hugeicons/hugeicons.dart';
+import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
@@ -19,16 +21,19 @@ class FavoritesReadinessCard extends StatelessWidget {
 
   String get _subtitle {
     if (readyCount == 0) {
-      return 'مفيش وجبات جاهزة بالكامل دلوقتي، شوفي النواقص تحت.';
+      return LocaleKeys.favoritesReadinessNone.tr();
     }
     if (readyCount == totalCount) {
-      return 'كل وجباتك المفضلة جاهزة للطبخ من مطبخك بدون نواقص!';
+      return LocaleKeys.favoritesReadinessAll.tr();
     }
-    return '$readyCount من $totalCount وجبات مفضلة جاهزة للطبخ بدون نواقص!';
+    return LocaleKeys.favoritesReadinessPartial.tr(
+      namedArgs: {'ready': '$readyCount', 'total': '$totalCount'},
+    );
   }
 
   @override
   Widget build(BuildContext context) {
+    final _ = context.locale;
     return Container(
       padding: EdgeInsetsDirectional.symmetric(horizontal: 14.w, vertical: 14.h),
       decoration: BoxDecoration(
@@ -61,7 +66,7 @@ class FavoritesReadinessCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'جاهزية مطبخك اليوم',
+                  LocaleKeys.favoritesReadinessTitle.tr(),
                   style: AppTextStyles.semiBold14.copyWith(
                     color: AppColors.onSurface,
                     fontWeight: FontWeight.w700,
@@ -107,7 +112,7 @@ class FavoritesReadinessCard extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      'جاهز',
+                      LocaleKeys.favoritesReadyLabel.tr(),
                       style: AppTextStyles.regular12.copyWith(
                         fontSize: 10.sp,
                         color: AppColors.onSurfaceVariant,

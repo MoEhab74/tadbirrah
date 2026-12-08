@@ -1,8 +1,10 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:tadbirrah/core/functions/animated_snack_bar.dart';
+import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/routing/app_routes.dart';
 import 'package:tadbirrah/core/shared/household/cubit/household_cubit.dart';
 import 'package:tadbirrah/core/widgets/app_offline_widget.dart';
@@ -20,6 +22,7 @@ class FavoritesView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final _ = context.locale;
     final cubit = context.read<FavoritesCubit>();
     final householdName =
         context.watch<HouseholdCubit>().state.household?.name;
@@ -68,10 +71,10 @@ class FavoritesView extends StatelessWidget {
                     else if (state.status == FavoritesStatus.failure &&
                         state.favorites.isEmpty)
                       AppOfflineWidget(
-                        subtitle:
-                            'وصّلي بالإنترنت عشان نعرض وجباتك المفضلة ونحسب جاهزيتها من مطبخك.',
+                        subtitle: LocaleKeys.favoritesOfflineSubtitle.tr(),
                         onRetry: cubit.loadFavorites,
-                        secondaryActionLabel: 'افتحي مطبخي (شغال أوفلاين)',
+                        secondaryActionLabel:
+                            LocaleKeys.familyOpenKitchenOffline.tr(),
                         onSecondaryAction: () => context.go(AppRoutes.kitchen),
                       )
                     else if (state.favorites.isEmpty)
@@ -107,8 +110,9 @@ class FavoritesView extends StatelessWidget {
                               cubit.removeFavorite(item.recipe.id);
                               AppSnackBar.showUndo(
                                 context,
-                                message:
-                                    'تمت إزالة "${item.recipe.nameAr}" من المفضلة',
+                                message: LocaleKeys.favoritesRemovedMessage.tr(
+                                  namedArgs: {'name': item.recipe.nameAr},
+                                ),
                                 onUndo: () => cubit.restoreFavorite(item),
                               );
                             },

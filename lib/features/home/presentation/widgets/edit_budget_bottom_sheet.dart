@@ -1,5 +1,7 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
@@ -34,6 +36,7 @@ class EditBudgetBottomSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final _ = context.locale;
     return Container(
       padding: EdgeInsetsDirectional.fromSTEB(20.w, 12.h, 20.w, 28.h),
       decoration: BoxDecoration(
@@ -56,14 +59,14 @@ class EditBudgetBottomSheet extends StatelessWidget {
           ),
           const AppSizedBox(height: 16),
           Text(
-            'تعديل ميزانية اليوم للغداء',
+            LocaleKeys.homeEditBudgetTitle.tr(),
             style: AppTextStyles.semiBold20.copyWith(
               color: AppColors.onSurface,
             ),
           ),
           const AppSizedBox(height: 4),
           Text(
-            'اختاري الميزانية وهنحدّث اقتراحات النهارده فوراً',
+            LocaleKeys.homeEditBudgetSubtitle.tr(),
             style: AppTextStyles.regular12.copyWith(
               color: AppColors.onSurfaceVariant,
             ),
@@ -96,7 +99,9 @@ class EditBudgetBottomSheet extends StatelessWidget {
                     ),
                   ),
                   child: Text(
-                    '$amount ج.م',
+                    LocaleKeys.familyEgpAmount.tr(
+                      namedArgs: {'amount': '$amount'},
+                    ),
                     style: AppTextStyles.semiBold14.copyWith(
                       color: isSelected
                           ? AppColors.onPrimary

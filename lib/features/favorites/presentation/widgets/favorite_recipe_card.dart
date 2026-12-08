@@ -1,6 +1,8 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hugeicons/hugeicons.dart';
+import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
 import 'package:tadbirrah/core/widgets/app_buttom.dart';
@@ -23,14 +25,22 @@ class FavoriteRecipeCard extends StatelessWidget {
     final names = item.missingIngredientNames;
     if (names.isEmpty) return '';
     if (names.length <= 3) {
-      return 'ناقصك: ${names.join('، ')}';
+      return LocaleKeys.favoritesMissingPrefix.tr(
+        namedArgs: {'items': names.join('، ')},
+      );
     }
     final remaining = names.length - 3;
-    return 'ناقصك: ${names.take(3).join('، ')} و+$remaining غيرهم';
+    return LocaleKeys.favoritesMissingMore.tr(
+      namedArgs: {
+        'items': names.take(3).join('، '),
+        'count': '$remaining',
+      },
+    );
   }
 
   @override
   Widget build(BuildContext context) {
+    final _ = context.locale;
     final recipe = item.recipe;
     final isReady = item.isReadyFromPantry;
 
@@ -82,7 +92,9 @@ class FavoriteRecipeCard extends StatelessWidget {
                         borderRadius: BorderRadius.circular(100.r),
                       ),
                       child: Text(
-                        '${item.matchPercent}٪ من مطبخك',
+                        LocaleKeys.homeMatchFromKitchen.tr(
+                          namedArgs: {'percent': '${item.matchPercent}'},
+                        ),
                         style: AppTextStyles.semiBold12.copyWith(
                           color: AppColors.tertiary,
                         ),
@@ -116,7 +128,11 @@ class FavoriteRecipeCard extends StatelessWidget {
                               ),
                               const AppSizedBox(width: 4),
                               Text(
-                                '${recipe.totalTimeMin} دقيقة',
+                                LocaleKeys.homeMinutesShort.tr(
+                                  namedArgs: {
+                                    'minutes': '${recipe.totalTimeMin}',
+                                  },
+                                ),
                                 style: AppTextStyles.semiBold12.copyWith(
                                   color: AppColors.onSurface,
                                 ),
@@ -170,7 +186,12 @@ class FavoriteRecipeCard extends StatelessWidget {
                   Row(
                     children: [
                       Text(
-                        'متوفر ${item.availableCount} من ${item.totalRequiredCount} مكونات',
+                        LocaleKeys.homeAvailableIngredientsRatio.tr(
+                          namedArgs: {
+                            'available': '${item.availableCount}',
+                            'total': '${item.totalRequiredCount}',
+                          },
+                        ),
                         style: AppTextStyles.regular12.copyWith(
                           color: AppColors.onSurfaceVariant,
                         ),
@@ -184,8 +205,10 @@ class FavoriteRecipeCard extends StatelessWidget {
                       Flexible(
                         child: Text(
                           isReady
-                              ? 'جاهزة من مطبخك (٠ ج.م)'
-                              : 'نواقصها ~${item.missingCostEgp} ج.م',
+                              ? LocaleKeys.homeReadyFromPantry.tr()
+                              : LocaleKeys.homeMissingCostApprox.tr(
+                                  namedArgs: {'cost': '${item.missingCostEgp}'},
+                                ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: AppTextStyles.semiBold12.copyWith(
@@ -220,7 +243,7 @@ class FavoriteRecipeCard extends StatelessWidget {
                           ),
                           const AppSizedBox(width: 6),
                           Text(
-                            'جاهزة للطبخ فوراً',
+                            LocaleKeys.favoritesReadyToCookNow.tr(),
                             style: AppTextStyles.semiBold12.copyWith(
                               color: AppColors.onTertiaryFixedVariant,
                             ),
@@ -263,7 +286,7 @@ class FavoriteRecipeCard extends StatelessWidget {
 
                   const AppSizedBox(height: 12),
                   AppButton(
-                    text: 'شوفي الطريقة والمقادير',
+                    text: LocaleKeys.homeViewRecipeCta.tr(),
                     height: 50.h,
                     icon: HugeIcons.strokeRoundedChefHat,
                     onPressed: onViewRecipeTap,

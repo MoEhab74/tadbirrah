@@ -1,5 +1,7 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
@@ -18,6 +20,7 @@ class KitchenCategoryFilterBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final _ = context.locale;
     final entries = categoryCounts.entries.toList();
 
     return SizedBox(
@@ -52,7 +55,7 @@ class KitchenCategoryFilterBar extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
-                    item.key,
+                    LocaleKeys.translateCategory(item.key),
                     style: AppTextStyles.semiBold12.copyWith(
                       color: isSelected
                           ? AppColors.onPrimary

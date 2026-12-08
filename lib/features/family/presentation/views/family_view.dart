@@ -1,9 +1,11 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:tadbirrah/core/functions/animated_snack_bar.dart';
 import 'package:tadbirrah/core/functions/app_warning_dialog.dart';
+import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/routing/app_routes.dart';
 import 'package:tadbirrah/core/shared/household/cubit/household_cubit.dart';
 import 'package:tadbirrah/core/shared/household/data/models/household_model.dart';
@@ -31,6 +33,7 @@ class FamilyView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final _ = context.locale;
     final familyCubit = context.read<FamilyCubit>();
     final householdCubit = context.read<HouseholdCubit>();
 
@@ -111,10 +114,10 @@ class FamilyView extends StatelessWidget {
                           familyState.candidates.isEmpty &&
                           familyState.isVotingTab) {
                         return AppOfflineWidget(
-                          subtitle:
-                              'وصّلي بالإنترنت عشان نجيبلك وصفات التصويت وبيانات البيت.',
+                          subtitle: LocaleKeys.familyOfflineSubtitle.tr(),
                           onRetry: familyCubit.loadFamilyData,
-                          secondaryActionLabel: 'افتحي مطبخي (شغال أوفلاين)',
+                          secondaryActionLabel:
+                              LocaleKeys.familyOpenKitchenOffline.tr(),
                           onSecondaryAction: () =>
                               context.go(AppRoutes.kitchen),
                         );
@@ -168,7 +171,8 @@ class FamilyView extends StatelessWidget {
                                     ),
                                     notificationsEnabled:
                                         household.notificationsEnabled,
-                                    isArabic: familyState.isArabic,
+                                    isArabic:
+                                        context.locale.languageCode == 'ar',
                                     isLightTheme: familyState.isLightTheme,
                                     onFamilySizeChanged: (value) =>
                                         familyCubit.updateFamilySize(
@@ -192,8 +196,8 @@ class FamilyView extends StatelessWidget {
                                           familyState.allIngredients,
                                       initialSelectedIds:
                                           household.dislikedIngredientIds,
-                                      onSave: (ids) => familyCubit
-                                          .updateDislikedIngredients(
+                                      onSave: (ids) =>
+                                          familyCubit.updateDislikedIngredients(
                                         ids,
                                         householdCubit,
                                       ),
@@ -203,15 +207,19 @@ class FamilyView extends StatelessWidget {
                                       enabled,
                                       householdCubit,
                                     ),
-                                    onLanguageChanged: familyCubit.setLanguage,
+                                    onLanguageChanged: (isArabic) {
+                                      context.setLocale(
+                                          Locale(isArabic ? 'ar' : 'en'));
+                                    },
                                     onThemeChanged: familyCubit.setTheme,
                                     onLogoutTap: () => showAppWarningDialog(
                                       context,
-                                      title: 'تسجيل الخروج',
-                                      message:
-                                          'هل أنت متأكد من تسجيل الخروج من حساب الأسرة؟',
-                                      confirmText: 'تسجيل الخروج',
-                                      cancelText: 'إلغاء',
+                                      title: LocaleKeys.familyLogout.tr(),
+                                      message: LocaleKeys
+                                          .familyLogoutConfirmMessage
+                                          .tr(),
+                                      confirmText: LocaleKeys.familyLogout.tr(),
+                                      cancelText: LocaleKeys.familyCancel.tr(),
                                       isDestructive: true,
                                       onConfirm: familyCubit.logout,
                                     ),

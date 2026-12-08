@@ -1,6 +1,8 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hugeicons/hugeicons.dart';
+import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
@@ -19,6 +21,7 @@ class HomeBudgetCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final _ = context.locale;
     return Container(
       padding: EdgeInsetsDirectional.symmetric(horizontal: 14.w, vertical: 14.h),
       decoration: BoxDecoration(
@@ -58,7 +61,7 @@ class HomeBudgetCard extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(
-                          'ميزانية اليوم للغداء',
+                          LocaleKeys.homeDailyLunchBudget.tr(),
                           style: AppTextStyles.regular12.copyWith(
                             color: AppColors.onSurfaceVariant,
                           ),
@@ -74,7 +77,7 @@ class HomeBudgetCard extends StatelessWidget {
                                 ),
                               ),
                               TextSpan(
-                                text: 'جنيه مصري',
+                                text: LocaleKeys.homeEgpCurrency.tr(),
                                 style: AppTextStyles.semiBold12.copyWith(
                                   color: AppColors.onSurface,
                                 ),
@@ -111,7 +114,9 @@ class HomeBudgetCard extends StatelessWidget {
                       ),
                       const AppSizedBox(width: 6),
                       Text(
-                        'تكفي $familySize أفراد',
+                        LocaleKeys.homeEnoughForMembers.tr(
+                          namedArgs: {'count': '$familySize'},
+                        ),
                         style: AppTextStyles.semiBold12.copyWith(
                           color: AppColors.onSurface,
                         ),
@@ -141,7 +146,7 @@ class HomeBudgetCard extends StatelessWidget {
                           ),
                           const AppSizedBox(width: 5),
                           Text(
-                            'تعديل الميزانية',
+                            LocaleKeys.homeEditBudget.tr(),
                             style: AppTextStyles.semiBold12.copyWith(
                               fontSize: 11.sp,
                               color: AppColors.primary,

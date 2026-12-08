@@ -1,6 +1,8 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tadbirrah/core/functions/validate_auth_fields.dart';
+import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
 import 'package:tadbirrah/core/widgets/app_buttom.dart';
@@ -47,13 +49,14 @@ class _RegisterFormWidgetState extends State<RegisterFormWidget> {
 
   @override
   Widget build(BuildContext context) {
+    final _ = context.locale;
     return Form(
       key: _formKey,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            'اسم الأسرة أو المستخدم',
+            LocaleKeys.authFamilyNameLabel.tr(),
             style: AppTextStyles.semiBold12.copyWith(
               color: AppColors.onSurfaceVariant,
             ),
@@ -61,18 +64,18 @@ class _RegisterFormWidgetState extends State<RegisterFormWidget> {
           const AppSizedBox(height: 8),
           AppTextFormField(
             controller: _nameController,
-            hintText: 'العيلة الكبيرة',
+            hintText: LocaleKeys.authFamilyNameHint.tr(),
             keyboardType: TextInputType.name,
             validator: (value) {
               if (value == null || value.trim().isEmpty) {
-                return 'من فضلك أدخل الاسم';
+                return LocaleKeys.authEnterNameError.tr();
               }
               return null;
             },
           ),
           const AppSizedBox(height: 16),
           Text(
-            'البريد الإلكتروني',
+            LocaleKeys.authEmailLabel.tr(),
             style: AppTextStyles.semiBold12.copyWith(
               color: AppColors.onSurfaceVariant,
             ),
@@ -86,7 +89,7 @@ class _RegisterFormWidgetState extends State<RegisterFormWidget> {
           ),
           const AppSizedBox(height: 16),
           Text(
-            'كلمة المرور',
+            LocaleKeys.authPasswordLabel.tr(),
             style: AppTextStyles.semiBold12.copyWith(
               color: AppColors.onSurfaceVariant,
             ),
@@ -111,7 +114,7 @@ class _RegisterFormWidgetState extends State<RegisterFormWidget> {
           ),
           const AppSizedBox(height: 16),
           Text(
-            'تأكيد كلمة المرور',
+            LocaleKeys.authConfirmPasswordLabel.tr(),
             style: AppTextStyles.semiBold12.copyWith(
               color: AppColors.onSurfaceVariant,
             ),
@@ -143,7 +146,7 @@ class _RegisterFormWidgetState extends State<RegisterFormWidget> {
           BlocBuilder<AuthCubit, AuthState>(
             builder: (context, state) {
               return AppButton(
-                text: 'إنشاء حساب بيت جديد',
+                text: LocaleKeys.authRegisterCta.tr(),
                 isLoading: state is AuthLoading,
                 onPressed: _onSubmit,
               );

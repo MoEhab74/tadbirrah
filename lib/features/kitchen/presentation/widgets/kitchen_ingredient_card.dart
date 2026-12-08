@@ -1,6 +1,8 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hugeicons/hugeicons.dart';
+import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
@@ -29,6 +31,7 @@ class KitchenIngredientCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final _ = context.locale;
     return Container(
       padding: EdgeInsetsDirectional.symmetric(horizontal: 12.w, vertical: 12.h),
       decoration: BoxDecoration(
@@ -80,7 +83,7 @@ class KitchenIngredientCard extends StatelessWidget {
                         borderRadius: BorderRadius.circular(8.r),
                       ),
                       child: Text(
-                        storageLocation,
+                        LocaleKeys.translateStorageLocation(storageLocation),
                         style: AppTextStyles.semiBold12.copyWith(
                           fontSize: 10.sp,
                           color: AppColors.secondary,
@@ -90,7 +93,7 @@ class KitchenIngredientCard extends StatelessWidget {
                     const AppSizedBox(width: 6),
                     Flexible(
                       child: Text(
-                        '• $category',
+                        '• ${LocaleKeys.translateCategory(category)}',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: AppTextStyles.regular12.copyWith(

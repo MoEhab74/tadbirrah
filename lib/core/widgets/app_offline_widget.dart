@@ -1,6 +1,8 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hugeicons/hugeicons.dart';
+import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
 import 'package:tadbirrah/core/widgets/app_buttom.dart';
@@ -12,22 +14,23 @@ class AppOfflineWidget extends StatelessWidget {
   const AppOfflineWidget({
     super.key,
     required this.onRetry,
-    this.title = 'مفيش اتصال بالإنترنت',
-    this.subtitle = 'تأكدي من الواي فاي أو باقة الموبايل وجربي تاني.',
-    this.retryLabel = 'إعادة المحاولة',
+    this.title,
+    this.subtitle,
+    this.retryLabel,
     this.secondaryActionLabel,
     this.onSecondaryAction,
   });
 
   final VoidCallback onRetry;
-  final String title;
-  final String subtitle;
-  final String retryLabel;
+  final String? title;
+  final String? subtitle;
+  final String? retryLabel;
   final String? secondaryActionLabel;
   final VoidCallback? onSecondaryAction;
 
   @override
   Widget build(BuildContext context) {
+    final _ = context.locale;
     return Padding(
       padding: EdgeInsetsDirectional.symmetric(horizontal: 12.w, vertical: 32.h),
       child: Column(
@@ -123,7 +126,7 @@ class AppOfflineWidget extends StatelessWidget {
           const AppSizedBox(height: 22),
 
           Text(
-            title,
+            title ?? LocaleKeys.commonOfflineTitle.tr(),
             textAlign: TextAlign.center,
             style: AppTextStyles.semiBold20.copyWith(
               color: AppColors.onSurface,
@@ -134,7 +137,7 @@ class AppOfflineWidget extends StatelessWidget {
           Padding(
             padding: EdgeInsetsDirectional.symmetric(horizontal: 12.w),
             child: Text(
-              subtitle,
+              subtitle ?? LocaleKeys.commonOfflineDefaultSubtitle.tr(),
               textAlign: TextAlign.center,
               style: AppTextStyles.regular14.copyWith(
                 color: AppColors.onSurfaceVariant,
@@ -148,7 +151,7 @@ class AppOfflineWidget extends StatelessWidget {
           SizedBox(
             width: 220.w,
             child: AppButton(
-              text: retryLabel,
+              text: retryLabel ?? LocaleKeys.commonRetry.tr(),
               height: 50.h,
               icon: HugeIcons.strokeRoundedRefresh,
               onPressed: onRetry,

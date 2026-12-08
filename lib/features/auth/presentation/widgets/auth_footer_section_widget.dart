@@ -1,5 +1,7 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
@@ -32,6 +34,7 @@ class _AuthOrDividerWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final _ = context.locale;
     return Row(
       children: [
         const Expanded(
@@ -43,7 +46,7 @@ class _AuthOrDividerWidget extends StatelessWidget {
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 12.w),
           child: Text(
-            'أو المتابعة عبر',
+            LocaleKeys.authOrContinueWith.tr(),
             style: AppTextStyles.regular12.copyWith(
               color: AppColors.outline,
             ),
@@ -84,7 +87,7 @@ class _GoogleSignInButton extends StatelessWidget {
           elevation: 0,
         ),
         child: Text(
-          'المتابعة باستخدام حساب Google',
+          LocaleKeys.authContinueWithGoogle.tr(),
           style: AppTextStyles.semiBold14.copyWith(
             color: AppColors.onSurface,
           ),
@@ -114,14 +117,14 @@ class _FamilyAccountInfoCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'حساب واحد يكفي البيت كله',
+            LocaleKeys.authOneAccountTitle.tr(),
             style: AppTextStyles.semiBold14.copyWith(
               color: AppColors.primary,
             ),
           ),
           const AppSizedBox(height: 6),
           Text(
-            'سجّل حساب أسرتك مرة واحدة لإدارة المكونات والميزانية، وكل أفراد العيلة يقدروا يصوّتوا على غداء النهارده من نفس الموبايل.',
+            LocaleKeys.authOneAccountBody.tr(),
             style: AppTextStyles.regular12.copyWith(
               color: AppColors.onSurfaceVariant,
               height: 1.6,

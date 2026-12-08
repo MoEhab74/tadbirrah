@@ -1,6 +1,8 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tadbirrah/core/functions/validate_auth_fields.dart';
+import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
 import 'package:tadbirrah/core/widgets/app_buttom.dart';
@@ -41,13 +43,14 @@ class _LoginFormWidgetState extends State<LoginFormWidget> {
 
   @override
   Widget build(BuildContext context) {
+    final _ = context.locale;
     return Form(
       key: _formKey,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            'البريد الإلكتروني',
+            LocaleKeys.authEmailLabel.tr(),
             style: AppTextStyles.semiBold12.copyWith(
               color: AppColors.onSurfaceVariant,
             ),
@@ -61,7 +64,7 @@ class _LoginFormWidgetState extends State<LoginFormWidget> {
           ),
           const AppSizedBox(height: 16),
           Text(
-            'كلمة المرور',
+            LocaleKeys.authPasswordLabel.tr(),
             style: AppTextStyles.semiBold12.copyWith(
               color: AppColors.onSurfaceVariant,
             ),
@@ -97,7 +100,7 @@ class _LoginFormWidgetState extends State<LoginFormWidget> {
                 tapTargetSize: MaterialTapTargetSize.shrinkWrap,
               ),
               child: Text(
-                'نسيت كلمة المرور؟',
+                LocaleKeys.authForgotPassword.tr(),
                 style: AppTextStyles.semiBold12.copyWith(
                   color: AppColors.primary,
                 ),
@@ -108,7 +111,7 @@ class _LoginFormWidgetState extends State<LoginFormWidget> {
           BlocBuilder<AuthCubit, AuthState>(
             builder: (context, state) {
               return AppButton(
-                text: 'دخول لمطبخ البيت',
+                text: LocaleKeys.authLoginCta.tr(),
                 isLoading: state is AuthLoading,
                 onPressed: _onSubmit,
               );

@@ -1,9 +1,11 @@
 import 'dart:ui';
 
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:tadbirrah/constants/assets.dart';
+import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_radius.dart';
 import 'package:tadbirrah/core/theme/styles/app_shadows.dart';
@@ -24,6 +26,7 @@ class OnBoardingHeroSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final _ = context.locale;
     final topInset = MediaQuery.paddingOf(context).top;
     final heroHeight = 330.h + topInset * 0.45;
 
@@ -124,7 +127,7 @@ class OnBoardingHeroSection extends StatelessWidget {
                       ),
                       const AppSizedBox(width: 6),
                       Text(
-                        'تدبيرة',
+                        LocaleKeys.onboardingBrandName.tr(),
                         style: AppTextStyles.semiBold14.copyWith(
                           color: Colors.white,
                           height: 1.2,
@@ -195,6 +198,7 @@ class _FloatingMealPreviewCardState extends State<_FloatingMealPreviewCard>
 
   @override
   Widget build(BuildContext context) {
+    final _ = context.locale;
     return AnimatedBuilder(
       animation: _ambientController,
       builder: (context, child) {
@@ -261,7 +265,7 @@ class _FloatingMealPreviewCardState extends State<_FloatingMealPreviewCard>
                             const AppSizedBox(width: 6),
                             Flexible(
                               child: Text(
-                                'صينية بطاطس بالفراخ',
+                                LocaleKeys.onboardingSampleMeal.tr(),
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: AppTextStyles.semiBold14.copyWith(
@@ -273,7 +277,7 @@ class _FloatingMealPreviewCardState extends State<_FloatingMealPreviewCard>
                         ),
                         const AppSizedBox(height: 2),
                         Text(
-                          '٩٠٪ من تلاجتك • تكفي ٤ أفراد',
+                          LocaleKeys.onboardingSampleMealMeta.tr(),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: AppTextStyles.regular12.copyWith(
@@ -297,7 +301,7 @@ class _FloatingMealPreviewCardState extends State<_FloatingMealPreviewCard>
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Text(
-                          '٨٥ ج.م',
+                          LocaleKeys.onboardingSampleMealCost.tr(),
                           style: AppTextStyles.semiBold14.copyWith(
                             color: AppColors.onTertiaryFixed,
                             fontWeight: FontWeight.w700,
@@ -305,7 +309,7 @@ class _FloatingMealPreviewCardState extends State<_FloatingMealPreviewCard>
                           ),
                         ),
                         Text(
-                          'تكلفة النواقص',
+                          LocaleKeys.onboardingMissingCostLabel.tr(),
                           style: AppTextStyles.regular12.copyWith(
                             fontSize: 10.sp,
                             color: AppColors.onTertiaryFixedVariant,

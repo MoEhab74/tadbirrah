@@ -1,5 +1,7 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
@@ -16,14 +18,16 @@ class FavoritesHeaderSection extends StatelessWidget {
   final int totalCount;
 
   String get _countLabel {
-    if (totalCount == 1) return 'وصفة واحدة محفوظة';
-    if (totalCount == 2) return 'وصفتان محفوظتان';
-    if (totalCount >= 3 && totalCount <= 10) return '$totalCount وصفات محفوظة';
-    return '$totalCount وصفة محفوظة';
+    if (totalCount == 1) return LocaleKeys.favoritesSavedOne.tr();
+    if (totalCount == 2) return LocaleKeys.favoritesSavedTwo.tr();
+    return LocaleKeys.favoritesSavedCount.tr(
+      namedArgs: {'count': '$totalCount'},
+    );
   }
 
   @override
   Widget build(BuildContext context) {
+    final _ = context.locale;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -41,14 +45,14 @@ class FavoritesHeaderSection extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'وجباتك المفضلة',
+                  LocaleKeys.favoritesTitle.tr(),
                   style: AppTextStyles.semiBold24.copyWith(
                     color: AppColors.onSurface,
                   ),
                 ),
                 const AppSizedBox(height: 2),
                 Text(
-                  'أكلات بيتك اللي بتحبوها دايماً',
+                  LocaleKeys.favoritesSubtitle.tr(),
                   style: AppTextStyles.regular12.copyWith(
                     color: AppColors.onSurfaceVariant,
                   ),

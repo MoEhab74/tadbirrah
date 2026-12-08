@@ -1,6 +1,8 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hugeicons/hugeicons.dart';
+import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
 import 'package:tadbirrah/core/widgets/app_buttom.dart';
@@ -16,6 +18,7 @@ class FavoritesEmptyState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final _ = context.locale;
     return Padding(
       padding: EdgeInsetsDirectional.only(top: 44.h, start: 12.w, end: 12.w),
       child: Column(
@@ -139,7 +142,7 @@ class FavoritesEmptyState extends StatelessWidget {
           const AppSizedBox(height: 24),
 
           Text(
-            'سفرتك المفضلة لسه فاضية',
+            LocaleKeys.favoritesEmptyTitle.tr(),
             textAlign: TextAlign.center,
             style: AppTextStyles.semiBold20.copyWith(
               color: AppColors.onSurface,
@@ -148,7 +151,7 @@ class FavoritesEmptyState extends StatelessWidget {
           ),
           const AppSizedBox(height: 8),
           Text(
-            'دوسي على القلب في أي وصفة تعجبك عشان تحفظيها هنا.',
+            LocaleKeys.favoritesEmptySubtitle.tr(),
             textAlign: TextAlign.center,
             style: AppTextStyles.regular14.copyWith(
               color: AppColors.onSurfaceVariant,
@@ -160,7 +163,7 @@ class FavoritesEmptyState extends StatelessWidget {
           SizedBox(
             width: 240.w,
             child: AppButton(
-              text: 'اقتراحات النهارده',
+              text: LocaleKeys.homeTodaySuggestions.tr(),
               height: 50.h,
               icon: HugeIcons.strokeRoundedChefHat,
               onPressed: onExploreTap,

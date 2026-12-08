@@ -1,5 +1,7 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
@@ -26,6 +28,7 @@ class FamilyVotingCandidateCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final _ = context.locale;
     return AnimatedContainer(
       duration: const Duration(milliseconds: 220),
       padding: EdgeInsetsDirectional.all(14.r),
@@ -74,7 +77,7 @@ class FamilyVotingCandidateCard extends StatelessWidget {
                               borderRadius: BorderRadius.circular(100.r),
                             ),
                             child: Text(
-                              'الأعلى',
+                              LocaleKeys.familyLeaderBadge.tr(),
                               style: AppTextStyles.semiBold12.copyWith(
                                 fontSize: 10.sp,
                                 color: AppColors.onTertiaryFixedVariant,
@@ -113,7 +116,11 @@ class FamilyVotingCandidateCard extends StatelessWidget {
                     borderRadius: BorderRadius.circular(12.r),
                   ),
                   child: Text(
-                    isVotingDone ? '$votes صوت' : 'صوّت',
+                    isVotingDone
+                        ? LocaleKeys.familyVotesCount.tr(
+                            namedArgs: {'count': '$votes'},
+                          )
+                        : LocaleKeys.familyVoteButton.tr(),
                     style: AppTextStyles.semiBold12.copyWith(
                       color: isVotingDone
                           ? AppColors.outline

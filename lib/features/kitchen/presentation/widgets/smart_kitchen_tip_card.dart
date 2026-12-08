@@ -1,6 +1,8 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hugeicons/hugeicons.dart';
+import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
@@ -10,6 +12,7 @@ class SmartKitchenTipCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final _ = context.locale;
     return Container(
       padding: EdgeInsetsDirectional.all(16.r),
       decoration: BoxDecoration(
@@ -45,7 +48,7 @@ class SmartKitchenTipCard extends StatelessWidget {
                 Row(
                   children: [
                     Text(
-                      'ذكاء مطبخي',
+                      LocaleKeys.kitchenSmartTipTitle.tr(),
                       style: AppTextStyles.semiBold14.copyWith(
                         color: AppColors.onSurface,
                       ),
@@ -61,7 +64,7 @@ class SmartKitchenTipCard extends StatelessWidget {
                         borderRadius: BorderRadius.circular(100.r),
                       ),
                       child: Text(
-                        'تلقائي',
+                        LocaleKeys.kitchenSmartTipBadge.tr(),
                         style: AppTextStyles.semiBold12.copyWith(
                           fontSize: 10.sp,
                           color: AppColors.primary,
@@ -72,7 +75,7 @@ class SmartKitchenTipCard extends StatelessWidget {
                 ),
                 const AppSizedBox(height: 6),
                 Text(
-                  'لو أضفتي صنف موجود بالفعل (زي الطماطم)، الكمية هتزيد تلقائياً ومش هيتكرر الصنف في القائمة!',
+                  LocaleKeys.kitchenSmartTipBody.tr(),
                   style: AppTextStyles.regular12.copyWith(
                     color: AppColors.onSurfaceVariant,
                   ),

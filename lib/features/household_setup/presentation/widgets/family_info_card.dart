@@ -1,5 +1,7 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
@@ -23,6 +25,7 @@ class FamilyInfoCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final _ = context.locale;
     return Container(
       width: double.infinity,
       padding: EdgeInsets.all(20.r),
@@ -38,7 +41,7 @@ class FamilyInfoCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            'اسم البيت',
+            LocaleKeys.setupHouseNameLabel.tr(),
             style: AppTextStyles.semiBold12.copyWith(
               color: AppColors.onSurfaceVariant,
             ),
@@ -46,7 +49,7 @@ class FamilyInfoCard extends StatelessWidget {
           const AppSizedBox(height: 8),
           AppTextFormField(
             controller: nameController,
-            hintText: 'بيت عائلة أحمد',
+            hintText: LocaleKeys.setupHouseNameHint.tr(),
             keyboardType: TextInputType.name,
             onChanged: onNameChanged,
           ),
@@ -58,14 +61,14 @@ class FamilyInfoCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'عدد أفراد الأسرة',
+                      LocaleKeys.familySize.tr(),
                       style: AppTextStyles.semiBold14.copyWith(
                         color: AppColors.onSurface,
                       ),
                     ),
                     const AppSizedBox(height: 4),
                     Text(
-                      'لحساب الكميات وتكلفة الوجبة بدقة',
+                      LocaleKeys.setupFamilySizeHint.tr(),
                       style: AppTextStyles.regular12.copyWith(
                         color: AppColors.onSurfaceVariant,
                       ),
@@ -91,7 +94,9 @@ class FamilyInfoCard extends StatelessWidget {
                     Padding(
                       padding: EdgeInsets.symmetric(horizontal: 12.w),
                       child: Text(
-                        '$familySize أفراد',
+                        LocaleKeys.familyMembersCount.tr(
+                          namedArgs: {'count': '$familySize'},
+                        ),
                         style: AppTextStyles.semiBold14.copyWith(
                           color: AppColors.onSurface,
                         ),

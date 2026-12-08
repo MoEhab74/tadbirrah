@@ -1,5 +1,7 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/shared/widgets/app_segmented_toggle.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
@@ -26,6 +28,7 @@ class FamilyHeaderSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final _ = context.locale;
     final clampedVoted = votedCount.clamp(0, totalVoters);
 
     return Column(
@@ -49,7 +52,7 @@ class FamilyHeaderSection extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'العائلة',
+                    LocaleKeys.familyTitle.tr(),
                     style: AppTextStyles.semiBold24.copyWith(
                       color: AppColors.onSurface,
                     ),
@@ -57,8 +60,8 @@ class FamilyHeaderSection extends StatelessWidget {
                   const AppSizedBox(height: 2),
                   Text(
                     isVotingTab
-                        ? 'اختاروا غداء النهارده سوا بكل بساطة'
-                        : 'بيانات بيتكم وتفضيلات الأكل اليومية',
+                        ? LocaleKeys.familyVotingSubtitle.tr()
+                        : LocaleKeys.familyProfileSubtitle.tr(),
                     style: AppTextStyles.regular12.copyWith(
                       color: AppColors.onSurfaceVariant,
                     ),
@@ -78,7 +81,12 @@ class FamilyHeaderSection extends StatelessWidget {
                   borderRadius: BorderRadius.circular(100.r),
                 ),
                 child: Text(
-                  '$clampedVoted من $totalVoters صوّتوا',
+                  LocaleKeys.familyVotedProgress.tr(
+                    namedArgs: {
+                      'voted': '$clampedVoted',
+                      'total': '$totalVoters',
+                    },
+                  ),
                   style: AppTextStyles.semiBold12.copyWith(
                     color: AppColors.onTertiaryFixedVariant,
                   ),
@@ -89,8 +97,8 @@ class FamilyHeaderSection extends StatelessWidget {
         ),
         const AppSizedBox(height: 16),
         AppSegmentedToggle(
-          firstLabel: 'ملف البيت والإعدادات',
-          secondLabel: 'تصويت النهارده',
+          firstLabel: LocaleKeys.familyTabProfile.tr(),
+          secondLabel: LocaleKeys.familyTabVoting.tr(),
           isFirstSelected: !isVotingTab,
           onFirstTap: () => onTabChanged(false),
           onSecondTap: () => onTabChanged(true),

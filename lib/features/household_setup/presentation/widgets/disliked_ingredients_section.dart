@@ -1,5 +1,7 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
@@ -21,11 +23,12 @@ class DislikedIngredientsSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final _ = context.locale;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          'مكونات مش بنحبها (هنستبعدها تلقائياً)',
+          LocaleKeys.setupDislikedSectionTitle.tr(),
           style: AppTextStyles.semiBold14.copyWith(
             color: AppColors.onSurface,
           ),
@@ -106,7 +109,7 @@ class DislikedIngredientsSection extends StatelessWidget {
                     ),
                     const AppSizedBox(width: 4),
                     Text(
-                      'إضافة مكون',
+                      LocaleKeys.kitchenAddIngredient.tr(),
                       style: AppTextStyles.semiBold12.copyWith(
                         color: AppColors.onSurfaceVariant,
                       ),

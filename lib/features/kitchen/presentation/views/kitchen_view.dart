@@ -1,8 +1,10 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:tadbirrah/core/functions/animated_snack_bar.dart';
+import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/shared/household/cubit/household_cubit.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
@@ -45,6 +47,7 @@ class KitchenView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final _ = context.locale;
     final cubit = context.read<KitchenCubit>();
     final familyName =
         context.watch<HouseholdCubit>().state.household?.name ?? 'بيتنا';
@@ -81,7 +84,7 @@ class KitchenView extends StatelessWidget {
                     ),
                     const AppSizedBox(height: 14),
                     AppTextFormField(
-                      hintText: 'دوري على مكون، خزين، أو نوع...',
+                      hintText: LocaleKeys.kitchenSearchHint.tr(),
                       prefixIcon: Icon(
                         Icons.search_rounded,
                         size: 20.sp,
@@ -100,13 +103,13 @@ class KitchenView extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          'المكونات المسجلة حالياً',
+                          LocaleKeys.kitchenRegisteredIngredients.tr(),
                           style: AppTextStyles.semiBold14.copyWith(
                             color: AppColors.onSurface,
                           ),
                         ),
                         Text(
-                          'مرتبة حسب الموقع',
+                          LocaleKeys.kitchenSortedByLocation.tr(),
                           style: AppTextStyles.semiBold12.copyWith(
                             color: AppColors.primary,
                           ),
@@ -129,7 +132,7 @@ class KitchenView extends StatelessWidget {
                             ),
                             const AppSizedBox(height: 8),
                             Text(
-                              'مطبخك فاضي حالياً — ابدئي بإضافة أول مكون',
+                              LocaleKeys.kitchenEmptyMessage.tr(),
                               textAlign: TextAlign.center,
                               style: AppTextStyles.semiBold14.copyWith(
                                 color: AppColors.onSurfaceVariant,
@@ -159,8 +162,9 @@ class KitchenView extends StatelessWidget {
                               cubit.deleteItem(item.id);
                               AppSnackBar.showUndo(
                                 context,
-                                message:
-                                    'تم حذف "${item.displayName}" من مطبخك',
+                                message: LocaleKeys.kitchenDeletedMessage.tr(
+                                  namedArgs: {'name': item.displayName},
+                                ),
                                 onUndo: () => cubit.restoreDeletedItem(item),
                               );
                             },

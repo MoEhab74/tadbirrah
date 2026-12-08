@@ -1,5 +1,7 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
@@ -22,6 +24,7 @@ class FamilyFoodPreferencesCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final _ = context.locale;
     return Container(
       padding: EdgeInsetsDirectional.all(16.r),
       decoration: BoxDecoration(
@@ -35,7 +38,7 @@ class FamilyFoodPreferencesCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            'تفضيلات الأكل',
+            LocaleKeys.familyFoodPrefsTitle.tr(),
             style: AppTextStyles.semiBold14.copyWith(
               color: AppColors.onSurface,
               fontWeight: FontWeight.w700,
@@ -43,7 +46,7 @@ class FamilyFoodPreferencesCard extends StatelessWidget {
           ),
           const AppSizedBox(height: 2),
           Text(
-            'الفئات اللي بنرشحها ليكم أكتر',
+            LocaleKeys.familyFoodPrefsHint.tr(),
             style: AppTextStyles.regular12.copyWith(
               fontSize: 11.sp,
               color: AppColors.onSurfaceVariant,
@@ -76,7 +79,7 @@ class FamilyFoodPreferencesCard extends StatelessWidget {
                     ),
                   ),
                   child: Text(
-                    category,
+                    LocaleKeys.translateCategory(category),
                     style: AppTextStyles.semiBold12.copyWith(
                       color: isSelected
                           ? AppColors.primary
@@ -103,7 +106,7 @@ class FamilyFoodPreferencesCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'مكونات لا نفضلها',
+                      LocaleKeys.familyDislikedTitle.tr(),
                       style: AppTextStyles.semiBold14.copyWith(
                         fontSize: 13.sp,
                         color: AppColors.onSurface,
@@ -136,7 +139,7 @@ class FamilyFoodPreferencesCard extends StatelessWidget {
                     borderRadius: BorderRadius.circular(100.r),
                   ),
                   child: Text(
-                    'تعديل',
+                    LocaleKeys.familyEdit.tr(),
                     style: AppTextStyles.semiBold12.copyWith(
                       color: AppColors.primary,
                     ),

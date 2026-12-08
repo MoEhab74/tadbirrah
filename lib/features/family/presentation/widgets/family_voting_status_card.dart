@@ -1,6 +1,8 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hugeicons/hugeicons.dart';
+import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
@@ -21,6 +23,7 @@ class FamilyVotingStatusCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final _ = context.locale;
     final clampedVoted = votedCount.clamp(0, totalVoters);
     final progress = totalVoters > 0 ? (clampedVoted / totalVoters) : 0.0;
 
@@ -57,8 +60,10 @@ class FamilyVotingStatusCard extends StatelessWidget {
               children: [
                 Text(
                   _isComplete
-                      ? 'اكتمل تصويت العيلة!'
-                      : 'الدور على فرد ${clampedVoted + 1}',
+                      ? LocaleKeys.familyVotingComplete.tr()
+                      : LocaleKeys.familyVotingTurn.tr(
+                          namedArgs: {'turn': '${clampedVoted + 1}'},
+                        ),
                   style: AppTextStyles.semiBold14.copyWith(
                     color: AppColors.onSurface,
                     fontWeight: FontWeight.w700,
@@ -67,8 +72,10 @@ class FamilyVotingStatusCard extends StatelessWidget {
                 const AppSizedBox(height: 3),
                 Text(
                   _isComplete && leaderName != null
-                      ? 'الأغلبية اختارت: $leaderName'
-                      : 'مرّر الموبايل عشان يختار أكلته المفضلة للغداء',
+                      ? LocaleKeys.familyVotingWinnerPrefix.tr(
+                          namedArgs: {'meal': leaderName!},
+                        )
+                      : LocaleKeys.familyVotingPassPhone.tr(),
                   style: AppTextStyles.regular12.copyWith(
                     color: AppColors.onSurfaceVariant,
                     height: 1.4,
@@ -106,7 +113,7 @@ class FamilyVotingStatusCard extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      'صوّت',
+                      LocaleKeys.familyVotedLabel.tr(),
                       style: AppTextStyles.regular12.copyWith(
                         fontSize: 10.sp,
                         color: AppColors.onSurfaceVariant,

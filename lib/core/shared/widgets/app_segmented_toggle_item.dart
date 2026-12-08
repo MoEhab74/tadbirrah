@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
 
@@ -23,20 +24,23 @@ class AppSegmentedToggleItem extends StatelessWidget {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
-      child: Center(
-        child: AnimatedDefaultTextStyle(
-          duration: const Duration(milliseconds: 200),
-          style: isSelected
-              ? AppTextStyles.semiBold14.copyWith(
-                  color: selectedColor ?? AppColors.primary,
-                )
-              : AppTextStyles.semiBold12.copyWith(
-                  color: unselectedColor ?? AppColors.onSurfaceVariant,
-                ),
-          child: Text(
-            label,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 8.w),
+        child: Center(
+          child: AnimatedDefaultTextStyle(
+            duration: const Duration(milliseconds: 200),
+            style: isSelected
+                ? AppTextStyles.semiBold14.copyWith(
+                    color: selectedColor ?? AppColors.primary,
+                  )
+                : AppTextStyles.semiBold12.copyWith(
+                    color: unselectedColor ?? AppColors.onSurfaceVariant,
+                  ),
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
           ),
         ),
       ),

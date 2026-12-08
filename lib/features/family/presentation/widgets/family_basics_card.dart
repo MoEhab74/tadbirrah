@@ -1,5 +1,7 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
@@ -22,6 +24,7 @@ class FamilyBasicsCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final _ = context.locale;
     return Container(
       padding: EdgeInsetsDirectional.all(16.r),
       decoration: BoxDecoration(
@@ -38,14 +41,14 @@ class FamilyBasicsCard extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'بيانات البيت',
+                LocaleKeys.familyBasicsTitle.tr(),
                 style: AppTextStyles.semiBold14.copyWith(
                   color: AppColors.onSurface,
                   fontWeight: FontWeight.w700,
                 ),
               ),
               Text(
-                'تعديل سريع',
+                LocaleKeys.familyQuickEdit.tr(),
                 style: AppTextStyles.semiBold12.copyWith(
                   color: AppColors.primary,
                 ),
@@ -61,7 +64,7 @@ class FamilyBasicsCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'عدد أفراد الأسرة',
+                      LocaleKeys.familySize.tr(),
                       style: AppTextStyles.semiBold14.copyWith(
                         fontSize: 13.sp,
                         color: AppColors.onSurface,
@@ -69,7 +72,7 @@ class FamilyBasicsCard extends StatelessWidget {
                     ),
                     const AppSizedBox(height: 2),
                     Text(
-                      'المقادير بتتظبط تلقائياً',
+                      LocaleKeys.familySizeHint.tr(),
                       style: AppTextStyles.regular12.copyWith(
                         fontSize: 11.sp,
                         color: AppColors.onSurfaceVariant,
@@ -100,11 +103,16 @@ class FamilyBasicsCard extends StatelessWidget {
                           onFamilySizeChanged((familySize + 1).clamp(1, 12)),
                     ),
                     SizedBox(
-                      width: 58.w,
+                      width: 72.w,
                       child: Text(
-                        '$familySize أفراد',
+                        LocaleKeys.familyMembersCount.tr(
+                          namedArgs: {'count': '$familySize'},
+                        ),
                         textAlign: TextAlign.center,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                         style: AppTextStyles.semiBold14.copyWith(
+                          fontSize: 13.sp,
                           color: AppColors.onSurface,
                           fontWeight: FontWeight.w700,
                         ),
@@ -131,14 +139,16 @@ class FamilyBasicsCard extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'الميزانية اليومية للغداء',
+                LocaleKeys.familyDailyBudget.tr(),
                 style: AppTextStyles.semiBold14.copyWith(
                   fontSize: 13.sp,
                   color: AppColors.onSurface,
                 ),
               ),
               Text(
-                '$dailyBudget ج.م',
+                LocaleKeys.familyEgpAmount.tr(
+                  namedArgs: {'amount': '$dailyBudget'},
+                ),
                 style: AppTextStyles.semiBold14.copyWith(
                   color: AppColors.primary,
                   fontWeight: FontWeight.w700,
