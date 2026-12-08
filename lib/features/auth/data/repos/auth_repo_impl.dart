@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:tadbirrah/core/api/api_endpoints.dart';
+import 'package:tadbirrah/core/database/app_database.dart';
 import 'package:tadbirrah/core/errors/errors/error_model.dart';
 import 'package:tadbirrah/core/services/household_setup_service.dart';
 import 'package:tadbirrah/features/auth/data/models/auth_user_model.dart';
@@ -11,10 +12,12 @@ import 'package:tadbirrah/features/auth/data/repos/auth_repo.dart';
 class AuthRepoImpl implements AuthRepo {
   final SupabaseClient supabaseClient;
   final HouseholdSetupService householdSetupService;
+  final AppDatabase appDatabase;
 
   AuthRepoImpl({
     required this.supabaseClient,
     required this.householdSetupService,
+    required this.appDatabase,
   });
 
   @override
@@ -159,6 +162,38 @@ class AuthRepoImpl implements AuthRepo {
       debugPrint('Google Sign-In error: $e\n$stackTrace');
       return const Left(
         ErrorModel(errorMessage: 'حدث خطأ أثناء تسجيل الدخول عبر Google.'),
+      );
+    }
+  }
+
+  @override
+  Future<Either<ErrorModel, void>> logout() async {
+    try {
+      await supabaseClient.auth.signOut();
+
+      // Best-effort Google Sign-In signOut so the account picker shows next time.
+      try {
+        final webClientId = ApiKeys.googleWebClientId;
+        final googleSignIn = webClientId != null && webClientId.isNotEmpty
+            ? GoogleSignIn(serverClientId: webClientId)
+            : GoogleSignIn();
+        await googleSignIn.signOut();
+      } catch (_) {}
+
+      await appDatabase.clearUserCache();
+      await householdSetupService.clearHouseholdSetupScreenSeen();
+
+      return const Right(null);
+    } on AuthException catch (e) {
+      return Left(
+        ErrorModel(
+          statusCode: int.tryParse(e.statusCode ?? ''),
+          errorMessage: _mapAuthErrorMessage(e.message),
+        ),
+      );
+    } catch (_) {
+      return const Left(
+        ErrorModel(errorMessage: 'تعذر تسجيل الخروج، حاول مرة أخرى.'),
       );
     }
   }

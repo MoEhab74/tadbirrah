@@ -6,7 +6,7 @@ import 'package:tadbirrah/core/functions/animated_snack_bar.dart';
 import 'package:tadbirrah/core/routing/app_routes.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
 import 'package:tadbirrah/features/auth/presentation/manager/cubit/auth_cubit.dart';
-import 'package:tadbirrah/features/auth/presentation/widgets/auth_bottoms_bg_widget.dart';
+import 'package:tadbirrah/core/shared/widgets/app_segmented_toggle.dart';
 import 'package:tadbirrah/features/auth/presentation/widgets/auth_footer_section_widget.dart';
 import 'package:tadbirrah/features/auth/presentation/widgets/auth_header_widget.dart';
 import 'package:tadbirrah/features/auth/presentation/widgets/form_container_widget.dart';
@@ -58,10 +58,12 @@ class AuthView extends StatelessWidget {
                         children: [
                           const AuthHeaderWidget(),
                           const AppSizedBox(height: 32),
-                          AuthBottomsBackgroundWidget(
-                            isLogin: isLogin,
-                            onLoginTap: () => cubit.toggleAuthMode(true),
-                            onRegisterTap: () => cubit.toggleAuthMode(false),
+                          AppSegmentedToggle(
+                            firstLabel: 'تسجيل الدخول',
+                            secondLabel: 'انشاء حساب جديد',
+                            isFirstSelected: isLogin,
+                            onFirstTap: () => cubit.toggleAuthMode(true),
+                            onSecondTap: () => cubit.toggleAuthMode(false),
                           ),
                           const AppSizedBox(height: 20),
                           FormContainerWidget(

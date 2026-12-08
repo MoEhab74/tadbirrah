@@ -1,29 +1,36 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 
-class AuthMovingWidget extends StatelessWidget {
-  const AuthMovingWidget({
+class AppSegmentedToggleIndicator extends StatelessWidget {
+  const AppSegmentedToggleIndicator({
     super.key,
-    required this.isLogin,
+    required this.isFirstSelected,
+    this.borderRadius,
+    this.color,
+    this.duration = const Duration(milliseconds: 250),
   });
-  final bool isLogin;
+
+  final bool isFirstSelected;
+  final double? borderRadius;
+  final Color? color;
+  final Duration duration;
 
   @override
   Widget build(BuildContext context) {
     return AnimatedAlign(
-      duration: const Duration(milliseconds: 250),
+      duration: duration,
       curve: Curves.easeInOut,
-      alignment: isLogin
+      alignment: isFirstSelected
           ? AlignmentDirectional.centerStart
           : AlignmentDirectional.centerEnd,
       child: FractionallySizedBox(
-        // 1/2 of the parent width
         widthFactor: 0.5,
         heightFactor: 1.0,
         child: Container(
           decoration: BoxDecoration(
-            color: AppColors.surfaceContainerLowest,
-            borderRadius: BorderRadius.circular(12),
+            color: color ?? AppColors.surfaceContainerLowest,
+            borderRadius: BorderRadius.circular((borderRadius ?? 12).r),
             boxShadow: [
               BoxShadow(
                 color: AppColors.onSurface.withValues(alpha: 0.04),

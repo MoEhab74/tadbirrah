@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:bloc/bloc.dart';
+import 'package:tadbirrah/core/functions/normalize_arabic.dart';
 import 'package:tadbirrah/core/shared/household/data/models/ingredient_model.dart';
 import 'package:tadbirrah/core/shared/household/data/repos/household_repo.dart';
 import 'package:tadbirrah/features/kitchen/data/models/pantry_item_model.dart';

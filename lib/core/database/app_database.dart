@@ -208,4 +208,14 @@ class AppDatabase extends _$AppDatabase {
     await (delete(cachedFavorites)..where((t) => t.recipeId.equals(recipeId)))
         .go();
   }
+
+  /// Clears all user-specific cached tables on logout while keeping the shared
+  /// `cachedIngredients` catalog intact.
+  Future<void> clearUserCache() async {
+    await transaction(() async {
+      await delete(cachedPantryItems).go();
+      await delete(cachedFavorites).go();
+      await delete(syncQueue).go();
+    });
+  }
 }

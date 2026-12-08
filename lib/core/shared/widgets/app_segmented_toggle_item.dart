@@ -2,34 +2,42 @@ import 'package:flutter/material.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
 
-class AuthBottomWidget extends StatelessWidget {
-  const AuthBottomWidget({
+class AppSegmentedToggleItem extends StatelessWidget {
+  const AppSegmentedToggleItem({
     super.key,
-    this.onTap,
-    required this.text,
+    required this.label,
     required this.isSelected,
+    this.onTap,
+    this.selectedColor,
+    this.unselectedColor,
   });
-  final void Function()? onTap;
-  final String text;
-  final bool
-      isSelected; // This should be managed by the parent widget or state management solution.
+
+  final String label;
+  final bool isSelected;
+  final VoidCallback? onTap;
+  final Color? selectedColor;
+  final Color? unselectedColor;
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
-      onTap: onTap ?? () {},
+      onTap: onTap,
       child: Center(
         child: AnimatedDefaultTextStyle(
           duration: const Duration(milliseconds: 200),
           style: isSelected
               ? AppTextStyles.semiBold14.copyWith(
-                  color: AppColors.primary,
+                  color: selectedColor ?? AppColors.primary,
                 )
               : AppTextStyles.semiBold12.copyWith(
-                  color: AppColors.onSurfaceVariant,
+                  color: unselectedColor ?? AppColors.onSurfaceVariant,
                 ),
-          child: Text(text),
+          child: Text(
+            label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
         ),
       ),
     );

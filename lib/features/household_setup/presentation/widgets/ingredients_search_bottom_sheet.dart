@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:tadbirrah/core/functions/normalize_arabic.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
 import 'package:tadbirrah/core/widgets/app_buttom.dart';
@@ -47,25 +48,15 @@ class _IngredientsSearchBottomSheetState
     super.dispose();
   }
 
-  String _normalizeArabic(String input) {
-    return input
-        .trim()
-        .toLowerCase()
-        .replaceAll(RegExp(r'[\u064B-\u065F\u0670]'), '')
-        .replaceAll(RegExp(r'[أإآ]'), 'ا')
-        .replaceAll('ة', 'ه')
-        .replaceAll('ى', 'ي');
-  }
-
   Map<String, List<IngredientModel>> _groupIngredients(
     List<IngredientModel> ingredients,
   ) {
-    final normalizedQuery = _normalizeArabic(_query);
+    final normalizedQuery = normalizeArabic(_query);
     final filtered = normalizedQuery.isEmpty
         ? ingredients
         : ingredients.where((item) {
-            final name = _normalizeArabic(item.nameAr);
-            final category = _normalizeArabic(item.category);
+            final name = normalizeArabic(item.nameAr);
+            final category = normalizeArabic(item.category);
             return name.contains(normalizedQuery) ||
                 category.contains(normalizedQuery);
           }).toList();

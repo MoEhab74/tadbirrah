@@ -1,13 +1,231 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
+import 'package:tadbirrah/core/functions/animated_snack_bar.dart';
+import 'package:tadbirrah/core/functions/app_warning_dialog.dart';
+import 'package:tadbirrah/core/routing/app_routes.dart';
+import 'package:tadbirrah/core/shared/household/cubit/household_cubit.dart';
+import 'package:tadbirrah/core/shared/household/data/models/household_model.dart';
+import 'package:tadbirrah/core/widgets/app_offline_widget.dart';
+import 'package:tadbirrah/core/widgets/app_sized_box.dart';
+import 'package:tadbirrah/features/family/presentation/manager/cubit/family_cubit.dart';
+import 'package:tadbirrah/features/family/presentation/widgets/edit_disliked_ingredients_bottom_sheet.dart';
+import 'package:tadbirrah/features/family/presentation/widgets/family_header_section.dart';
+import 'package:tadbirrah/features/family/presentation/widgets/family_loading_skilltone.dart';
+import 'package:tadbirrah/features/family/presentation/widgets/family_profile_section.dart';
+import 'package:tadbirrah/features/family/presentation/widgets/family_voting_empty_state.dart';
+import 'package:tadbirrah/features/family/presentation/widgets/family_voting_section.dart';
 
 class FamilyView extends StatelessWidget {
   const FamilyView({super.key});
 
+  static const List<String> _allCategories = [
+    'اقتصادي',
+    'فراخ',
+    'طواجن',
+    'سريع',
+    'لحوم',
+    'شعبي',
+  ];
+
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
-      body: Center(
-        child: Text('Family View'),
+    final familyCubit = context.read<FamilyCubit>();
+    final householdCubit = context.read<HouseholdCubit>();
+
+    return BlocListener<FamilyCubit, FamilyState>(
+      listenWhen: (prev, curr) =>
+          curr.isLoggedOut != prev.isLoggedOut ||
+          (curr.feedbackMessage != null &&
+              curr.feedbackMessage != prev.feedbackMessage) ||
+          (curr.errorMessage != null && curr.errorMessage != prev.errorMessage),
+      listener: (context, state) {
+        if (state.isLoggedOut) {
+          context.go(AppRoutes.auth);
+          return;
+        }
+        if (state.feedbackMessage != null) {
+          AppSnackBar.showSuccess(context, message: state.feedbackMessage!);
+        } else if (state.errorMessage != null) {
+          AppSnackBar.showError(context, message: state.errorMessage!);
+        }
+      },
+      child: Scaffold(
+        body: SafeArea(
+          bottom: false,
+          child: RefreshIndicator(
+            onRefresh: () async {
+              await Future.wait([
+                householdCubit.loadHousehold(),
+                familyCubit.loadFamilyData(),
+              ]);
+            },
+            child: SingleChildScrollView(
+              physics: const AlwaysScrollableScrollPhysics(),
+              padding: EdgeInsetsDirectional.fromSTEB(16.w, 14.h, 16.w, 120.h),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  BlocBuilder<HouseholdCubit, HouseholdState>(
+                    buildWhen: (prev, curr) =>
+                        prev.household?.name != curr.household?.name ||
+                        prev.household?.familySize !=
+                            curr.household?.familySize,
+                    builder: (context, householdState) {
+                      final household = householdState.household ??
+                          const HouseholdModel(id: '');
+                      return BlocBuilder<FamilyCubit, FamilyState>(
+                        buildWhen: (prev, curr) =>
+                            prev.isVotingTab != curr.isVotingTab ||
+                            prev.totalVotes != curr.totalVotes,
+                        builder: (context, familyState) {
+                          return FamilyHeaderSection(
+                            familyName: household.name,
+                            isVotingTab: familyState.isVotingTab,
+                            votedCount: familyState.totalVotes,
+                            totalVoters: household.familySize,
+                            onTabChanged: familyCubit.selectTab,
+                          );
+                        },
+                      );
+                    },
+                  ),
+                  const AppSizedBox(height: 16),
+                  BlocBuilder<FamilyCubit, FamilyState>(
+                    buildWhen: (prev, curr) =>
+                        prev.status != curr.status ||
+                        prev.isVotingTab != curr.isVotingTab ||
+                        prev.candidates != curr.candidates ||
+                        prev.allIngredients != curr.allIngredients ||
+                        prev.isArabic != curr.isArabic ||
+                        prev.isLightTheme != curr.isLightTheme,
+                    builder: (context, familyState) {
+                      if (familyState.isVotingTab &&
+                          familyState.status == FamilyStatus.loading &&
+                          familyState.candidates.isEmpty) {
+                        return const FamilyLoadingSkeleton();
+                      }
+
+                      if (familyState.status == FamilyStatus.failure &&
+                          familyState.candidates.isEmpty &&
+                          familyState.isVotingTab) {
+                        return AppOfflineWidget(
+                          subtitle:
+                              'وصّلي بالإنترنت عشان نجيبلك وصفات التصويت وبيانات البيت.',
+                          onRetry: familyCubit.loadFamilyData,
+                          secondaryActionLabel: 'افتحي مطبخي (شغال أوفلاين)',
+                          onSecondaryAction: () =>
+                              context.go(AppRoutes.kitchen),
+                        );
+                      }
+
+                      return BlocBuilder<HouseholdCubit, HouseholdState>(
+                        builder: (context, householdState) {
+                          final household = householdState.household ??
+                              const HouseholdModel(id: '');
+
+                          return AnimatedSwitcher(
+                            duration: const Duration(milliseconds: 260),
+                            switchInCurve: Curves.easeOut,
+                            switchOutCurve: Curves.easeIn,
+                            transitionBuilder: (child, animation) =>
+                                FadeTransition(
+                              opacity: animation,
+                              child: child,
+                            ),
+                            child: familyState.isVotingTab
+                                ? (familyState.candidates.isEmpty
+                                    ? FamilyVotingEmptyState(
+                                        key: const ValueKey(
+                                            'family_voting_empty'),
+                                        onRefreshTap:
+                                            familyCubit.loadFamilyData,
+                                      )
+                                    : FamilyVotingSection(
+                                        key:
+                                            const ValueKey('family_voting_tab'),
+                                        candidates: familyState.candidates,
+                                        totalVoters: household.familySize,
+                                        onVoteTap: (id) => familyCubit.castVote(
+                                          id,
+                                          familySize: household.familySize,
+                                        ),
+                                        onConfirmWinnerTap:
+                                            familyCubit.confirmWinner,
+                                        onResetTap: familyCubit.resetVotes,
+                                      ))
+                                : FamilyProfileSection(
+                                    key: const ValueKey('family_profile_tab'),
+                                    familySize: household.familySize,
+                                    dailyBudget: household.dailyBudget.round(),
+                                    allCategories: _allCategories,
+                                    selectedCategories:
+                                        household.preferredCategories.toSet(),
+                                    dislikedSummary:
+                                        familyState.dislikedSummaryFor(
+                                      household.dislikedIngredientIds,
+                                    ),
+                                    notificationsEnabled:
+                                        household.notificationsEnabled,
+                                    isArabic: familyState.isArabic,
+                                    isLightTheme: familyState.isLightTheme,
+                                    onFamilySizeChanged: (value) =>
+                                        familyCubit.updateFamilySize(
+                                      value,
+                                      householdCubit,
+                                    ),
+                                    onBudgetChanged: (value) =>
+                                        familyCubit.updateDailyBudget(
+                                      value,
+                                      householdCubit,
+                                    ),
+                                    onToggleCategory: (category) =>
+                                        familyCubit.togglePreferredCategory(
+                                      category,
+                                      householdCubit,
+                                    ),
+                                    onEditDislikedTap: () =>
+                                        EditDislikedIngredientsBottomSheet.show(
+                                      context,
+                                      allIngredients:
+                                          familyState.allIngredients,
+                                      initialSelectedIds:
+                                          household.dislikedIngredientIds,
+                                      onSave: (ids) => familyCubit
+                                          .updateDislikedIngredients(
+                                        ids,
+                                        householdCubit,
+                                      ),
+                                    ),
+                                    onNotificationsChanged: (enabled) =>
+                                        familyCubit.toggleNotifications(
+                                      enabled,
+                                      householdCubit,
+                                    ),
+                                    onLanguageChanged: familyCubit.setLanguage,
+                                    onThemeChanged: familyCubit.setTheme,
+                                    onLogoutTap: () => showAppWarningDialog(
+                                      context,
+                                      title: 'تسجيل الخروج',
+                                      message:
+                                          'هل أنت متأكد من تسجيل الخروج من حساب الأسرة؟',
+                                      confirmText: 'تسجيل الخروج',
+                                      cancelText: 'إلغاء',
+                                      isDestructive: true,
+                                      onConfirm: familyCubit.logout,
+                                    ),
+                                  ),
+                          );
+                        },
+                      );
+                    },
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
       ),
     );
   }

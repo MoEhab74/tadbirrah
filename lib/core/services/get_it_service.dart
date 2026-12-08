@@ -15,6 +15,7 @@ import 'package:tadbirrah/core/shared/household/cubit/household_cubit.dart';
 import 'package:tadbirrah/core/shared/household/data/repos/household_repo.dart';
 import 'package:tadbirrah/core/shared/household/data/repos/household_repo_impl.dart';
 import 'package:tadbirrah/features/household_setup/presentation/manager/cubit/household_setup_cubit.dart';
+import 'package:tadbirrah/features/family/presentation/manager/cubit/family_cubit.dart';
 import 'package:tadbirrah/features/favorites/data/repos/favorites_repo.dart';
 import 'package:tadbirrah/features/favorites/data/repos/favorites_repo_impl.dart';
 import 'package:tadbirrah/features/favorites/presentation/manager/cubit/favorites_cubit.dart';
@@ -125,6 +126,7 @@ Future<void> setupGetIt() async {
     () => AuthRepoImpl(
       supabaseClient: getIt<SupabaseClient>(),
       householdSetupService: getIt<HouseholdSetupService>(),
+      appDatabase: getIt<AppDatabase>(),
     ),
   );
 
@@ -203,6 +205,17 @@ Future<void> setupGetIt() async {
       householdRepo: getIt<HouseholdRepo>(),
       favoritesRepo: getIt<FavoritesRepo>(),
       recommendationEngine: getIt<RecipeRecommendationEngine>(),
+    ),
+  );
+
+  // Family
+  getIt.registerFactory<FamilyCubit>(
+    () => FamilyCubit(
+      householdRepo: getIt<HouseholdRepo>(),
+      homeRepo: getIt<HomeRepo>(),
+      kitchenRepo: getIt<KitchenRepo>(),
+      recommendationEngine: getIt<RecipeRecommendationEngine>(),
+      authRepo: getIt<AuthRepo>(),
     ),
   );
 }

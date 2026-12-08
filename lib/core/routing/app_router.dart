@@ -6,6 +6,7 @@ import 'package:tadbirrah/core/services/get_it_service.dart';
 import 'package:tadbirrah/core/shared/household/cubit/household_cubit.dart';
 import 'package:tadbirrah/features/auth/presentation/manager/cubit/auth_cubit.dart';
 import 'package:tadbirrah/features/auth/presentation/views/auth_view.dart';
+import 'package:tadbirrah/features/family/presentation/manager/cubit/family_cubit.dart';
 import 'package:tadbirrah/features/family/presentation/views/family_view.dart';
 import 'package:tadbirrah/features/favorites/presentation/manager/cubit/favorites_cubit.dart';
 import 'package:tadbirrah/features/favorites/presentation/views/favorites_view.dart';
@@ -102,7 +103,11 @@ class AppRouter {
               routes: [
                 GoRoute(
                   path: AppRoutes.family,
-                  builder: (context, state) => const FamilyView(),
+                  builder: (context, state) => BlocProvider(
+                    create: (context) =>
+                        getIt<FamilyCubit>()..loadFamilyData(),
+                    child: const FamilyView(),
+                  ),
                 ),
               ],
             ),

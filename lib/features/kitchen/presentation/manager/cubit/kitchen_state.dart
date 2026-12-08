@@ -23,14 +23,14 @@ class KitchenState {
 
   /// 1) Filtered list based on selected category & search query
   List<PantryItemModel> get filteredItems {
-    final query = searchQuery.trim();
+    final query = normalizeArabic(searchQuery);
     return pantryItems.where((item) {
       final matchesCategory =
           selectedCategory == 'الكل' || item.category == selectedCategory;
       final matchesSearch = query.isEmpty ||
-          item.displayName.contains(query) ||
-          item.category.contains(query) ||
-          item.storageLocation.contains(query);
+          normalizeArabic(item.displayName).contains(query) ||
+          normalizeArabic(item.category).contains(query) ||
+          normalizeArabic(item.storageLocation).contains(query);
       return matchesCategory && matchesSearch;
     }).toList();
   }

@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:tadbirrah/core/functions/animated_snack_bar.dart';
+import 'package:tadbirrah/core/functions/normalize_arabic.dart';
 import 'package:tadbirrah/core/shared/household/data/models/ingredient_model.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
@@ -124,9 +125,11 @@ class _AddKitchenIngredientBottomSheetState
           final filteredCatalog = _query.trim().isEmpty
               ? state.catalogIngredients.take(8).toList()
               : state.catalogIngredients
-                  .where((i) =>
-                      i.nameAr.contains(_query.trim()) ||
-                      i.category.contains(_query.trim()))
+                  .where((i) {
+                    final normalizedQuery = normalizeArabic(_query);
+                    return normalizeArabic(i.nameAr).contains(normalizedQuery) ||
+                        normalizeArabic(i.category).contains(normalizedQuery);
+                  })
                   .take(12)
                   .toList();
 
