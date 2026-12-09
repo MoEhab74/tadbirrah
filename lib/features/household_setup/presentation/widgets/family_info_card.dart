@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
+import 'package:tadbirrah/core/theme/styles/theme_extensions.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
 import 'package:tadbirrah/core/widgets/app_text_field_widget.dart';
 
@@ -30,10 +31,10 @@ class FamilyInfoCard extends StatelessWidget {
       width: double.infinity,
       padding: EdgeInsets.all(20.r),
       decoration: BoxDecoration(
-        color: AppColors.surfaceContainerLowest,
+        color: context.cardBg,
         borderRadius: BorderRadius.circular(24.r),
         border: Border.all(
-          color: AppColors.outlineVariant.withValues(alpha: 0.5),
+          color: context.cardBorder,
           width: 1,
         ),
       ),
@@ -43,7 +44,7 @@ class FamilyInfoCard extends StatelessWidget {
           Text(
             LocaleKeys.setupHouseNameLabel.tr(),
             style: AppTextStyles.semiBold12.copyWith(
-              color: AppColors.onSurfaceVariant,
+              color: context.textSecondary,
             ),
           ),
           const AppSizedBox(height: 8),
@@ -63,14 +64,14 @@ class FamilyInfoCard extends StatelessWidget {
                     Text(
                       LocaleKeys.familySize.tr(),
                       style: AppTextStyles.semiBold14.copyWith(
-                        color: AppColors.onSurface,
+                        color: context.textPrimary,
                       ),
                     ),
                     const AppSizedBox(height: 4),
                     Text(
                       LocaleKeys.setupFamilySizeHint.tr(),
                       style: AppTextStyles.regular12.copyWith(
-                        color: AppColors.onSurfaceVariant,
+                        color: context.textSecondary,
                       ),
                     ),
                   ],
@@ -80,7 +81,7 @@ class FamilyInfoCard extends StatelessWidget {
               Container(
                 padding: EdgeInsets.all(6.r),
                 decoration: BoxDecoration(
-                  color: AppColors.surfaceContainerLow,
+                  color: context.softSurface,
                   borderRadius: BorderRadius.circular(16.r),
                 ),
                 child: Row(
@@ -98,7 +99,7 @@ class FamilyInfoCard extends StatelessWidget {
                           namedArgs: {'count': '$familySize'},
                         ),
                         style: AppTextStyles.semiBold14.copyWith(
-                          color: AppColors.onSurface,
+                          color: context.textPrimary,
                         ),
                       ),
                     ),
@@ -139,14 +140,12 @@ class _StepperButton extends StatelessWidget {
         width: 34.w,
         height: 34.w,
         decoration: BoxDecoration(
-          color: isPrimary
-              ? AppColors.primary
-              : AppColors.surfaceContainerLowest,
+          color: isPrimary ? AppColors.primary : context.cardBg,
           borderRadius: BorderRadius.circular(12.r),
           border: isPrimary
               ? null
               : Border.all(
-                  color: AppColors.outlineVariant.withValues(alpha: 0.5),
+                  color: context.cardBorder,
                 ),
         ),
         child: Icon(
@@ -156,7 +155,7 @@ class _StepperButton extends StatelessWidget {
               ? AppColors.onPrimary
               : isDisabled
                   ? AppColors.outlineVariant
-                  : AppColors.primary,
+                  : context.accentPrimary,
         ),
       ),
     );

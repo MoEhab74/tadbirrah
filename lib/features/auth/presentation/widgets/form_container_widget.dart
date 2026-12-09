@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:tadbirrah/core/theme/styles/app_colors.dart';
+import 'package:tadbirrah/core/theme/styles/theme_extensions.dart';
 import 'package:tadbirrah/features/auth/presentation/widgets/login_form_widget.dart';
 import 'package:tadbirrah/features/auth/presentation/widgets/register_form_widget.dart';
 
@@ -14,10 +14,10 @@ class FormContainerWidget extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(20.r),
       decoration: BoxDecoration(
-        color: AppColors.surfaceContainerLowest,
+        color: context.cardBg,
         borderRadius: BorderRadius.circular(24),
         border: Border.all(
-          color: AppColors.outlineVariant.withValues(alpha: 0.5),
+          color: context.cardBorder,
           width: 1,
         ),
       ),

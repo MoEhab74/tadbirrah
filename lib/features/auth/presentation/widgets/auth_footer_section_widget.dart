@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
+import 'package:tadbirrah/core/theme/styles/theme_extensions.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
 
 class AuthFooterSectionWidget extends StatelessWidget {
@@ -76,9 +77,9 @@ class _GoogleSignInButton extends StatelessWidget {
       child: OutlinedButton(
         onPressed: onPressed ?? () {},
         style: OutlinedButton.styleFrom(
-          backgroundColor: AppColors.surfaceContainerLowest,
-          side: const BorderSide(
-            color: AppColors.outlineVariant,
+          backgroundColor: context.cardBg,
+          side: BorderSide(
+            color: context.cardBorder,
             width: 1.2,
           ),
           shape: RoundedRectangleBorder(
@@ -89,7 +90,7 @@ class _GoogleSignInButton extends StatelessWidget {
         child: Text(
           LocaleKeys.authContinueWithGoogle.tr(),
           style: AppTextStyles.semiBold14.copyWith(
-            color: AppColors.onSurface,
+            color: context.textPrimary,
           ),
         ),
       ),
@@ -106,10 +107,10 @@ class _FamilyAccountInfoCard extends StatelessWidget {
       width: double.infinity,
       padding: EdgeInsets.all(16.r),
       decoration: BoxDecoration(
-        color: AppColors.surfaceContainerLow,
+        color: context.cardBg,
         borderRadius: BorderRadius.circular(20.r),
         border: Border.all(
-          color: AppColors.outlineVariant.withValues(alpha: 0.5),
+          color: context.cardBorder,
           width: 1,
         ),
       ),
@@ -119,14 +120,14 @@ class _FamilyAccountInfoCard extends StatelessWidget {
           Text(
             LocaleKeys.authOneAccountTitle.tr(),
             style: AppTextStyles.semiBold14.copyWith(
-              color: AppColors.primary,
+              color: context.accentPrimary,
             ),
           ),
           const AppSizedBox(height: 6),
           Text(
             LocaleKeys.authOneAccountBody.tr(),
             style: AppTextStyles.regular12.copyWith(
-              color: AppColors.onSurfaceVariant,
+              color: context.textSecondary,
               height: 1.6,
             ),
           ),

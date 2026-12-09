@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tadbirrah/core/functions/validate_auth_fields.dart';
 import 'package:tadbirrah/core/localization/locale_keys.dart';
-import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
+import 'package:tadbirrah/core/theme/styles/theme_extensions.dart';
 import 'package:tadbirrah/core/widgets/app_buttom.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
 import 'package:tadbirrah/core/widgets/app_text_field_widget.dart';
@@ -58,7 +58,7 @@ class _RegisterFormWidgetState extends State<RegisterFormWidget> {
           Text(
             LocaleKeys.authFamilyNameLabel.tr(),
             style: AppTextStyles.semiBold12.copyWith(
-              color: AppColors.onSurfaceVariant,
+              color: context.textSecondary,
             ),
           ),
           const AppSizedBox(height: 8),
@@ -77,7 +77,7 @@ class _RegisterFormWidgetState extends State<RegisterFormWidget> {
           Text(
             LocaleKeys.authEmailLabel.tr(),
             style: AppTextStyles.semiBold12.copyWith(
-              color: AppColors.onSurfaceVariant,
+              color: context.textSecondary,
             ),
           ),
           const AppSizedBox(height: 8),
@@ -91,7 +91,7 @@ class _RegisterFormWidgetState extends State<RegisterFormWidget> {
           Text(
             LocaleKeys.authPasswordLabel.tr(),
             style: AppTextStyles.semiBold12.copyWith(
-              color: AppColors.onSurfaceVariant,
+              color: context.textSecondary,
             ),
           ),
           const AppSizedBox(height: 8),
@@ -107,7 +107,7 @@ class _RegisterFormWidgetState extends State<RegisterFormWidget> {
                 _obscurePassword
                     ? Icons.visibility_off_outlined
                     : Icons.visibility_outlined,
-                color: AppColors.onSurfaceVariant,
+                color: context.textSecondary,
               ),
             ),
             validator: ValidateAuthFields.validatePassword,
@@ -116,7 +116,7 @@ class _RegisterFormWidgetState extends State<RegisterFormWidget> {
           Text(
             LocaleKeys.authConfirmPasswordLabel.tr(),
             style: AppTextStyles.semiBold12.copyWith(
-              color: AppColors.onSurfaceVariant,
+              color: context.textSecondary,
             ),
           ),
           const AppSizedBox(height: 8),
@@ -134,7 +134,7 @@ class _RegisterFormWidgetState extends State<RegisterFormWidget> {
                 _obscureConfirmPassword
                     ? Icons.visibility_off_outlined
                     : Icons.visibility_outlined,
-                color: AppColors.onSurfaceVariant,
+                color: context.textSecondary,
               ),
             ),
             validator: (value) => ValidateAuthFields.validateConfirmPassword(

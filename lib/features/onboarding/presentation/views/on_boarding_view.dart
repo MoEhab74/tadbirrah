@@ -12,6 +12,7 @@ import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_radius.dart';
 import 'package:tadbirrah/core/theme/styles/app_shadows.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
+import 'package:tadbirrah/core/theme/styles/theme_extensions.dart';
 import 'package:tadbirrah/core/widgets/app_buttom.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
 import 'package:tadbirrah/features/onboarding/presentation/widgets/onboarding_hero_section.dart';
@@ -119,7 +120,7 @@ class _OnBoardingViewState extends State<OnBoardingView>
         statusBarBrightness: Brightness.dark,
       ),
       child: Scaffold(
-        backgroundColor: AppColors.surface,
+        backgroundColor: context.scaffoldBg,
         body: LayoutBuilder(
           builder: (context, constraints) {
             return SingleChildScrollView(
@@ -161,7 +162,7 @@ class _OnBoardingViewState extends State<OnBoardingView>
                                               .tr(),
                                           style:
                                               AppTextStyles.semiBold28.copyWith(
-                                            color: AppColors.onSurface,
+                                            color: context.textPrimary,
                                             fontWeight: FontWeight.w700,
                                           ),
                                         ),
@@ -171,7 +172,7 @@ class _OnBoardingViewState extends State<OnBoardingView>
                                               .tr(),
                                           style:
                                               AppTextStyles.semiBold28.copyWith(
-                                            color: AppColors.primary,
+                                            color: context.accentPrimary,
                                             fontWeight: FontWeight.w700,
                                           ),
                                         ),
@@ -191,7 +192,7 @@ class _OnBoardingViewState extends State<OnBoardingView>
                                               .tr(),
                                           style:
                                               AppTextStyles.regular14.copyWith(
-                                            color: AppColors.onSurfaceVariant,
+                                            color: context.textSecondary,
                                             height: 1.6,
                                           ),
                                         ),
@@ -200,7 +201,7 @@ class _OnBoardingViewState extends State<OnBoardingView>
                                               .tr(),
                                           style:
                                               AppTextStyles.semiBold14.copyWith(
-                                            color: AppColors.primary,
+                                            color: context.accentPrimary,
                                             height: 1.6,
                                           ),
                                         ),
@@ -210,7 +211,7 @@ class _OnBoardingViewState extends State<OnBoardingView>
                                               .tr(),
                                           style:
                                               AppTextStyles.regular14.copyWith(
-                                            color: AppColors.onSurfaceVariant,
+                                            color: context.textSecondary,
                                             height: 1.6,
                                           ),
                                         ),

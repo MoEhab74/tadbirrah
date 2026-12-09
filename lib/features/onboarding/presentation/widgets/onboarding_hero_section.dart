@@ -10,6 +10,7 @@ import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_radius.dart';
 import 'package:tadbirrah/core/theme/styles/app_shadows.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
+import 'package:tadbirrah/core/theme/styles/theme_extensions.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
 
 class OnBoardingHeroSection extends StatelessWidget {
@@ -87,9 +88,9 @@ class OnBoardingHeroSection extends StatelessWidget {
                   end: Alignment.topCenter,
                   stops: const [0.0, 0.36, 1.0],
                   colors: [
-                    AppColors.surface,
-                    AppColors.surface.withValues(alpha: 0.86),
-                    AppColors.surface.withValues(alpha: 0.0),
+                    context.scaffoldBg,
+                    context.scaffoldBg.withValues(alpha: 0.86),
+                    context.scaffoldBg.withValues(alpha: 0.0),
                   ],
                 ),
               ),
@@ -222,10 +223,12 @@ class _FloatingMealPreviewCardState extends State<_FloatingMealPreviewCard>
                 vertical: 10.h,
               ),
               decoration: BoxDecoration(
-                color: AppColors.surface.withValues(alpha: 0.88),
+                color: context.cardBg.withValues(alpha: 0.90),
                 borderRadius: AppRadius.borderLg,
                 border: Border.all(
-                  color: Colors.white.withValues(alpha: 0.72),
+                  color: context.isDarkMode
+                      ? Colors.white.withValues(alpha: 0.14)
+                      : Colors.white.withValues(alpha: 0.72),
                   width: 1,
                 ),
               ),
@@ -269,7 +272,7 @@ class _FloatingMealPreviewCardState extends State<_FloatingMealPreviewCard>
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: AppTextStyles.semiBold14.copyWith(
-                                  color: AppColors.onSurface,
+                                  color: context.textPrimary,
                                 ),
                               ),
                             ),
@@ -281,7 +284,7 @@ class _FloatingMealPreviewCardState extends State<_FloatingMealPreviewCard>
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: AppTextStyles.regular12.copyWith(
-                            color: AppColors.onSurfaceVariant,
+                            color: context.textSecondary,
                           ),
                         ),
                       ],

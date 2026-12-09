@@ -221,17 +221,20 @@ class _RecipesCarousel extends StatefulWidget {
 }
 
 class _RecipesCarouselState extends State<_RecipesCarousel> {
-  final _pageController = PageController(viewportFraction: 0.82);
-  int _currentIndex = 0;
+  final _pageController = PageController(
+    viewportFraction: 0.82,
+    initialPage: 1,
+  );
+  int _currentIndex = 1;
 
   @override
   void didUpdateWidget(covariant _RecipesCarousel oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.suggestions != widget.suggestions &&
         _pageController.hasClients) {
-      _currentIndex = 0;
+      _currentIndex = 1;
       _pageController.animateToPage(
-        0,
+        1,
         duration: const Duration(milliseconds: 300),
         curve: Curves.easeOutCubic,
       );
@@ -276,8 +279,8 @@ class _RecipesCarouselState extends State<_RecipesCarousel> {
                 builder: (context, child) {
                   final page = _pageController.hasClients &&
                           _pageController.position.haveDimensions
-                      ? (_pageController.page ?? 0.0)
-                      : 0.0;
+                      ? (_pageController.page ?? 1.0)
+                      : 1.0;
                   final distance = (page - index).abs().clamp(0.0, 1.0);
                   final scale = 1.0 - (distance * 0.10);
                   final opacity = 1.0 - (distance * 0.22);

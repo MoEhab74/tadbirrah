@@ -26,15 +26,22 @@ class FamilyTopBar extends StatelessWidget {
         Container(
           width: 42.w,
           height: 42.w,
-          padding: EdgeInsets.all(6.r),
+          clipBehavior: Clip.antiAlias,
           decoration: BoxDecoration(
-            color: context.softSurface,
+            color: context.isDarkMode ? context.softSurface : AppColors.surface,
             shape: BoxShape.circle,
             border: Border.all(
               color: context.cardBorder,
             ),
           ),
-          child: Image.asset('assets/images/app_logo_light.png'),
+          child: ClipOval(
+            child: Image.asset(
+              context.isDarkMode
+                  ? 'assets/images/app_logo_dark.png'
+                  : 'assets/images/app_logo_light.png',
+              fit: BoxFit.cover,
+            ),
+          ),
         ),
         const AppSizedBox(width: 10),
         Expanded(

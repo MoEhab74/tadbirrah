@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
+import 'package:tadbirrah/core/theme/styles/theme_extensions.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
 
 class DislikedIngredientsSection extends StatelessWidget {
@@ -30,7 +31,7 @@ class DislikedIngredientsSection extends StatelessWidget {
         Text(
           LocaleKeys.setupDislikedSectionTitle.tr(),
           style: AppTextStyles.semiBold14.copyWith(
-            color: AppColors.onSurface,
+            color: context.textPrimary,
           ),
         ),
         const AppSizedBox(height: 12),
@@ -40,6 +41,9 @@ class DislikedIngredientsSection extends StatelessWidget {
           children: [
             ...ingredients.entries.map((entry) {
               final isSelected = selectedIds.contains(entry.key);
+              final errColor = context.isDarkMode
+                  ? AppColors.errorContainer
+                  : AppColors.error;
               return GestureDetector(
                 onTap: () => onIngredientToggled(entry.key),
                 child: AnimatedContainer(
@@ -50,13 +54,15 @@ class DislikedIngredientsSection extends StatelessWidget {
                   ),
                   decoration: BoxDecoration(
                     color: isSelected
-                        ? AppColors.errorContainer.withValues(alpha: 0.6)
-                        : AppColors.surfaceContainerLowest,
+                        ? (context.isDarkMode
+                            ? AppColors.error.withValues(alpha: 0.28)
+                            : AppColors.errorContainer.withValues(alpha: 0.6))
+                        : context.cardBg,
                     borderRadius: BorderRadius.circular(24.r),
                     border: Border.all(
                       color: isSelected
-                          ? AppColors.error.withValues(alpha: 0.6)
-                          : AppColors.outlineVariant,
+                          ? errColor.withValues(alpha: 0.6)
+                          : context.cardBorder,
                       width: 1,
                     ),
                   ),
@@ -66,17 +72,13 @@ class DislikedIngredientsSection extends StatelessWidget {
                       Icon(
                         Icons.close,
                         size: 14.sp,
-                        color: isSelected
-                            ? AppColors.error
-                            : AppColors.onSurfaceVariant,
+                        color: isSelected ? errColor : context.textSecondary,
                       ),
                       const AppSizedBox(width: 6),
                       Text(
                         entry.value,
                         style: AppTextStyles.semiBold12.copyWith(
-                          color: isSelected
-                              ? AppColors.error
-                              : AppColors.onSurfaceVariant,
+                          color: isSelected ? errColor : context.textSecondary,
                         ),
                       ),
                     ],
@@ -92,10 +94,10 @@ class DislikedIngredientsSection extends StatelessWidget {
                   vertical: 10.h,
                 ),
                 decoration: BoxDecoration(
-                  color: AppColors.surfaceContainerLowest,
+                  color: context.cardBg,
                   borderRadius: BorderRadius.circular(24.r),
                   border: Border.all(
-                    color: AppColors.outlineVariant,
+                    color: context.cardBorder,
                     width: 1,
                   ),
                 ),
@@ -105,13 +107,13 @@ class DislikedIngredientsSection extends StatelessWidget {
                     Icon(
                       Icons.add,
                       size: 15.sp,
-                      color: AppColors.onSurfaceVariant,
+                      color: context.textSecondary,
                     ),
                     const AppSizedBox(width: 4),
                     Text(
                       LocaleKeys.kitchenAddIngredient.tr(),
                       style: AppTextStyles.semiBold12.copyWith(
-                        color: AppColors.onSurfaceVariant,
+                        color: context.textSecondary,
                       ),
                     ),
                   ],

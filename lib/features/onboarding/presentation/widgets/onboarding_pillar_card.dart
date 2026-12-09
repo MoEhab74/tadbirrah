@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hugeicons/hugeicons.dart';
-import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_radius.dart';
 import 'package:tadbirrah/core/theme/styles/app_shadows.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
+import 'package:tadbirrah/core/theme/styles/theme_extensions.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
 
 class OnBoardingPillarCard extends StatelessWidget {
@@ -31,10 +31,10 @@ class OnBoardingPillarCard extends StatelessWidget {
         vertical: 12.h,
       ),
       decoration: BoxDecoration(
-        color: AppColors.surfaceContainerLowest,
+        color: context.cardBg,
         borderRadius: AppRadius.borderLg,
         border: Border.all(
-          color: AppColors.earthenBorder,
+          color: context.cardBorder,
           width: 1,
         ),
         boxShadow: AppShadows.resting,
@@ -63,7 +63,7 @@ class OnBoardingPillarCard extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
             textAlign: TextAlign.center,
             style: AppTextStyles.semiBold12.copyWith(
-              color: AppColors.onSurface,
+              color: context.textPrimary,
               fontWeight: FontWeight.w700,
               letterSpacing: 0,
             ),
@@ -76,7 +76,7 @@ class OnBoardingPillarCard extends StatelessWidget {
             textAlign: TextAlign.center,
             style: AppTextStyles.regular12.copyWith(
               fontSize: 11.sp,
-              color: AppColors.outline,
+              color: context.textSecondary,
               letterSpacing: 0,
             ),
           ),

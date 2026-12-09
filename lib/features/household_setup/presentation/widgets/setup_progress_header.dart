@@ -2,8 +2,8 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:tadbirrah/core/localization/locale_keys.dart';
-import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
+import 'package:tadbirrah/core/theme/styles/theme_extensions.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
 import 'package:tadbirrah/features/household_setup/presentation/widgets/linear_progress_indicator_widget.dart';
 
@@ -31,13 +31,13 @@ class SetupProgressHeader extends StatelessWidget {
             Text(
               LocaleKeys.setupTitle.tr(),
               style: AppTextStyles.bold22.copyWith(
-                color: AppColors.onSurface,
+                color: context.textPrimary,
               ),
             ),
             Container(
               padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
               decoration: BoxDecoration(
-                color: AppColors.surfaceContainer,
+                color: context.containerSurface,
                 borderRadius: BorderRadius.circular(20.r),
               ),
               child: Text(
@@ -48,7 +48,7 @@ class SetupProgressHeader extends StatelessWidget {
                   },
                 ),
                 style: AppTextStyles.semiBold12.copyWith(
-                  color: AppColors.onSurfaceVariant,
+                  color: context.textSecondary,
                 ),
               ),
             ),

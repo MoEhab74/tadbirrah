@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
+import 'package:tadbirrah/core/theme/styles/theme_extensions.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
 
 class DailyBudgetCard extends StatelessWidget {
@@ -25,10 +26,10 @@ class DailyBudgetCard extends StatelessWidget {
       width: double.infinity,
       padding: EdgeInsets.all(20.r),
       decoration: BoxDecoration(
-        color: AppColors.surfaceContainerLow,
+        color: context.cardBg,
         borderRadius: BorderRadius.circular(24.r),
         border: Border.all(
-          color: AppColors.outlineVariant.withValues(alpha: 0.5),
+          color: context.cardBorder,
           width: 1,
         ),
       ),
@@ -38,7 +39,7 @@ class DailyBudgetCard extends StatelessWidget {
           Text(
             LocaleKeys.setupDailyBudgetTitle.tr(),
             style: AppTextStyles.semiBold14.copyWith(
-              color: AppColors.onSurface,
+              color: context.textPrimary,
             ),
           ),
           const AppSizedBox(height: 12),
@@ -50,7 +51,7 @@ class DailyBudgetCard extends StatelessWidget {
                 : LocaleKeys.setupPickBudgetPlaceholder.tr(),
             style: AppTextStyles.semiBold24.copyWith(
               color: selectedBudget != null
-                  ? AppColors.primary
+                  ? context.accentPrimary
                   : AppColors.outline,
             ),
           ),
@@ -71,12 +72,12 @@ class DailyBudgetCard extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: isSelected
                         ? AppColors.primary
-                        : AppColors.surfaceContainerLowest,
+                        : context.softSurface,
                     borderRadius: BorderRadius.circular(24.r),
                     border: Border.all(
                       color: isSelected
                           ? AppColors.primary
-                          : AppColors.outlineVariant,
+                          : context.cardBorder,
                       width: 1,
                     ),
                   ),
@@ -87,7 +88,7 @@ class DailyBudgetCard extends StatelessWidget {
                     style: AppTextStyles.semiBold12.copyWith(
                       color: isSelected
                           ? AppColors.onPrimary
-                          : AppColors.onSurfaceVariant,
+                          : context.textSecondary,
                     ),
                   ),
                 ),

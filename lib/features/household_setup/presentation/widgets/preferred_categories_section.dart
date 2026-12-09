@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
+import 'package:tadbirrah/core/theme/styles/theme_extensions.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
 
 class PreferredCategoriesSection extends StatelessWidget {
@@ -28,7 +29,7 @@ class PreferredCategoriesSection extends StatelessWidget {
         Text(
           LocaleKeys.setupPreferredMealsTitle.tr(),
           style: AppTextStyles.semiBold14.copyWith(
-            color: AppColors.onSurface,
+            color: context.textPrimary,
           ),
         ),
         const AppSizedBox(height: 12),
@@ -46,14 +47,10 @@ class PreferredCategoriesSection extends StatelessWidget {
                   vertical: 10.h,
                 ),
                 decoration: BoxDecoration(
-                  color: isSelected
-                      ? AppColors.primary
-                      : AppColors.surfaceContainerLowest,
+                  color: isSelected ? AppColors.primary : context.cardBg,
                   borderRadius: BorderRadius.circular(24.r),
                   border: Border.all(
-                    color: isSelected
-                        ? AppColors.primary
-                        : AppColors.outlineVariant,
+                    color: isSelected ? AppColors.primary : context.cardBorder,
                     width: 1,
                   ),
                 ),
@@ -64,7 +61,7 @@ class PreferredCategoriesSection extends StatelessWidget {
                   style: AppTextStyles.semiBold12.copyWith(
                     color: isSelected
                         ? AppColors.onPrimary
-                        : AppColors.onSurfaceVariant,
+                        : context.textSecondary,
                   ),
                 ),
               ),
