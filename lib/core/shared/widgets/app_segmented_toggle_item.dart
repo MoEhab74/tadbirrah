@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
+import 'package:tadbirrah/core/theme/styles/theme_extensions.dart';
 
 class AppSegmentedToggleItem extends StatelessWidget {
   const AppSegmentedToggleItem({
@@ -31,10 +31,10 @@ class AppSegmentedToggleItem extends StatelessWidget {
             duration: const Duration(milliseconds: 200),
             style: isSelected
                 ? AppTextStyles.semiBold14.copyWith(
-                    color: selectedColor ?? AppColors.primary,
+                    color: selectedColor ?? context.accentPrimary,
                   )
                 : AppTextStyles.semiBold12.copyWith(
-                    color: unselectedColor ?? AppColors.onSurfaceVariant,
+                    color: unselectedColor ?? context.textSecondary,
                   ),
             child: Text(
               label,

@@ -37,7 +37,7 @@ ThemeData get darkTheme => ThemeData(
         inversePrimary: AppColors.primary,
         surfaceTint: AppColors.surfaceTint,
       ),
-      fontFamily: GoogleFonts.epilogue().fontFamily,
+      fontFamily: GoogleFonts.cairo().fontFamily,
       appBarTheme: AppBarTheme(
         backgroundColor: AppColors.surfaceDark,
         foregroundColor: AppColors.textPrimaryDark,
@@ -45,7 +45,7 @@ ThemeData get darkTheme => ThemeData(
         scrolledUnderElevation: 0,
         centerTitle: true,
         iconTheme: const IconThemeData(color: AppColors.textPrimaryDark),
-        titleTextStyle: GoogleFonts.epilogue(
+        titleTextStyle: GoogleFonts.cairo(
           color: AppColors.textPrimaryDark,
           fontSize: 18,
           fontWeight: FontWeight.w600,
@@ -67,7 +67,7 @@ ThemeData get darkTheme => ThemeData(
           foregroundColor: Colors.white,
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
           elevation: 0,
-          textStyle: GoogleFonts.epilogue(
+          textStyle: GoogleFonts.cairo(
             fontSize: 14,
             fontWeight: FontWeight.w600,
           ),
@@ -84,7 +84,7 @@ ThemeData get darkTheme => ThemeData(
             width: 1.5,
           ),
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
-          textStyle: GoogleFonts.epilogue(
+          textStyle: GoogleFonts.cairo(
             fontSize: 14,
             fontWeight: FontWeight.w600,
           ),
@@ -96,7 +96,7 @@ ThemeData get darkTheme => ThemeData(
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
           foregroundColor: AppColors.inversePrimary,
-          textStyle: GoogleFonts.epilogue(
+          textStyle: GoogleFonts.cairo(
             fontSize: 14,
             fontWeight: FontWeight.w600,
           ),
@@ -109,12 +109,12 @@ ThemeData get darkTheme => ThemeData(
         filled: true,
         fillColor: AppColors.surfaceDark,
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-        hintStyle: GoogleFonts.epilogue(
+        hintStyle: GoogleFonts.cairo(
           color: AppColors.outline,
           fontSize: 14,
           fontWeight: FontWeight.w400,
         ),
-        labelStyle: GoogleFonts.epilogue(
+        labelStyle: GoogleFonts.cairo(
           color: AppColors.textSecondaryDark,
           fontSize: 14,
           fontWeight: FontWeight.w500,
@@ -148,12 +148,12 @@ ThemeData get darkTheme => ThemeData(
         selectedColor: AppColors.primaryContainer,
         secondarySelectedColor: AppColors.primary,
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-        labelStyle: GoogleFonts.epilogue(
+        labelStyle: GoogleFonts.cairo(
           fontSize: 12,
           fontWeight: FontWeight.w500,
           color: AppColors.textPrimaryDark,
         ),
-        secondaryLabelStyle: GoogleFonts.epilogue(
+        secondaryLabelStyle: GoogleFonts.cairo(
           fontSize: 12,
           fontWeight: FontWeight.w500,
           color: Colors.white,

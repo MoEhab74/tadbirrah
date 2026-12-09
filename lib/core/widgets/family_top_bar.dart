@@ -5,6 +5,7 @@ import 'package:hugeicons/hugeicons.dart';
 import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
+import 'package:tadbirrah/core/theme/styles/theme_extensions.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
 
 class FamilyTopBar extends StatelessWidget {
@@ -27,10 +28,10 @@ class FamilyTopBar extends StatelessWidget {
           height: 42.w,
           padding: EdgeInsets.all(6.r),
           decoration: BoxDecoration(
-            color: AppColors.surfaceContainerLow,
+            color: context.softSurface,
             shape: BoxShape.circle,
             border: Border.all(
-              color: AppColors.outlineVariant.withValues(alpha: 0.6),
+              color: context.cardBorder,
             ),
           ),
           child: Image.asset('assets/images/app_logo_light.png'),
@@ -43,7 +44,7 @@ class FamilyTopBar extends StatelessWidget {
               Text(
                 LocaleKeys.topBarWelcome.tr(),
                 style: AppTextStyles.semiBold12.copyWith(
-                  color: AppColors.secondary,
+                  color: context.accentSecondary,
                 ),
               ),
               Text(
@@ -51,7 +52,7 @@ class FamilyTopBar extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: AppTextStyles.semiBold16.copyWith(
-                  color: AppColors.onSurface,
+                  color: context.textPrimary,
                 ),
               ),
             ],
@@ -64,17 +65,17 @@ class FamilyTopBar extends StatelessWidget {
             width: 40.w,
             height: 40.w,
             decoration: BoxDecoration(
-              color: AppColors.surfaceContainerLowest,
+              color: context.cardBg,
               shape: BoxShape.circle,
               border: Border.all(
-                color: AppColors.outlineVariant.withValues(alpha: 0.5),
+                color: context.cardBorder,
               ),
             ),
             child: Center(
               child: HugeIcon(
                 icon: HugeIcons.strokeRoundedNotification02,
                 size: 20.sp,
-                color: AppColors.onSurface,
+                color: context.textPrimary,
               ),
             ),
           ),

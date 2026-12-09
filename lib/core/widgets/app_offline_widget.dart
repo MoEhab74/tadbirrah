@@ -5,6 +5,7 @@ import 'package:hugeicons/hugeicons.dart';
 import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
+import 'package:tadbirrah/core/theme/styles/theme_extensions.dart';
 import 'package:tadbirrah/core/widgets/app_buttom.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
 
@@ -50,9 +51,9 @@ class AppOfflineWidget extends StatelessWidget {
                   height: 168.w,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: AppColors.surfaceContainerLow,
+                    color: context.softSurface,
                     border: Border.all(
-                      color: AppColors.outlineVariant.withValues(alpha: 0.4),
+                      color: context.cardBorder,
                     ),
                   ),
                 ),
@@ -60,9 +61,9 @@ class AppOfflineWidget extends StatelessWidget {
                 Container(
                   width: 122.w,
                   height: 122.w,
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: AppColors.surfaceContainerHigh,
+                    color: context.highSurface,
                   ),
                 ),
                 // Inner elevated emblem
@@ -70,10 +71,10 @@ class AppOfflineWidget extends StatelessWidget {
                   width: 78.w,
                   height: 78.w,
                   decoration: BoxDecoration(
-                    color: AppColors.surfaceContainerLowest,
+                    color: context.cardBg,
                     shape: BoxShape.circle,
                     border: Border.all(
-                      color: AppColors.primary.withValues(alpha: 0.16),
+                      color: context.accentPrimary.withValues(alpha: 0.2),
                       width: 1.5,
                     ),
                     boxShadow: [
@@ -89,7 +90,7 @@ class AppOfflineWidget extends StatelessWidget {
                     child: Icon(
                       Icons.wifi_off_rounded,
                       size: 34.sp,
-                      color: AppColors.primary,
+                      color: context.accentPrimary,
                     ),
                   ),
                 ),
@@ -129,7 +130,7 @@ class AppOfflineWidget extends StatelessWidget {
             title ?? LocaleKeys.commonOfflineTitle.tr(),
             textAlign: TextAlign.center,
             style: AppTextStyles.semiBold20.copyWith(
-              color: AppColors.onSurface,
+              color: context.textPrimary,
               fontWeight: FontWeight.w700,
             ),
           ),
@@ -140,7 +141,7 @@ class AppOfflineWidget extends StatelessWidget {
               subtitle ?? LocaleKeys.commonOfflineDefaultSubtitle.tr(),
               textAlign: TextAlign.center,
               style: AppTextStyles.regular14.copyWith(
-                color: AppColors.onSurfaceVariant,
+                color: context.textSecondary,
                 height: 1.55,
               ),
             ),
@@ -162,7 +163,7 @@ class AppOfflineWidget extends StatelessWidget {
           if (secondaryActionLabel != null && onSecondaryAction != null) ...[
             const AppSizedBox(height: 12),
             Material(
-              color: AppColors.surfaceContainerLow,
+              color: context.softSurface,
               borderRadius: BorderRadius.circular(14.r),
               child: InkWell(
                 onTap: onSecondaryAction,
@@ -175,7 +176,7 @@ class AppOfflineWidget extends StatelessWidget {
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(14.r),
                     border: Border.all(
-                      color: AppColors.primary.withValues(alpha: 0.22),
+                      color: context.accentPrimary.withValues(alpha: 0.25),
                     ),
                   ),
                   child: Row(
@@ -184,13 +185,13 @@ class AppOfflineWidget extends StatelessWidget {
                       HugeIcon(
                         icon: HugeIcons.strokeRoundedRefrigerator,
                         size: 16.sp,
-                        color: AppColors.primary,
+                        color: context.accentPrimary,
                       ),
                       const AppSizedBox(width: 8),
                       Text(
                         secondaryActionLabel!,
                         style: AppTextStyles.semiBold12.copyWith(
-                          color: AppColors.primary,
+                          color: context.accentPrimary,
                           fontWeight: FontWeight.w700,
                         ),
                       ),

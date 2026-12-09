@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:tadbirrah/core/localization/locale_keys.dart';
-import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
+import 'package:tadbirrah/core/theme/styles/theme_extensions.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
 
 class HomeBudgetCard extends StatelessWidget {
@@ -25,10 +25,10 @@ class HomeBudgetCard extends StatelessWidget {
     return Container(
       padding: EdgeInsetsDirectional.symmetric(horizontal: 14.w, vertical: 14.h),
       decoration: BoxDecoration(
-        color: AppColors.surfaceContainerLowest,
+        color: context.cardBg,
         borderRadius: BorderRadius.circular(20.r),
         border: Border.all(
-          color: AppColors.outlineVariant.withValues(alpha: 0.45),
+          color: context.cardBorder,
         ),
       ),
       child: IntrinsicHeight(
@@ -43,14 +43,14 @@ class HomeBudgetCard extends StatelessWidget {
                     width: 38.w,
                     height: 38.w,
                     decoration: BoxDecoration(
-                      color: AppColors.surfaceContainerHigh,
+                      color: context.highSurface,
                       borderRadius: BorderRadius.circular(12.r),
                     ),
                     child: Center(
                       child: HugeIcon(
                         icon: HugeIcons.strokeRoundedCash01,
                         size: 20.sp,
-                        color: AppColors.primary,
+                        color: context.accentPrimary,
                       ),
                     ),
                   ),
@@ -63,7 +63,7 @@ class HomeBudgetCard extends StatelessWidget {
                         Text(
                           LocaleKeys.homeDailyLunchBudget.tr(),
                           style: AppTextStyles.regular12.copyWith(
-                            color: AppColors.onSurfaceVariant,
+                            color: context.textSecondary,
                           ),
                         ),
                         const AppSizedBox(height: 2),
@@ -73,13 +73,13 @@ class HomeBudgetCard extends StatelessWidget {
                               TextSpan(
                                 text: '$dailyBudget ',
                                 style: AppTextStyles.bold22.copyWith(
-                                  color: AppColors.primary,
+                                  color: context.accentPrimary,
                                 ),
                               ),
                               TextSpan(
                                 text: LocaleKeys.homeEgpCurrency.tr(),
                                 style: AppTextStyles.semiBold12.copyWith(
-                                  color: AppColors.onSurface,
+                                  color: context.textPrimary,
                                 ),
                               ),
                             ],
@@ -95,7 +95,7 @@ class HomeBudgetCard extends StatelessWidget {
             VerticalDivider(
               width: 18.w,
               thickness: 1,
-              color: AppColors.outlineVariant.withValues(alpha: 0.45),
+              color: context.subtleDivider,
             ),
 
             // Family Size & Quick Edit Side
@@ -110,7 +110,7 @@ class HomeBudgetCard extends StatelessWidget {
                       HugeIcon(
                         icon: HugeIcons.strokeRoundedUserGroup,
                         size: 16.sp,
-                        color: AppColors.secondary,
+                        color: context.accentSecondary,
                       ),
                       const AppSizedBox(width: 6),
                       Text(
@@ -118,7 +118,7 @@ class HomeBudgetCard extends StatelessWidget {
                           namedArgs: {'count': '$familySize'},
                         ),
                         style: AppTextStyles.semiBold12.copyWith(
-                          color: AppColors.onSurface,
+                          color: context.textPrimary,
                         ),
                       ),
                     ],
@@ -133,7 +133,7 @@ class HomeBudgetCard extends StatelessWidget {
                         vertical: 5.h,
                       ),
                       decoration: BoxDecoration(
-                        color: AppColors.surfaceContainerLow,
+                        color: context.softSurface,
                         borderRadius: BorderRadius.circular(100.r),
                       ),
                       child: Row(
@@ -142,14 +142,14 @@ class HomeBudgetCard extends StatelessWidget {
                           HugeIcon(
                             icon: HugeIcons.strokeRoundedEdit02,
                             size: 13.sp,
-                            color: AppColors.primary,
+                            color: context.accentPrimary,
                           ),
                           const AppSizedBox(width: 5),
                           Text(
                             LocaleKeys.homeEditBudget.tr(),
                             style: AppTextStyles.semiBold12.copyWith(
                               fontSize: 11.sp,
-                              color: AppColors.primary,
+                              color: context.accentPrimary,
                             ),
                           ),
                         ],

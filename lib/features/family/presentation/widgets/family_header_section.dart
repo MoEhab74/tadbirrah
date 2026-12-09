@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/shared/widgets/app_segmented_toggle.dart';
-import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
+import 'package:tadbirrah/core/theme/styles/theme_extensions.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
 import 'package:tadbirrah/core/widgets/family_top_bar.dart';
 
@@ -40,7 +40,7 @@ class FamilyHeaderSection extends StatelessWidget {
         ),
         const AppSizedBox(height: 14),
         Divider(
-          color: AppColors.outlineVariant.withValues(alpha: 0.35),
+          color: context.subtleDivider,
           height: 1,
         ),
         const AppSizedBox(height: 14),
@@ -54,7 +54,7 @@ class FamilyHeaderSection extends StatelessWidget {
                   Text(
                     LocaleKeys.familyTitle.tr(),
                     style: AppTextStyles.semiBold24.copyWith(
-                      color: AppColors.onSurface,
+                      color: context.textPrimary,
                     ),
                   ),
                   const AppSizedBox(height: 2),
@@ -63,7 +63,7 @@ class FamilyHeaderSection extends StatelessWidget {
                         ? LocaleKeys.familyVotingSubtitle.tr()
                         : LocaleKeys.familyProfileSubtitle.tr(),
                     style: AppTextStyles.regular12.copyWith(
-                      color: AppColors.onSurfaceVariant,
+                      color: context.textSecondary,
                     ),
                   ),
                 ],
@@ -77,7 +77,7 @@ class FamilyHeaderSection extends StatelessWidget {
                   vertical: 5.h,
                 ),
                 decoration: BoxDecoration(
-                  color: AppColors.tertiaryFixed.withValues(alpha: 0.72),
+                  color: context.oliveBadgeBg,
                   borderRadius: BorderRadius.circular(100.r),
                 ),
                 child: Text(
@@ -88,7 +88,7 @@ class FamilyHeaderSection extends StatelessWidget {
                     },
                   ),
                   style: AppTextStyles.semiBold12.copyWith(
-                    color: AppColors.onTertiaryFixedVariant,
+                    color: context.oliveBadgeText,
                   ),
                 ),
               ),

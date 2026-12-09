@@ -5,6 +5,7 @@ import 'package:hugeicons/hugeicons.dart';
 import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
+import 'package:tadbirrah/core/theme/styles/theme_extensions.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
 
 class HomeKitchenPreviewCard extends StatelessWidget {
@@ -25,10 +26,10 @@ class HomeKitchenPreviewCard extends StatelessWidget {
     return Container(
       padding: EdgeInsetsDirectional.all(16.r),
       decoration: BoxDecoration(
-        color: AppColors.surfaceContainerLowest,
+        color: context.cardBg,
         borderRadius: BorderRadius.circular(20.r),
         border: Border.all(
-          color: AppColors.outlineVariant.withValues(alpha: 0.45),
+          color: context.cardBorder,
         ),
       ),
       child: Column(
@@ -39,14 +40,14 @@ class HomeKitchenPreviewCard extends StatelessWidget {
               HugeIcon(
                 icon: HugeIcons.strokeRoundedKitchenUtensils,
                 size: 20.sp,
-                color: AppColors.primary,
+                color: context.accentPrimary,
               ),
               const AppSizedBox(width: 8),
               Expanded(
                 child: Text(
                   LocaleKeys.homeKitchenPreviewTitle.tr(),
                   style: AppTextStyles.semiBold16.copyWith(
-                    color: AppColors.onSurface,
+                    color: context.textPrimary,
                   ),
                 ),
               ),
@@ -56,7 +57,7 @@ class HomeKitchenPreviewCard extends StatelessWidget {
                   vertical: 4.h,
                 ),
                 decoration: BoxDecoration(
-                  color: AppColors.surfaceContainerLow,
+                  color: context.softSurface,
                   borderRadius: BorderRadius.circular(100.r),
                 ),
                 child: Text(
@@ -64,7 +65,7 @@ class HomeKitchenPreviewCard extends StatelessWidget {
                     namedArgs: {'count': '$totalPantryItems'},
                   ),
                   style: AppTextStyles.semiBold12.copyWith(
-                    color: AppColors.secondary,
+                    color: context.accentSecondary,
                   ),
                 ),
               ),
@@ -75,7 +76,7 @@ class HomeKitchenPreviewCard extends StatelessWidget {
             Text(
               LocaleKeys.homeKitchenEmptyHint.tr(),
               style: AppTextStyles.regular12.copyWith(
-                color: AppColors.onSurfaceVariant,
+                color: context.textSecondary,
               ),
             )
           else
@@ -89,13 +90,13 @@ class HomeKitchenPreviewCard extends StatelessWidget {
                     vertical: 6.h,
                   ),
                   decoration: BoxDecoration(
-                    color: AppColors.surfaceContainerLow,
+                    color: context.softSurface,
                     borderRadius: BorderRadius.circular(100.r),
                   ),
                   child: Text(
                     label,
                     style: AppTextStyles.semiBold12.copyWith(
-                      color: AppColors.onSurface,
+                      color: context.textPrimary,
                     ),
                   ),
                 );
@@ -103,7 +104,7 @@ class HomeKitchenPreviewCard extends StatelessWidget {
             ),
           const AppSizedBox(height: 14),
           Material(
-            color: AppColors.surfaceContainerLow,
+            color: context.softSurface,
             borderRadius: BorderRadius.circular(14.r),
             child: InkWell(
               onTap: onOpenKitchenTap,
@@ -114,7 +115,7 @@ class HomeKitchenPreviewCard extends StatelessWidget {
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(14.r),
                   border: Border.all(
-                    color: AppColors.primary.withValues(alpha: 0.28),
+                    color: context.accentPrimary.withValues(alpha: 0.28),
                   ),
                 ),
                 child: Row(
@@ -123,13 +124,13 @@ class HomeKitchenPreviewCard extends StatelessWidget {
                     HugeIcon(
                       icon: HugeIcons.strokeRoundedKitchenUtensils,
                       size: 18.sp,
-                      color: AppColors.primary,
+                      color: context.accentPrimary,
                     ),
                     const AppSizedBox(width: 8),
                     Text(
                       LocaleKeys.homeOpenKitchenCta.tr(),
                       style: AppTextStyles.semiBold14.copyWith(
-                        color: AppColors.primary,
+                        color: context.accentPrimary,
                         fontWeight: FontWeight.w700,
                       ),
                     ),

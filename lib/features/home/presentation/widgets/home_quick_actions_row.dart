@@ -5,6 +5,7 @@ import 'package:hugeicons/hugeicons.dart';
 import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
+import 'package:tadbirrah/core/theme/styles/theme_extensions.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
 
 class HomeQuickActionsRow extends StatelessWidget {
@@ -29,8 +30,8 @@ class HomeQuickActionsRow extends StatelessWidget {
           Expanded(
             child: _QuickActionCard(
               icon: HugeIcons.strokeRoundedCookingPot,
-              iconBgColor: AppColors.surfaceContainerHigh,
-              iconColor: AppColors.primary,
+              iconBgColor: context.highSurface,
+              iconColor: context.accentPrimary,
               title: LocaleKeys.homeAllRecipes.tr(),
               subtitle: LocaleKeys.homeEgyptianRecipesCount.tr(
                 namedArgs: {'count': '$totalRecipesCount'},
@@ -42,8 +43,8 @@ class HomeQuickActionsRow extends StatelessWidget {
           Expanded(
             child: _QuickActionCard(
               icon: HugeIcons.strokeRoundedUserGroup,
-              iconBgColor: AppColors.tertiaryFixed.withValues(alpha: 0.7),
-              iconColor: AppColors.tertiary,
+              iconBgColor: context.oliveBadgeBg,
+              iconColor: context.oliveBadgeText,
               title: LocaleKeys.homeFamilyVoting.tr(),
               subtitle: LocaleKeys.homeFamilyVotingSubtitle.tr(),
               onTap: onFamilyVotingTap,
@@ -80,10 +81,10 @@ class _QuickActionCard extends StatelessWidget {
       child: Container(
         padding: EdgeInsetsDirectional.all(14.r),
         decoration: BoxDecoration(
-          color: AppColors.surfaceContainerLowest,
+          color: context.cardBg,
           borderRadius: BorderRadius.circular(20.r),
           border: Border.all(
-            color: AppColors.outlineVariant.withValues(alpha: 0.45),
+            color: context.cardBorder,
           ),
         ),
         child: Column(
@@ -118,7 +119,7 @@ class _QuickActionCard extends StatelessWidget {
             Text(
               title,
               style: AppTextStyles.semiBold16.copyWith(
-                color: AppColors.onSurface,
+                color: context.textPrimary,
                 fontWeight: FontWeight.w700,
               ),
             ),
@@ -126,7 +127,7 @@ class _QuickActionCard extends StatelessWidget {
             Text(
               subtitle,
               style: AppTextStyles.regular12.copyWith(
-                color: AppColors.onSurfaceVariant,
+                color: context.textSecondary,
                 height: 1.35,
               ),
             ),

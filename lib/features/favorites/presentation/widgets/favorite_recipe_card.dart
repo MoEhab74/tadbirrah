@@ -5,6 +5,7 @@ import 'package:hugeicons/hugeicons.dart';
 import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
+import 'package:tadbirrah/core/theme/styles/theme_extensions.dart';
 import 'package:tadbirrah/core/widgets/app_buttom.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
 import 'package:tadbirrah/features/home/data/models/recommended_recipe_model.dart';
@@ -48,10 +49,10 @@ class FavoriteRecipeCard extends StatelessWidget {
       onTap: onViewRecipeTap,
       child: Container(
         decoration: BoxDecoration(
-          color: AppColors.surfaceContainerLowest,
+          color: context.cardBg,
           borderRadius: BorderRadius.circular(22.r),
           border: Border.all(
-            color: AppColors.outlineVariant.withValues(alpha: 0.45),
+            color: context.cardBorder,
           ),
         ),
         clipBehavior: Clip.hardEdge,
@@ -178,7 +179,7 @@ class FavoriteRecipeCard extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: AppTextStyles.semiBold16.copyWith(
-                      color: AppColors.onSurface,
+                      color: context.textPrimary,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
@@ -193,7 +194,7 @@ class FavoriteRecipeCard extends StatelessWidget {
                           },
                         ),
                         style: AppTextStyles.regular12.copyWith(
-                          color: AppColors.onSurfaceVariant,
+                          color: context.textSecondary,
                         ),
                       ),
                       Text(
@@ -213,8 +214,10 @@ class FavoriteRecipeCard extends StatelessWidget {
                           overflow: TextOverflow.ellipsis,
                           style: AppTextStyles.semiBold12.copyWith(
                             color: isReady
-                                ? AppColors.tertiary
-                                : AppColors.primary,
+                                ? (context.isDarkMode
+                                    ? AppColors.tertiaryFixedDim
+                                    : AppColors.tertiary)
+                                : context.accentPrimary,
                           ),
                         ),
                       ),
@@ -230,7 +233,7 @@ class FavoriteRecipeCard extends StatelessWidget {
                         vertical: 6.h,
                       ),
                       decoration: BoxDecoration(
-                        color: AppColors.tertiaryFixed.withValues(alpha: 0.55),
+                        color: context.oliveBadgeBg,
                         borderRadius: BorderRadius.circular(100.r),
                       ),
                       child: Row(
@@ -239,13 +242,13 @@ class FavoriteRecipeCard extends StatelessWidget {
                           Icon(
                             Icons.check_circle_rounded,
                             size: 15.sp,
-                            color: AppColors.tertiary,
+                            color: context.oliveBadgeText,
                           ),
                           const AppSizedBox(width: 6),
                           Text(
                             LocaleKeys.favoritesReadyToCookNow.tr(),
                             style: AppTextStyles.semiBold12.copyWith(
-                              color: AppColors.onTertiaryFixedVariant,
+                              color: context.oliveBadgeText,
                             ),
                           ),
                         ],
@@ -259,7 +262,7 @@ class FavoriteRecipeCard extends StatelessWidget {
                         vertical: 7.h,
                       ),
                       decoration: BoxDecoration(
-                        color: AppColors.surfaceContainerLow,
+                        color: context.softSurface,
                         borderRadius: BorderRadius.circular(12.r),
                       ),
                       child: Row(
@@ -267,7 +270,7 @@ class FavoriteRecipeCard extends StatelessWidget {
                           HugeIcon(
                             icon: HugeIcons.strokeRoundedShoppingBasket01,
                             size: 15.sp,
-                            color: AppColors.primary,
+                            color: context.accentPrimary,
                           ),
                           const AppSizedBox(width: 6),
                           Expanded(
@@ -276,7 +279,7 @@ class FavoriteRecipeCard extends StatelessWidget {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: AppTextStyles.semiBold12.copyWith(
-                                color: AppColors.onSurfaceVariant,
+                                color: context.textSecondary,
                               ),
                             ),
                           ),

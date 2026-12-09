@@ -8,6 +8,7 @@ import 'package:tadbirrah/core/database/app_database.dart';
 import 'package:tadbirrah/core/services/connectivity_service.dart';
 import 'package:tadbirrah/core/services/household_setup_service.dart';
 import 'package:tadbirrah/core/services/sync_service.dart';
+import 'package:tadbirrah/core/theme/theme_cubit.dart';
 import 'package:tadbirrah/features/auth/data/repos/auth_repo.dart';
 import 'package:tadbirrah/features/auth/data/repos/auth_repo_impl.dart';
 import 'package:tadbirrah/features/auth/presentation/manager/cubit/auth_cubit.dart';
@@ -50,6 +51,9 @@ Future<void> setupGetIt() async {
   getIt.registerLazySingleton<CacheHelper>(
     () => CacheHelper(),
   );
+
+  // Themes
+  getIt.registerFactory<ThemeCubit>(() => ThemeCubit());
 
   // Services
   getIt.registerLazySingleton<LoggedInService>(

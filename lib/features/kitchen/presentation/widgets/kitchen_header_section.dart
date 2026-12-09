@@ -5,6 +5,7 @@ import 'package:hugeicons/hugeicons.dart';
 import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
+import 'package:tadbirrah/core/theme/styles/theme_extensions.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
 import 'package:tadbirrah/core/widgets/family_top_bar.dart';
 
@@ -29,7 +30,7 @@ class KitchenHeaderSection extends StatelessWidget {
         FamilyTopBar(familyName: familyName),
         const AppSizedBox(height: 14),
         Divider(
-          color: AppColors.outlineVariant.withValues(alpha: 0.35),
+          color: context.subtleDivider,
           height: 1,
         ),
         const AppSizedBox(height: 14),
@@ -42,7 +43,7 @@ class KitchenHeaderSection extends StatelessWidget {
                 Text(
                   LocaleKeys.kitchenTitle.tr(),
                   style: AppTextStyles.semiBold24.copyWith(
-                    color: AppColors.onSurface,
+                    color: context.textPrimary,
                   ),
                 ),
                 const AppSizedBox(height: 2),
@@ -51,7 +52,7 @@ class KitchenHeaderSection extends StatelessWidget {
                     namedArgs: {'count': '$totalItemsCount'},
                   ),
                   style: AppTextStyles.regular12.copyWith(
-                    color: AppColors.onSurfaceVariant,
+                    color: context.textSecondary,
                   ),
                 ),
               ],

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
+import 'package:tadbirrah/core/theme/styles/theme_extensions.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
 
 /// Custom Shimmer wrapper using AnimationController + ShaderMask + LinearGradient.
@@ -10,14 +11,14 @@ class AppShimmer extends StatefulWidget {
   const AppShimmer({
     super.key,
     required this.child,
-    this.baseColor = AppColors.shimmerBase,
-    this.highlightColor = AppColors.shimmerHighlight,
+    this.baseColor,
+    this.highlightColor,
     this.duration = const Duration(milliseconds: 1300),
   });
 
   final Widget child;
-  final Color baseColor;
-  final Color highlightColor;
+  final Color? baseColor;
+  final Color? highlightColor;
   final Duration duration;
 
   @override
@@ -46,6 +47,12 @@ class _AppShimmerState extends State<AppShimmer>
   @override
   Widget build(BuildContext context) {
     final isRtl = Directionality.of(context) == TextDirection.rtl;
+    final resolvedBase = widget.baseColor ??
+        (context.isDarkMode ? const Color(0xFF3B2D28) : AppColors.shimmerBase);
+    final resolvedHighlight = widget.highlightColor ??
+        (context.isDarkMode
+            ? const Color(0xFF544139)
+            : AppColors.shimmerHighlight);
 
     return AnimatedBuilder(
       animation: _controller,
@@ -62,9 +69,9 @@ class _AppShimmerState extends State<AppShimmer>
               begin: Alignment.centerLeft,
               end: Alignment.centerRight,
               colors: [
-                widget.baseColor,
-                widget.highlightColor,
-                widget.baseColor,
+                resolvedBase,
+                resolvedHighlight,
+                resolvedBase,
               ],
               stops: const [0.1, 0.5, 0.9],
               transform: _SlidingGradientTransform(slidePercent: slidePercent),
@@ -107,7 +114,9 @@ class ShimmerBox extends StatelessWidget {
       width: width,
       height: height,
       decoration: BoxDecoration(
-        color: AppColors.shimmerBase,
+        color: context.isDarkMode
+            ? const Color(0xFF3B2D28)
+            : AppColors.shimmerBase,
         borderRadius: BorderRadius.circular(borderRadius.r),
       ),
     );
@@ -125,10 +134,10 @@ class RecipeCardSkeleton extends StatelessWidget {
     return AppShimmer(
       child: Container(
         decoration: BoxDecoration(
-          color: AppColors.surfaceContainerLowest,
+          color: context.cardBg,
           borderRadius: BorderRadius.circular(22.r),
           border: Border.all(
-            color: AppColors.outlineVariant.withValues(alpha: 0.45),
+            color: context.cardBorder,
           ),
         ),
         clipBehavior: Clip.hardEdge,
@@ -182,10 +191,10 @@ class KitchenListSkeleton extends StatelessWidget {
             child: Container(
               padding: EdgeInsetsDirectional.all(12.r),
               decoration: BoxDecoration(
-                color: AppColors.surfaceContainerLowest,
+                color: context.cardBg,
                 borderRadius: BorderRadius.circular(18.r),
                 border: Border.all(
-                  color: AppColors.outlineVariant.withValues(alpha: 0.45),
+                  color: context.cardBorder,
                 ),
               ),
               child: Row(

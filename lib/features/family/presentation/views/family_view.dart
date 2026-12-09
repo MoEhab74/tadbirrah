@@ -9,6 +9,7 @@ import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/routing/app_routes.dart';
 import 'package:tadbirrah/core/shared/household/cubit/household_cubit.dart';
 import 'package:tadbirrah/core/shared/household/data/models/household_model.dart';
+import 'package:tadbirrah/core/theme/theme_cubit.dart';
 import 'package:tadbirrah/core/widgets/app_offline_widget.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
 import 'package:tadbirrah/features/family/presentation/manager/cubit/family_cubit.dart';
@@ -173,7 +174,9 @@ class FamilyView extends StatelessWidget {
                                         household.notificationsEnabled,
                                     isArabic:
                                         context.locale.languageCode == 'ar',
-                                    isLightTheme: familyState.isLightTheme,
+                                    isLightTheme:
+                                        context.watch<ThemeCubit>().state !=
+                                            ThemeMode.dark,
                                     onFamilySizeChanged: (value) =>
                                         familyCubit.updateFamilySize(
                                       value,
@@ -211,7 +214,9 @@ class FamilyView extends StatelessWidget {
                                       context.setLocale(
                                           Locale(isArabic ? 'ar' : 'en'));
                                     },
-                                    onThemeChanged: familyCubit.setTheme,
+                                    onThemeChanged: (isLight) => context
+                                        .read<ThemeCubit>()
+                                        .setTheme(isLight),
                                     onLogoutTap: () => showAppWarningDialog(
                                       context,
                                       title: LocaleKeys.familyLogout.tr(),

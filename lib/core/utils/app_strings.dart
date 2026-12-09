@@ -9,7 +9,7 @@ class AppStrings {
   static const String refreshTokenKey = 'refresh_token';
   static const String onboardingSeenKey = 'is_onboarding_seen';
   static const String userLanguageKey = 'app_language';
-  static const String userThemeModeKey = 'app_theme_mode';
+  static const String themeModeKey = 'theme_mode';
   static const String householdSetupScreenSeenKey = 'is_household_setup_screen_seen';
 
   // General Error Messages

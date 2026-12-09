@@ -6,6 +6,7 @@ import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/shared/household/data/models/ingredient_model.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
+import 'package:tadbirrah/core/theme/styles/theme_extensions.dart';
 import 'package:tadbirrah/core/widgets/app_buttom.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
 import 'package:tadbirrah/core/widgets/app_text_field_widget.dart';
@@ -268,17 +269,22 @@ class _EditDislikedIngredientsBottomSheetState
                                       ),
                                       decoration: BoxDecoration(
                                         color: isSelected
-                                            ? AppColors.errorContainer
-                                                .withValues(alpha: 0.65)
-                                            : AppColors.surfaceContainerLowest,
+                                            ? (isDark
+                                                ? AppColors.error
+                                                    .withValues(alpha: 0.28)
+                                                : AppColors.errorContainer
+                                                    .withValues(alpha: 0.65))
+                                            : context.cardBg,
                                         borderRadius:
                                             BorderRadius.circular(100.r),
                                         border: Border.all(
                                           color: isSelected
-                                              ? AppColors.error
-                                                  .withValues(alpha: 0.45)
-                                              : AppColors.outlineVariant
-                                                  .withValues(alpha: 0.55),
+                                              ? (isDark
+                                                  ? AppColors.errorContainer
+                                                      .withValues(alpha: 0.65)
+                                                  : AppColors.error
+                                                      .withValues(alpha: 0.45))
+                                              : context.cardBorder,
                                         ),
                                       ),
                                       child: Text(
@@ -286,8 +292,10 @@ class _EditDislikedIngredientsBottomSheetState
                                         style: AppTextStyles.semiBold12
                                             .copyWith(
                                           color: isSelected
-                                              ? AppColors.error
-                                              : AppColors.onSurfaceVariant,
+                                              ? (isDark
+                                                  ? AppColors.errorContainer
+                                                  : AppColors.error)
+                                              : context.textSecondary,
                                           fontWeight: isSelected
                                               ? FontWeight.w700
                                               : FontWeight.w500,

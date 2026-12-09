@@ -2,8 +2,8 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:tadbirrah/core/localization/locale_keys.dart';
-import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
+import 'package:tadbirrah/core/theme/styles/theme_extensions.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
 
 class FamilyFoodPreferencesCard extends StatelessWidget {
@@ -28,10 +28,10 @@ class FamilyFoodPreferencesCard extends StatelessWidget {
     return Container(
       padding: EdgeInsetsDirectional.all(16.r),
       decoration: BoxDecoration(
-        color: AppColors.surfaceContainerLowest,
+        color: context.cardBg,
         borderRadius: BorderRadius.circular(20.r),
         border: Border.all(
-          color: AppColors.outlineVariant.withValues(alpha: 0.45),
+          color: context.cardBorder,
         ),
       ),
       child: Column(
@@ -40,7 +40,7 @@ class FamilyFoodPreferencesCard extends StatelessWidget {
           Text(
             LocaleKeys.familyFoodPrefsTitle.tr(),
             style: AppTextStyles.semiBold14.copyWith(
-              color: AppColors.onSurface,
+              color: context.textPrimary,
               fontWeight: FontWeight.w700,
             ),
           ),
@@ -49,7 +49,7 @@ class FamilyFoodPreferencesCard extends StatelessWidget {
             LocaleKeys.familyFoodPrefsHint.tr(),
             style: AppTextStyles.regular12.copyWith(
               fontSize: 11.sp,
-              color: AppColors.onSurfaceVariant,
+              color: context.textSecondary,
             ),
           ),
           const AppSizedBox(height: 12),
@@ -69,21 +69,21 @@ class FamilyFoodPreferencesCard extends StatelessWidget {
                   ),
                   decoration: BoxDecoration(
                     color: isSelected
-                        ? AppColors.primary.withValues(alpha: 0.12)
-                        : AppColors.surface,
+                        ? context.accentPrimary.withValues(alpha: 0.16)
+                        : context.softSurface,
                     borderRadius: BorderRadius.circular(100.r),
                     border: Border.all(
                       color: isSelected
-                          ? AppColors.primary.withValues(alpha: 0.30)
-                          : AppColors.outlineVariant.withValues(alpha: 0.50),
+                          ? context.accentPrimary.withValues(alpha: 0.40)
+                          : context.cardBorder,
                     ),
                   ),
                   child: Text(
                     LocaleKeys.translateCategory(category),
                     style: AppTextStyles.semiBold12.copyWith(
                       color: isSelected
-                          ? AppColors.primary
-                          : AppColors.onSurfaceVariant,
+                          ? context.accentPrimary
+                          : context.textSecondary,
                       fontWeight:
                           isSelected ? FontWeight.w700 : FontWeight.w500,
                     ),
@@ -94,7 +94,7 @@ class FamilyFoodPreferencesCard extends StatelessWidget {
           ),
           const AppSizedBox(height: 14),
           Divider(
-            color: AppColors.outlineVariant.withValues(alpha: 0.3),
+            color: context.subtleDivider,
             height: 1,
           ),
           const AppSizedBox(height: 14),
@@ -109,7 +109,7 @@ class FamilyFoodPreferencesCard extends StatelessWidget {
                       LocaleKeys.familyDislikedTitle.tr(),
                       style: AppTextStyles.semiBold14.copyWith(
                         fontSize: 13.sp,
-                        color: AppColors.onSurface,
+                        color: context.textPrimary,
                       ),
                     ),
                     const AppSizedBox(height: 2),
@@ -119,7 +119,7 @@ class FamilyFoodPreferencesCard extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: AppTextStyles.regular12.copyWith(
                         fontSize: 11.sp,
-                        color: AppColors.onSurfaceVariant,
+                        color: context.textSecondary,
                       ),
                     ),
                   ],
@@ -135,13 +135,13 @@ class FamilyFoodPreferencesCard extends StatelessWidget {
                     vertical: 6.h,
                   ),
                   decoration: BoxDecoration(
-                    color: AppColors.surfaceContainerLow,
+                    color: context.softSurface,
                     borderRadius: BorderRadius.circular(100.r),
                   ),
                   child: Text(
                     LocaleKeys.familyEdit.tr(),
                     style: AppTextStyles.semiBold12.copyWith(
-                      color: AppColors.primary,
+                      color: context.accentPrimary,
                     ),
                   ),
                 ),

@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
+import 'package:tadbirrah/core/theme/styles/theme_extensions.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
 
 class FamilyVotingCandidateCard extends StatelessWidget {
@@ -33,12 +34,12 @@ class FamilyVotingCandidateCard extends StatelessWidget {
       duration: const Duration(milliseconds: 220),
       padding: EdgeInsetsDirectional.all(14.r),
       decoration: BoxDecoration(
-        color: AppColors.surfaceContainerLowest,
+        color: context.cardBg,
         borderRadius: BorderRadius.circular(20.r),
         border: Border.all(
           color: isLeader
-              ? AppColors.primary.withValues(alpha: 0.35)
-              : AppColors.outlineVariant.withValues(alpha: 0.45),
+              ? context.accentPrimary.withValues(alpha: 0.45)
+              : context.cardBorder,
         ),
       ),
       child: Column(
@@ -59,7 +60,7 @@ class FamilyVotingCandidateCard extends StatelessWidget {
                             overflow: TextOverflow.ellipsis,
                             style: AppTextStyles.semiBold16.copyWith(
                               fontSize: 15.sp,
-                              color: AppColors.onSurface,
+                              color: context.textPrimary,
                               fontWeight: FontWeight.w700,
                             ),
                           ),
@@ -72,15 +73,14 @@ class FamilyVotingCandidateCard extends StatelessWidget {
                               vertical: 2.h,
                             ),
                             decoration: BoxDecoration(
-                              color: AppColors.tertiaryFixed
-                                  .withValues(alpha: 0.72),
+                              color: context.oliveBadgeBg,
                               borderRadius: BorderRadius.circular(100.r),
                             ),
                             child: Text(
                               LocaleKeys.familyLeaderBadge.tr(),
                               style: AppTextStyles.semiBold12.copyWith(
                                 fontSize: 10.sp,
-                                color: AppColors.onTertiaryFixedVariant,
+                                color: context.oliveBadgeText,
                                 fontWeight: FontWeight.w700,
                               ),
                             ),
@@ -94,7 +94,7 @@ class FamilyVotingCandidateCard extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: AppTextStyles.regular12.copyWith(
-                        color: AppColors.onSurfaceVariant,
+                        color: context.textSecondary,
                       ),
                     ),
                   ],
@@ -111,8 +111,8 @@ class FamilyVotingCandidateCard extends StatelessWidget {
                   ),
                   decoration: BoxDecoration(
                     color: isVotingDone
-                        ? AppColors.surface
-                        : AppColors.surfaceContainerLow,
+                        ? context.scaffoldBg
+                        : context.softSurface,
                     borderRadius: BorderRadius.circular(12.r),
                   ),
                   child: Text(
@@ -124,7 +124,7 @@ class FamilyVotingCandidateCard extends StatelessWidget {
                     style: AppTextStyles.semiBold12.copyWith(
                       color: isVotingDone
                           ? AppColors.outline
-                          : AppColors.primary,
+                          : context.accentPrimary,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
@@ -141,9 +141,11 @@ class FamilyVotingCandidateCard extends StatelessWidget {
                   child: LinearProgressIndicator(
                     value: (sharePercent / 100).clamp(0.0, 1.0),
                     minHeight: 5.h,
-                    backgroundColor: AppColors.surfaceContainer,
+                    backgroundColor: context.containerSurface,
                     valueColor: AlwaysStoppedAnimation<Color>(
-                      isLeader ? AppColors.primary : AppColors.outlineVariant,
+                      isLeader
+                          ? context.accentPrimary
+                          : AppColors.outlineVariant,
                     ),
                   ),
                 ),
@@ -156,7 +158,7 @@ class FamilyVotingCandidateCard extends StatelessWidget {
                   textAlign: TextAlign.end,
                   style: AppTextStyles.semiBold12.copyWith(
                     fontSize: 11.sp,
-                    color: AppColors.onSurfaceVariant,
+                    color: context.textSecondary,
                   ),
                 ),
               ),

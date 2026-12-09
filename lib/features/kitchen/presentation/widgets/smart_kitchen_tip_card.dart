@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:tadbirrah/core/localization/locale_keys.dart';
-import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
+import 'package:tadbirrah/core/theme/styles/theme_extensions.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
 
 class SmartKitchenTipCard extends StatelessWidget {
@@ -16,10 +16,10 @@ class SmartKitchenTipCard extends StatelessWidget {
     return Container(
       padding: EdgeInsetsDirectional.all(16.r),
       decoration: BoxDecoration(
-        color: AppColors.surfaceContainerLowest,
+        color: context.cardBg,
         borderRadius: BorderRadius.circular(20.r),
         border: Border.all(
-          color: AppColors.outlineVariant.withValues(alpha: 0.45),
+          color: context.cardBorder,
         ),
       ),
       child: Row(
@@ -28,15 +28,15 @@ class SmartKitchenTipCard extends StatelessWidget {
           Container(
             width: 36.w,
             height: 36.w,
-            decoration: const BoxDecoration(
-              color: AppColors.surfaceContainerHigh,
+            decoration: BoxDecoration(
+              color: context.highSurface,
               shape: BoxShape.circle,
             ),
             child: Center(
               child: HugeIcon(
                 icon: HugeIcons.strokeRoundedSparkles,
                 size: 18.sp,
-                color: AppColors.primary,
+                color: context.accentPrimary,
               ),
             ),
           ),
@@ -50,7 +50,7 @@ class SmartKitchenTipCard extends StatelessWidget {
                     Text(
                       LocaleKeys.kitchenSmartTipTitle.tr(),
                       style: AppTextStyles.semiBold14.copyWith(
-                        color: AppColors.onSurface,
+                        color: context.textPrimary,
                       ),
                     ),
                     const AppSizedBox(width: 8),
@@ -60,14 +60,14 @@ class SmartKitchenTipCard extends StatelessWidget {
                         vertical: 2.h,
                       ),
                       decoration: BoxDecoration(
-                        color: AppColors.surfaceContainerHigh,
+                        color: context.highSurface,
                         borderRadius: BorderRadius.circular(100.r),
                       ),
                       child: Text(
                         LocaleKeys.kitchenSmartTipBadge.tr(),
                         style: AppTextStyles.semiBold12.copyWith(
                           fontSize: 10.sp,
-                          color: AppColors.primary,
+                          color: context.accentPrimary,
                         ),
                       ),
                     ),
@@ -77,7 +77,7 @@ class SmartKitchenTipCard extends StatelessWidget {
                 Text(
                   LocaleKeys.kitchenSmartTipBody.tr(),
                   style: AppTextStyles.regular12.copyWith(
-                    color: AppColors.onSurfaceVariant,
+                    color: context.textSecondary,
                   ),
                 ),
               ],

@@ -297,15 +297,7 @@ class FamilyCubit extends Cubit<FamilyState> {
     );
   }
 
-  void setLanguage(bool isArabic) {
-    if (state.isArabic == isArabic) return;
-    emit(state.copyWith(isArabic: isArabic));
-  }
-
-  void setTheme(bool isLightTheme) {
-    if (state.isLightTheme == isLightTheme) return;
-    emit(state.copyWith(isLightTheme: isLightTheme));
-  }
+  
 
   Future<void> logout() async {
     final result = await _authRepo.logout();

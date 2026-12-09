@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
+import 'package:tadbirrah/core/theme/styles/theme_extensions.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
 
 class FamilyAppSettingsCard extends StatelessWidget {
@@ -30,10 +31,10 @@ class FamilyAppSettingsCard extends StatelessWidget {
     return Container(
       padding: EdgeInsetsDirectional.all(16.r),
       decoration: BoxDecoration(
-        color: AppColors.surfaceContainerLowest,
+        color: context.cardBg,
         borderRadius: BorderRadius.circular(20.r),
         border: Border.all(
-          color: AppColors.outlineVariant.withValues(alpha: 0.45),
+          color: context.cardBorder,
         ),
       ),
       child: Column(
@@ -50,7 +51,7 @@ class FamilyAppSettingsCard extends StatelessWidget {
                       LocaleKeys.familyDailyReminder.tr(),
                       style: AppTextStyles.semiBold14.copyWith(
                         fontSize: 13.sp,
-                        color: AppColors.onSurface,
+                        color: context.textPrimary,
                       ),
                     ),
                     const AppSizedBox(height: 2),
@@ -58,7 +59,7 @@ class FamilyAppSettingsCard extends StatelessWidget {
                       LocaleKeys.familyDailyReminderTime.tr(),
                       style: AppTextStyles.regular12.copyWith(
                         fontSize: 11.sp,
-                        color: AppColors.onSurfaceVariant,
+                        color: context.textSecondary,
                       ),
                     ),
                   ],
@@ -74,7 +75,7 @@ class FamilyAppSettingsCard extends StatelessWidget {
           ),
           const AppSizedBox(height: 10),
           Divider(
-            color: AppColors.outlineVariant.withValues(alpha: 0.3),
+            color: context.subtleDivider,
             height: 1,
           ),
           const AppSizedBox(height: 12),
@@ -85,7 +86,7 @@ class FamilyAppSettingsCard extends StatelessWidget {
                 LocaleKeys.familyLanguage.tr(),
                 style: AppTextStyles.semiBold14.copyWith(
                   fontSize: 13.sp,
-                  color: AppColors.onSurface,
+                  color: context.textPrimary,
                 ),
               ),
               _MiniSegmentedPills(
@@ -98,7 +99,7 @@ class FamilyAppSettingsCard extends StatelessWidget {
           ),
           const AppSizedBox(height: 12),
           Divider(
-            color: AppColors.outlineVariant.withValues(alpha: 0.3),
+            color: context.subtleDivider,
             height: 1,
           ),
           const AppSizedBox(height: 12),
@@ -109,7 +110,7 @@ class FamilyAppSettingsCard extends StatelessWidget {
                 LocaleKeys.familyTheme.tr(),
                 style: AppTextStyles.semiBold14.copyWith(
                   fontSize: 13.sp,
-                  color: AppColors.onSurface,
+                  color: context.textPrimary,
                 ),
               ),
               _MiniSegmentedPills(
@@ -145,7 +146,7 @@ class _MiniSegmentedPills extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(3.r),
       decoration: BoxDecoration(
-        color: AppColors.surfaceContainerLow,
+        color: context.softSurface,
         borderRadius: BorderRadius.circular(12.r),
       ),
       child: Row(
@@ -191,9 +192,7 @@ class _MiniPillItem extends StatelessWidget {
           vertical: 5.h,
         ),
         decoration: BoxDecoration(
-          color: isSelected
-              ? AppColors.surfaceContainerLowest
-              : Colors.transparent,
+          color: isSelected ? context.cardBg : Colors.transparent,
           borderRadius: BorderRadius.circular(9.r),
           boxShadow: isSelected
               ? [
@@ -208,8 +207,7 @@ class _MiniPillItem extends StatelessWidget {
         child: Text(
           label,
           style: AppTextStyles.semiBold12.copyWith(
-            color:
-                isSelected ? AppColors.primary : AppColors.onSurfaceVariant,
+            color: isSelected ? context.accentPrimary : context.textSecondary,
             fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
           ),
         ),

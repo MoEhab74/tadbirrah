@@ -5,6 +5,7 @@ import 'package:hugeicons/hugeicons.dart';
 import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
+import 'package:tadbirrah/core/theme/styles/theme_extensions.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
 
 class RefreshSuggestionsCard extends StatefulWidget {
@@ -31,7 +32,7 @@ class _RefreshSuggestionsCardState extends State<RefreshSuggestionsCard> {
   Widget build(BuildContext context) {
     final _ = context.locale;
     return Material(
-      color: AppColors.surfaceContainerLow,
+      color: context.cardBg,
       borderRadius: BorderRadius.circular(20.r),
       child: InkWell(
         onTap: _handleTap,
@@ -46,7 +47,7 @@ class _RefreshSuggestionsCardState extends State<RefreshSuggestionsCard> {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(20.r),
             border: Border.all(
-              color: AppColors.primary.withValues(alpha: 0.22),
+              color: context.accentPrimary.withValues(alpha: 0.25),
             ),
           ),
           child: Row(
@@ -58,7 +59,7 @@ class _RefreshSuggestionsCardState extends State<RefreshSuggestionsCard> {
                     Text(
                       LocaleKeys.homeDontLikeSuggestions.tr(),
                       style: AppTextStyles.semiBold14.copyWith(
-                        color: AppColors.onSurface,
+                        color: context.textPrimary,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -66,7 +67,7 @@ class _RefreshSuggestionsCardState extends State<RefreshSuggestionsCard> {
                     Text(
                       LocaleKeys.homeGetAlternatives.tr(),
                       style: AppTextStyles.regular12.copyWith(
-                        color: AppColors.onSurfaceVariant,
+                        color: context.textSecondary,
                       ),
                     ),
                   ],

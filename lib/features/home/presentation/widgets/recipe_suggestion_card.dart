@@ -5,6 +5,7 @@ import 'package:hugeicons/hugeicons.dart';
 import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
+import 'package:tadbirrah/core/theme/styles/theme_extensions.dart';
 import 'package:tadbirrah/core/widgets/app_buttom.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
 
@@ -43,10 +44,10 @@ class RecipeSuggestionCard extends StatelessWidget {
       onTap: onViewRecipeTap,
       child: Container(
         decoration: BoxDecoration(
-          color: AppColors.surfaceContainerLowest,
+          color: context.cardBg,
           borderRadius: BorderRadius.circular(22.r),
           border: Border.all(
-            color: AppColors.outlineVariant.withValues(alpha: 0.45),
+            color: context.cardBorder,
           ),
         ),
         clipBehavior: Clip.hardEdge,
@@ -177,7 +178,7 @@ class RecipeSuggestionCard extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: AppTextStyles.semiBold16.copyWith(
-                      color: AppColors.onSurface,
+                      color: context.textPrimary,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
@@ -192,7 +193,7 @@ class RecipeSuggestionCard extends StatelessWidget {
                           },
                         ),
                         style: AppTextStyles.regular12.copyWith(
-                          color: AppColors.onSurfaceVariant,
+                          color: context.textSecondary,
                         ),
                       ),
                       Text(
@@ -212,8 +213,10 @@ class RecipeSuggestionCard extends StatelessWidget {
                           overflow: TextOverflow.ellipsis,
                           style: AppTextStyles.semiBold12.copyWith(
                             color: isReadyFromPantry
-                                ? AppColors.tertiary
-                                : AppColors.primary,
+                                ? (context.isDarkMode
+                                    ? AppColors.tertiaryFixedDim
+                                    : AppColors.tertiary)
+                                : context.accentPrimary,
                           ),
                         ),
                       ),

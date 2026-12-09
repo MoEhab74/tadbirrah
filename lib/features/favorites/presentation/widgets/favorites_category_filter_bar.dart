@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
+import 'package:tadbirrah/core/theme/styles/theme_extensions.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
 
 class FavoritesCategoryFilterBar extends StatelessWidget {
@@ -41,14 +42,10 @@ class FavoritesCategoryFilterBar extends StatelessWidget {
                 vertical: 6.h,
               ),
               decoration: BoxDecoration(
-                color: isSelected
-                    ? AppColors.primary
-                    : AppColors.surfaceContainerLowest,
+                color: isSelected ? AppColors.primary : context.cardBg,
                 borderRadius: BorderRadius.circular(100.r),
                 border: Border.all(
-                  color: isSelected
-                      ? AppColors.primary
-                      : AppColors.outlineVariant.withValues(alpha: 0.6),
+                  color: isSelected ? AppColors.primary : context.cardBorder,
                 ),
               ),
               child: Row(
@@ -59,7 +56,7 @@ class FavoritesCategoryFilterBar extends StatelessWidget {
                     style: AppTextStyles.semiBold12.copyWith(
                       color: isSelected
                           ? AppColors.onPrimary
-                          : AppColors.onSurfaceVariant,
+                          : context.textSecondary,
                     ),
                   ),
                   const AppSizedBox(width: 6),
@@ -68,7 +65,7 @@ class FavoritesCategoryFilterBar extends StatelessWidget {
                     style: AppTextStyles.semiBold12.copyWith(
                       color: isSelected
                           ? AppColors.onPrimary
-                          : AppColors.onSurfaceVariant,
+                          : context.textSecondary,
                     ),
                   ),
                 ],

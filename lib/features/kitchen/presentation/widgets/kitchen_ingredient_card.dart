@@ -5,6 +5,7 @@ import 'package:hugeicons/hugeicons.dart';
 import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
+import 'package:tadbirrah/core/theme/styles/theme_extensions.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
 
 class KitchenIngredientCard extends StatelessWidget {
@@ -35,10 +36,10 @@ class KitchenIngredientCard extends StatelessWidget {
     return Container(
       padding: EdgeInsetsDirectional.symmetric(horizontal: 12.w, vertical: 12.h),
       decoration: BoxDecoration(
-        color: AppColors.surfaceContainerLowest,
+        color: context.cardBg,
         borderRadius: BorderRadius.circular(18.r),
         border: Border.all(
-          color: AppColors.outlineVariant.withValues(alpha: 0.45),
+          color: context.cardBorder,
         ),
       ),
       child: Row(
@@ -47,14 +48,14 @@ class KitchenIngredientCard extends StatelessWidget {
             width: 50.w,
             height: 50.w,
             decoration: BoxDecoration(
-              color: AppColors.surfaceContainerHigh,
+              color: context.highSurface,
               borderRadius: BorderRadius.circular(14.r),
             ),
             alignment: Alignment.center,
             child: HugeIcon(
               icon: icon,
               size: 22.sp,
-              color: AppColors.primary,
+              color: context.accentPrimary,
             ),
           ),
           const AppSizedBox(width: 10),
@@ -67,7 +68,7 @@ class KitchenIngredientCard extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppTextStyles.semiBold14.copyWith(
-                    color: AppColors.onSurface,
+                    color: context.textPrimary,
                   ),
                 ),
                 const AppSizedBox(height: 6),
@@ -79,14 +80,14 @@ class KitchenIngredientCard extends StatelessWidget {
                         vertical: 2.h,
                       ),
                       decoration: BoxDecoration(
-                        color: AppColors.surfaceContainerLow,
+                        color: context.softSurface,
                         borderRadius: BorderRadius.circular(8.r),
                       ),
                       child: Text(
                         LocaleKeys.translateStorageLocation(storageLocation),
                         style: AppTextStyles.semiBold12.copyWith(
                           fontSize: 10.sp,
-                          color: AppColors.secondary,
+                          color: context.accentSecondary,
                         ),
                       ),
                     ),
@@ -97,7 +98,7 @@ class KitchenIngredientCard extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: AppTextStyles.regular12.copyWith(
-                          color: AppColors.onSurfaceVariant,
+                          color: context.textSecondary,
                         ),
                       ),
                     ),
@@ -113,10 +114,10 @@ class KitchenIngredientCard extends StatelessWidget {
               vertical: 2.h,
             ),
             decoration: BoxDecoration(
-              color: AppColors.surface,
+              color: context.softSurface,
               borderRadius: BorderRadius.circular(12.r),
               border: Border.all(
-                color: AppColors.outlineVariant.withValues(alpha: 0.55),
+                color: context.cardBorder,
               ),
             ),
             child: Row(
@@ -134,7 +135,7 @@ class KitchenIngredientCard extends StatelessWidget {
                         child: Icon(
                           Icons.add_rounded,
                           size: 18.sp,
-                          color: AppColors.primary,
+                          color: context.accentPrimary,
                         ),
                       ),
                     ),
@@ -145,7 +146,7 @@ class KitchenIngredientCard extends StatelessWidget {
                   child: Text(
                     quantityText,
                     style: AppTextStyles.semiBold12.copyWith(
-                      color: AppColors.onSurface,
+                      color: context.textPrimary,
                     ),
                   ),
                 ),
@@ -161,7 +162,7 @@ class KitchenIngredientCard extends StatelessWidget {
                         child: Icon(
                           Icons.remove_rounded,
                           size: 18.sp,
-                          color: AppColors.onSurfaceVariant,
+                          color: context.textSecondary,
                         ),
                       ),
                     ),
@@ -172,7 +173,7 @@ class KitchenIngredientCard extends StatelessWidget {
           ),
           const AppSizedBox(width: 8),
           Material(
-            color: AppColors.surfaceContainerLow,
+            color: context.softSurface,
             borderRadius: BorderRadius.circular(10.r),
             child: InkWell(
               onTap: onDelete,

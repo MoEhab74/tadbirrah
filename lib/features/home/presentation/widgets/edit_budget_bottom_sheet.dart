@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
+import 'package:tadbirrah/core/theme/styles/theme_extensions.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
 
 class EditBudgetBottomSheet extends StatelessWidget {
@@ -40,7 +41,7 @@ class EditBudgetBottomSheet extends StatelessWidget {
     return Container(
       padding: EdgeInsetsDirectional.fromSTEB(20.w, 12.h, 20.w, 28.h),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: context.scaffoldBg,
         borderRadius: BorderRadius.vertical(top: Radius.circular(28.r)),
       ),
       child: Column(
@@ -61,14 +62,14 @@ class EditBudgetBottomSheet extends StatelessWidget {
           Text(
             LocaleKeys.homeEditBudgetTitle.tr(),
             style: AppTextStyles.semiBold20.copyWith(
-              color: AppColors.onSurface,
+              color: context.textPrimary,
             ),
           ),
           const AppSizedBox(height: 4),
           Text(
             LocaleKeys.homeEditBudgetSubtitle.tr(),
             style: AppTextStyles.regular12.copyWith(
-              color: AppColors.onSurfaceVariant,
+              color: context.textSecondary,
             ),
           ),
           const AppSizedBox(height: 16),
@@ -88,14 +89,11 @@ class EditBudgetBottomSheet extends StatelessWidget {
                     vertical: 10.h,
                   ),
                   decoration: BoxDecoration(
-                    color: isSelected
-                        ? AppColors.primary
-                        : AppColors.surfaceContainerLowest,
+                    color: isSelected ? AppColors.primary : context.cardBg,
                     borderRadius: BorderRadius.circular(100.r),
                     border: Border.all(
-                      color: isSelected
-                          ? AppColors.primary
-                          : AppColors.outlineVariant.withValues(alpha: 0.6),
+                      color:
+                          isSelected ? AppColors.primary : context.cardBorder,
                     ),
                   ),
                   child: Text(
@@ -105,7 +103,7 @@ class EditBudgetBottomSheet extends StatelessWidget {
                     style: AppTextStyles.semiBold14.copyWith(
                       color: isSelected
                           ? AppColors.onPrimary
-                          : AppColors.onSurface,
+                          : context.textPrimary,
                     ),
                   ),
                 ),

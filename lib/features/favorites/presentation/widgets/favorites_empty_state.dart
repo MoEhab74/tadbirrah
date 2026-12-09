@@ -5,6 +5,7 @@ import 'package:hugeicons/hugeicons.dart';
 import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
+import 'package:tadbirrah/core/theme/styles/theme_extensions.dart';
 import 'package:tadbirrah/core/widgets/app_buttom.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
 
@@ -36,18 +37,18 @@ class FavoritesEmptyState extends StatelessWidget {
                   height: 172.w,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: AppColors.surfaceContainerLow,
+                    color: context.softSurface,
                     border: Border.all(
-                      color: AppColors.outlineVariant.withValues(alpha: 0.35),
+                      color: context.cardBorder,
                     ),
                   ),
                 ),
                 Container(
                   width: 124.w,
                   height: 124.w,
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: AppColors.surfaceContainerHigh,
+                    color: context.highSurface,
                   ),
                 ),
                 Transform.rotate(
@@ -56,10 +57,10 @@ class FavoritesEmptyState extends StatelessWidget {
                     width: 126.w,
                     padding: EdgeInsets.all(6.r),
                     decoration: BoxDecoration(
-                      color: AppColors.surfaceContainerLowest,
+                      color: context.cardBg,
                       borderRadius: BorderRadius.circular(18.r),
                       border: Border.all(
-                        color: AppColors.outlineVariant.withValues(alpha: 0.5),
+                        color: context.cardBorder,
                       ),
                       boxShadow: [
                         BoxShadow(
@@ -145,7 +146,7 @@ class FavoritesEmptyState extends StatelessWidget {
             LocaleKeys.favoritesEmptyTitle.tr(),
             textAlign: TextAlign.center,
             style: AppTextStyles.semiBold20.copyWith(
-              color: AppColors.onSurface,
+              color: context.textPrimary,
               fontWeight: FontWeight.w700,
             ),
           ),
@@ -154,7 +155,7 @@ class FavoritesEmptyState extends StatelessWidget {
             LocaleKeys.favoritesEmptySubtitle.tr(),
             textAlign: TextAlign.center,
             style: AppTextStyles.regular14.copyWith(
-              color: AppColors.onSurfaceVariant,
+              color: context.textSecondary,
               height: 1.5,
             ),
           ),

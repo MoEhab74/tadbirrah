@@ -5,6 +5,7 @@ import 'package:hugeicons/hugeicons.dart';
 import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
+import 'package:tadbirrah/core/theme/styles/theme_extensions.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
 
 class FamilyVotingStatusCard extends StatelessWidget {
@@ -30,10 +31,10 @@ class FamilyVotingStatusCard extends StatelessWidget {
     return Container(
       padding: EdgeInsetsDirectional.symmetric(horizontal: 14.w, vertical: 14.h),
       decoration: BoxDecoration(
-        color: AppColors.surfaceContainerLowest,
+        color: context.cardBg,
         borderRadius: BorderRadius.circular(20.r),
         border: Border.all(
-          color: AppColors.outlineVariant.withValues(alpha: 0.45),
+          color: context.cardBorder,
         ),
       ),
       child: Row(
@@ -42,14 +43,14 @@ class FamilyVotingStatusCard extends StatelessWidget {
             width: 40.w,
             height: 40.w,
             decoration: BoxDecoration(
-              color: AppColors.surfaceContainerHigh,
+              color: context.highSurface,
               borderRadius: BorderRadius.circular(12.r),
             ),
             child: Center(
               child: HugeIcon(
                 icon: HugeIcons.strokeRoundedUserGroup03,
                 size: 20.sp,
-                color: AppColors.primary,
+                color: context.accentPrimary,
               ),
             ),
           ),
@@ -65,7 +66,7 @@ class FamilyVotingStatusCard extends StatelessWidget {
                           namedArgs: {'turn': '${clampedVoted + 1}'},
                         ),
                   style: AppTextStyles.semiBold14.copyWith(
-                    color: AppColors.onSurface,
+                    color: context.textPrimary,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -77,7 +78,7 @@ class FamilyVotingStatusCard extends StatelessWidget {
                         )
                       : LocaleKeys.familyVotingPassPhone.tr(),
                   style: AppTextStyles.regular12.copyWith(
-                    color: AppColors.onSurfaceVariant,
+                    color: context.textSecondary,
                     height: 1.4,
                   ),
                 ),
@@ -96,9 +97,11 @@ class FamilyVotingStatusCard extends StatelessWidget {
                   value: progress.clamp(0.0, 1.0),
                   strokeWidth: 4.5.w,
                   strokeCap: StrokeCap.round,
-                  backgroundColor: AppColors.surfaceContainerHigh,
-                  valueColor: const AlwaysStoppedAnimation<Color>(
-                    AppColors.tertiary,
+                  backgroundColor: context.highSurface,
+                  valueColor: AlwaysStoppedAnimation<Color>(
+                    context.isDarkMode
+                        ? AppColors.tertiaryFixedDim
+                        : AppColors.tertiary,
                   ),
                 ),
                 Column(
@@ -107,7 +110,9 @@ class FamilyVotingStatusCard extends StatelessWidget {
                     Text(
                       '$clampedVoted/$totalVoters',
                       style: AppTextStyles.semiBold12.copyWith(
-                        color: AppColors.tertiary,
+                        color: context.isDarkMode
+                            ? AppColors.tertiaryFixedDim
+                            : AppColors.tertiary,
                         fontWeight: FontWeight.w700,
                         height: 1.1,
                       ),
@@ -116,7 +121,7 @@ class FamilyVotingStatusCard extends StatelessWidget {
                       LocaleKeys.familyVotedLabel.tr(),
                       style: AppTextStyles.regular12.copyWith(
                         fontSize: 10.sp,
-                        color: AppColors.onSurfaceVariant,
+                        color: context.textSecondary,
                         height: 1.1,
                       ),
                     ),

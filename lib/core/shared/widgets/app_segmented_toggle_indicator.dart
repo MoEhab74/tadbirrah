@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
+import 'package:tadbirrah/core/theme/styles/theme_extensions.dart';
 
 class AppSegmentedToggleIndicator extends StatelessWidget {
   const AppSegmentedToggleIndicator({
@@ -29,7 +30,7 @@ class AppSegmentedToggleIndicator extends StatelessWidget {
         heightFactor: 1.0,
         child: Container(
           decoration: BoxDecoration(
-            color: color ?? AppColors.surfaceContainerLowest,
+            color: color ?? context.cardBg,
             borderRadius: BorderRadius.circular((borderRadius ?? 12).r),
             boxShadow: [
               BoxShadow(

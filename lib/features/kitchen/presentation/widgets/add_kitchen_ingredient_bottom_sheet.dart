@@ -9,6 +9,7 @@ import 'package:tadbirrah/core/functions/normalize_arabic.dart';
 import 'package:tadbirrah/core/shared/household/data/models/ingredient_model.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
+import 'package:tadbirrah/core/theme/styles/theme_extensions.dart';
 import 'package:tadbirrah/core/widgets/app_buttom.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
 import 'package:tadbirrah/core/widgets/app_text_field_widget.dart';
@@ -139,7 +140,7 @@ class _AddKitchenIngredientBottomSheetState
 
           return Container(
             decoration: BoxDecoration(
-              color: AppColors.surface,
+              color: context.scaffoldBg,
               borderRadius: BorderRadius.vertical(top: Radius.circular(28.r)),
             ),
             child: SingleChildScrollView(
@@ -164,14 +165,14 @@ class _AddKitchenIngredientBottomSheetState
                       HugeIcon(
                         icon: HugeIcons.strokeRoundedShoppingBasket01,
                         size: 22.sp,
-                        color: AppColors.primary,
+                        color: context.accentPrimary,
                       ),
                       const AppSizedBox(width: 8),
                       Expanded(
                         child: Text(
                           'إضافة مكون لمطبخي',
                           style: AppTextStyles.semiBold20.copyWith(
-                            color: AppColors.onSurface,
+                            color: context.textPrimary,
                           ),
                         ),
                       ),
@@ -180,7 +181,7 @@ class _AddKitchenIngredientBottomSheetState
                         icon: HugeIcon(
                           icon: HugeIcons.strokeRoundedCancel01,
                           size: 20.sp,
-                          color: AppColors.onSurfaceVariant,
+                          color: context.textSecondary,
                         ),
                       ),
                     ],
@@ -204,7 +205,7 @@ class _AddKitchenIngredientBottomSheetState
                         ? 'مكونات شائعة في المطبخ المصري'
                         : 'نتائج البحث',
                     style: AppTextStyles.semiBold12.copyWith(
-                      color: AppColors.onSurfaceVariant,
+                      color: context.textSecondary,
                     ),
                   ),
                   const AppSizedBox(height: 10),
@@ -223,13 +224,12 @@ class _AddKitchenIngredientBottomSheetState
                           decoration: BoxDecoration(
                             color: isSelected
                                 ? AppColors.primary
-                                : AppColors.surfaceContainerLowest,
+                                : context.cardBg,
                             borderRadius: BorderRadius.circular(100.r),
                             border: Border.all(
                               color: isSelected
                                   ? AppColors.primary
-                                  : AppColors.outlineVariant
-                                      .withValues(alpha: 0.6),
+                                  : context.cardBorder,
                             ),
                           ),
                           child: Text(
@@ -237,7 +237,7 @@ class _AddKitchenIngredientBottomSheetState
                             style: AppTextStyles.semiBold12.copyWith(
                               color: isSelected
                                   ? AppColors.onPrimary
-                                  : AppColors.onSurfaceVariant,
+                                  : context.textSecondary,
                             ),
                           ),
                         ),
@@ -249,14 +249,14 @@ class _AddKitchenIngredientBottomSheetState
                   // Quantity & Unit Card
                   Container(
                     padding: EdgeInsetsDirectional.all(16.r),
-                    decoration: _cardDecoration(),
+                    decoration: _cardDecoration(context),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         Text(
                           'الكمية والوحدة',
                           style: AppTextStyles.semiBold14.copyWith(
-                            color: AppColors.onSurface,
+                            color: context.textPrimary,
                           ),
                         ),
                         const AppSizedBox(height: 14),
@@ -272,7 +272,7 @@ class _AddKitchenIngredientBottomSheetState
                             Text(
                               '$_quantity $_selectedUnit',
                               style: AppTextStyles.semiBold24.copyWith(
-                                color: AppColors.onSurface,
+                                color: context.textPrimary,
                               ),
                             ),
                             _QuantityButton(
@@ -302,14 +302,14 @@ class _AddKitchenIngredientBottomSheetState
                   // Storage Location & Expiry Card
                   Container(
                     padding: EdgeInsetsDirectional.all(16.r),
-                    decoration: _cardDecoration(),
+                    decoration: _cardDecoration(context),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         Text(
                           'مكان التخزين في البيت',
                           style: AppTextStyles.semiBold14.copyWith(
-                            color: AppColors.onSurface,
+                            color: context.textPrimary,
                           ),
                         ),
                         const AppSizedBox(height: 12),
@@ -328,7 +328,7 @@ class _AddKitchenIngredientBottomSheetState
                               vertical: 11.h,
                             ),
                             decoration: BoxDecoration(
-                              color: AppColors.surfaceContainerLow,
+                              color: context.softSurface,
                               borderRadius: BorderRadius.circular(14.r),
                             ),
                             child: Row(
@@ -337,7 +337,7 @@ class _AddKitchenIngredientBottomSheetState
                                 Text(
                                   'تاريخ الصلاحية (اختياري)',
                                   style: AppTextStyles.regular12.copyWith(
-                                    color: AppColors.onSurfaceVariant,
+                                    color: context.textSecondary,
                                   ),
                                 ),
                                 Row(
@@ -348,14 +348,14 @@ class _AddKitchenIngredientBottomSheetState
                                           ? '${_expiryDate!.day}/${_expiryDate!.month}/${_expiryDate!.year}'
                                           : 'اختاري التاريخ',
                                       style: AppTextStyles.semiBold12.copyWith(
-                                        color: AppColors.primary,
+                                        color: context.accentPrimary,
                                       ),
                                     ),
                                     const AppSizedBox(width: 6),
                                     HugeIcon(
                                       icon: HugeIcons.strokeRoundedCalendarPlus01,
                                       size: 16.sp,
-                                      color: AppColors.primary,
+                                      color: context.accentPrimary,
                                     ),
                                   ],
                                 ),
@@ -417,12 +417,12 @@ class _AddKitchenIngredientBottomSheetState
     );
   }
 
-  BoxDecoration _cardDecoration() {
+  BoxDecoration _cardDecoration(BuildContext context) {
     return BoxDecoration(
-      color: AppColors.surfaceContainerLowest,
+      color: context.cardBg,
       borderRadius: BorderRadius.circular(20.r),
       border: Border.all(
-        color: AppColors.outlineVariant.withValues(alpha: 0.45),
+        color: context.cardBorder,
       ),
     );
   }
@@ -454,14 +454,10 @@ class _SelectableChipsWrap extends StatelessWidget {
               vertical: 8.h,
             ),
             decoration: BoxDecoration(
-              color: isSelected
-                  ? AppColors.primary
-                  : AppColors.surfaceContainerLowest,
+              color: isSelected ? AppColors.primary : context.softSurface,
               borderRadius: BorderRadius.circular(100.r),
               border: Border.all(
-                color: isSelected
-                    ? AppColors.primary
-                    : AppColors.outlineVariant.withValues(alpha: 0.6),
+                color: isSelected ? AppColors.primary : context.cardBorder,
               ),
             ),
             child: Text(
@@ -469,7 +465,7 @@ class _SelectableChipsWrap extends StatelessWidget {
               style: AppTextStyles.semiBold12.copyWith(
                 color: isSelected
                     ? AppColors.onPrimary
-                    : AppColors.onSurfaceVariant,
+                    : context.textSecondary,
               ),
             ),
           ),
@@ -498,12 +494,12 @@ class _QuantityButton extends StatelessWidget {
         width: 44.w,
         height: 44.w,
         decoration: BoxDecoration(
-          color: isPrimary ? AppColors.primary : AppColors.surfaceContainerLow,
+          color: isPrimary ? AppColors.primary : context.softSurface,
           borderRadius: BorderRadius.circular(14.r),
         ),
         child: Icon(
           icon,
-          color: isPrimary ? AppColors.onPrimary : AppColors.primary,
+          color: isPrimary ? AppColors.onPrimary : context.accentPrimary,
           size: 22.sp,
         ),
       ),

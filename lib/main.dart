@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -10,6 +11,7 @@ import 'package:tadbirrah/core/services/household_setup_service.dart';
 import 'package:tadbirrah/core/services/logged_in_service.dart';
 import 'package:tadbirrah/core/services/onboarding_service.dart';
 import 'package:tadbirrah/core/services/sync_service.dart';
+import 'package:tadbirrah/core/theme/theme_cubit.dart';
 import 'core/cache/cache_helper.dart';
 import 'core/routing/app_router.dart';
 import 'core/services/get_it_service.dart';
@@ -63,16 +65,23 @@ class TadbirrahApp extends StatelessWidget {
       minTextAdapt: true,
       splitScreenMode: true,
       builder: (ctx, child) {
-        return MaterialApp.router(
-          localizationsDelegates: context.localizationDelegates,
-          supportedLocales: context.supportedLocales,
-          locale: context.locale,
-          title: AppStrings.appName,
-          debugShowCheckedModeBanner: false,
-          theme: AppThemes.light,
-          darkTheme: AppThemes.dark,
-          themeMode: ThemeMode.system,
-          routerConfig: AppRouter.router,
+        return BlocProvider(
+          create: (context) => getIt<ThemeCubit>(),
+          child: BlocBuilder<ThemeCubit, ThemeMode>(
+            builder: (context, state) {
+              return MaterialApp.router(
+                localizationsDelegates: context.localizationDelegates,
+                supportedLocales: context.supportedLocales,
+                locale: context.locale,
+                title: AppStrings.appName,
+                debugShowCheckedModeBanner: false,
+                theme: AppThemes.light,
+                darkTheme: AppThemes.dark,
+                themeMode: state,
+                routerConfig: AppRouter.router,
+              );
+            },
+          ),
         );
       },
     );

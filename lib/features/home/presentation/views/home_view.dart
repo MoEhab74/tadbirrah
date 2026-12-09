@@ -8,6 +8,7 @@ import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/routing/app_routes.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
+import 'package:tadbirrah/core/theme/styles/theme_extensions.dart';
 import 'package:tadbirrah/core/widgets/app_offline_widget.dart';
 import 'package:tadbirrah/core/widgets/app_shimmer.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
@@ -103,7 +104,7 @@ class HomeView extends StatelessWidget {
                                 Text(
                                   LocaleKeys.homeTodaySuggestions.tr(),
                                   style: AppTextStyles.semiBold20.copyWith(
-                                    color: AppColors.onSurface,
+                                    color: context.textPrimary,
                                   ),
                                 ),
                                 Container(
@@ -112,8 +113,7 @@ class HomeView extends StatelessWidget {
                                     vertical: 5.h,
                                   ),
                                   decoration: BoxDecoration(
-                                    color: AppColors.tertiaryFixed
-                                        .withValues(alpha: 0.7),
+                                    color: context.oliveBadgeBg,
                                     borderRadius: BorderRadius.circular(100.r),
                                   ),
                                   child: Text(
@@ -124,7 +124,7 @@ class HomeView extends StatelessWidget {
                                       },
                                     ),
                                     style: AppTextStyles.semiBold12.copyWith(
-                                      color: AppColors.onTertiaryFixedVariant,
+                                      color: context.oliveBadgeText,
                                     ),
                                   ),
                                 ),
@@ -154,7 +154,7 @@ class HomeView extends StatelessWidget {
                             LocaleKeys.homeNoSuggestions.tr(),
                             textAlign: TextAlign.center,
                             style: AppTextStyles.semiBold14.copyWith(
-                              color: AppColors.onSurfaceVariant,
+                              color: context.textSecondary,
                             ),
                           ),
                         )

@@ -8,6 +8,7 @@ import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/shared/household/cubit/household_cubit.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
+import 'package:tadbirrah/core/theme/styles/theme_extensions.dart';
 import 'package:tadbirrah/core/widgets/app_shimmer.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
 import 'package:tadbirrah/core/widgets/app_text_field_widget.dart';
@@ -105,13 +106,13 @@ class KitchenView extends StatelessWidget {
                         Text(
                           LocaleKeys.kitchenRegisteredIngredients.tr(),
                           style: AppTextStyles.semiBold14.copyWith(
-                            color: AppColors.onSurface,
+                            color: context.textPrimary,
                           ),
                         ),
                         Text(
                           LocaleKeys.kitchenSortedByLocation.tr(),
                           style: AppTextStyles.semiBold12.copyWith(
-                            color: AppColors.primary,
+                            color: context.accentPrimary,
                           ),
                         ),
                       ],
@@ -135,7 +136,7 @@ class KitchenView extends StatelessWidget {
                               LocaleKeys.kitchenEmptyMessage.tr(),
                               textAlign: TextAlign.center,
                               style: AppTextStyles.semiBold14.copyWith(
-                                color: AppColors.onSurfaceVariant,
+                                color: context.textSecondary,
                               ),
                             ),
                           ],

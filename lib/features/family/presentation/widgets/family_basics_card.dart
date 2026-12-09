@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
+import 'package:tadbirrah/core/theme/styles/theme_extensions.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
 
 class FamilyBasicsCard extends StatelessWidget {
@@ -28,10 +29,10 @@ class FamilyBasicsCard extends StatelessWidget {
     return Container(
       padding: EdgeInsetsDirectional.all(16.r),
       decoration: BoxDecoration(
-        color: AppColors.surfaceContainerLowest,
+        color: context.cardBg,
         borderRadius: BorderRadius.circular(20.r),
         border: Border.all(
-          color: AppColors.outlineVariant.withValues(alpha: 0.45),
+          color: context.cardBorder,
         ),
       ),
       child: Column(
@@ -43,14 +44,14 @@ class FamilyBasicsCard extends StatelessWidget {
               Text(
                 LocaleKeys.familyBasicsTitle.tr(),
                 style: AppTextStyles.semiBold14.copyWith(
-                  color: AppColors.onSurface,
+                  color: context.textPrimary,
                   fontWeight: FontWeight.w700,
                 ),
               ),
               Text(
                 LocaleKeys.familyQuickEdit.tr(),
                 style: AppTextStyles.semiBold12.copyWith(
-                  color: AppColors.primary,
+                  color: context.accentPrimary,
                 ),
               ),
             ],
@@ -67,7 +68,7 @@ class FamilyBasicsCard extends StatelessWidget {
                       LocaleKeys.familySize.tr(),
                       style: AppTextStyles.semiBold14.copyWith(
                         fontSize: 13.sp,
-                        color: AppColors.onSurface,
+                        color: context.textPrimary,
                       ),
                     ),
                     const AppSizedBox(height: 2),
@@ -75,7 +76,7 @@ class FamilyBasicsCard extends StatelessWidget {
                       LocaleKeys.familySizeHint.tr(),
                       style: AppTextStyles.regular12.copyWith(
                         fontSize: 11.sp,
-                        color: AppColors.onSurfaceVariant,
+                        color: context.textSecondary,
                       ),
                     ),
                   ],
@@ -87,10 +88,10 @@ class FamilyBasicsCard extends StatelessWidget {
                   vertical: 4.h,
                 ),
                 decoration: BoxDecoration(
-                  color: AppColors.surface,
+                  color: context.softSurface,
                   borderRadius: BorderRadius.circular(12.r),
                   border: Border.all(
-                    color: AppColors.outlineVariant.withValues(alpha: 0.5),
+                    color: context.cardBorder,
                   ),
                 ),
                 child: Row(
@@ -113,7 +114,7 @@ class FamilyBasicsCard extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         style: AppTextStyles.semiBold14.copyWith(
                           fontSize: 13.sp,
-                          color: AppColors.onSurface,
+                          color: context.textPrimary,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
@@ -131,7 +132,7 @@ class FamilyBasicsCard extends StatelessWidget {
           ),
           const AppSizedBox(height: 14),
           Divider(
-            color: AppColors.outlineVariant.withValues(alpha: 0.3),
+            color: context.subtleDivider,
             height: 1,
           ),
           const AppSizedBox(height: 14),
@@ -142,7 +143,7 @@ class FamilyBasicsCard extends StatelessWidget {
                 LocaleKeys.familyDailyBudget.tr(),
                 style: AppTextStyles.semiBold14.copyWith(
                   fontSize: 13.sp,
-                  color: AppColors.onSurface,
+                  color: context.textPrimary,
                 ),
               ),
               Text(
@@ -150,7 +151,7 @@ class FamilyBasicsCard extends StatelessWidget {
                   namedArgs: {'amount': '$dailyBudget'},
                 ),
                 style: AppTextStyles.semiBold14.copyWith(
-                  color: AppColors.primary,
+                  color: context.accentPrimary,
                   fontWeight: FontWeight.w700,
                 ),
               ),
@@ -175,13 +176,12 @@ class FamilyBasicsCard extends StatelessWidget {
                       decoration: BoxDecoration(
                         color: isSelected
                             ? AppColors.primary
-                            : AppColors.surface,
+                            : context.softSurface,
                         borderRadius: BorderRadius.circular(12.r),
                         border: isSelected
                             ? null
                             : Border.all(
-                                color: AppColors.outlineVariant
-                                    .withValues(alpha: 0.5),
+                                color: context.cardBorder,
                               ),
                       ),
                       child: Text(
@@ -190,7 +190,7 @@ class FamilyBasicsCard extends StatelessWidget {
                         style: AppTextStyles.semiBold12.copyWith(
                           color: isSelected
                               ? AppColors.onPrimary
-                              : AppColors.onSurfaceVariant,
+                              : context.textSecondary,
                           fontWeight:
                               isSelected ? FontWeight.w700 : FontWeight.w600,
                         ),
@@ -227,21 +227,19 @@ class _StepperButton extends StatelessWidget {
         width: 28.w,
         height: 28.w,
         decoration: BoxDecoration(
-          color: isPrimary
-              ? AppColors.primary
-              : AppColors.surfaceContainerLowest,
+          color: isPrimary ? AppColors.primary : context.cardBg,
           borderRadius: BorderRadius.circular(8.r),
           border: isPrimary
               ? null
               : Border.all(
-                  color: AppColors.outlineVariant.withValues(alpha: 0.6),
+                  color: context.cardBorder,
                 ),
         ),
         child: Center(
           child: Text(
             label,
             style: AppTextStyles.semiBold14.copyWith(
-              color: isPrimary ? AppColors.onPrimary : AppColors.onSurface,
+              color: isPrimary ? AppColors.onPrimary : context.textPrimary,
               fontWeight: FontWeight.w700,
               height: 1.0,
             ),

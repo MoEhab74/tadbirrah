@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:tadbirrah/core/shared/widgets/app_segmented_toggle_indicator.dart';
 import 'package:tadbirrah/core/shared/widgets/app_segmented_toggle_item.dart';
-import 'package:tadbirrah/core/theme/styles/app_colors.dart';
+import 'package:tadbirrah/core/theme/styles/theme_extensions.dart';
 
 class AppSegmentedToggle extends StatelessWidget {
   const AppSegmentedToggle({
@@ -38,7 +38,7 @@ class AppSegmentedToggle extends StatelessWidget {
       height: height.h,
       padding: EdgeInsets.all(4.r),
       decoration: BoxDecoration(
-        color: backgroundColor ?? AppColors.surfaceContainer,
+        color: backgroundColor ?? context.containerSurface,
         borderRadius: BorderRadius.circular(borderRadius.r),
         border: borderColor != null ? Border.all(color: borderColor!) : null,
       ),

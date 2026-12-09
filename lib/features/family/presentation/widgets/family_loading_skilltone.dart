@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:tadbirrah/core/theme/styles/app_colors.dart';
+import 'package:tadbirrah/core/theme/styles/theme_extensions.dart';
 import 'package:tadbirrah/core/widgets/app_shimmer.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
 
@@ -15,7 +15,7 @@ class FamilyLoadingSkeleton extends StatelessWidget {
           Container(
             height: 86.h,
             decoration: BoxDecoration(
-              color: AppColors.surfaceContainerLowest,
+              color: context.cardBg,
               borderRadius: BorderRadius.circular(20.r),
             ),
           ),
@@ -23,7 +23,7 @@ class FamilyLoadingSkeleton extends StatelessWidget {
           Container(
             height: 100.h,
             decoration: BoxDecoration(
-              color: AppColors.surfaceContainerLowest,
+              color: context.cardBg,
               borderRadius: BorderRadius.circular(20.r),
             ),
           ),
@@ -31,7 +31,7 @@ class FamilyLoadingSkeleton extends StatelessWidget {
           Container(
             height: 100.h,
             decoration: BoxDecoration(
-              color: AppColors.surfaceContainerLowest,
+              color: context.cardBg,
               borderRadius: BorderRadius.circular(20.r),
             ),
           ),
