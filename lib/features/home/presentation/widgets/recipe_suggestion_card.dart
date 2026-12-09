@@ -60,19 +60,7 @@ class RecipeSuggestionCard extends StatelessWidget {
               child: Stack(
                 fit: StackFit.expand,
                 children: [
-                  imageUrl != null && imageUrl!.isNotEmpty
-                      ? Image.network(
-                          imageUrl!,
-                          fit: BoxFit.cover,
-                          errorBuilder: (_, __, ___) => Image.asset(
-                            'assets/images/meal.png',
-                            fit: BoxFit.cover,
-                          ),
-                        )
-                      : Image.asset(
-                          'assets/images/meal.png',
-                          fit: BoxFit.cover,
-                        ),
+                  _buildRecipeImage(),
 
                   // Match Percentage Badge (Top Start)
                   PositionedDirectional(
@@ -236,5 +224,21 @@ class RecipeSuggestionCard extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  Widget _buildRecipeImage() {
+    return imageUrl != null && imageUrl!.isNotEmpty
+        ? Image.network(
+            imageUrl!,
+            fit: BoxFit.cover,
+            errorBuilder: (_, __, ___) => Image.asset(
+              'assets/images/meal.png',
+              fit: BoxFit.cover,
+            ),
+          )
+        : Image.asset(
+            'assets/images/meal.png',
+            fit: BoxFit.cover,
+          );
   }
 }

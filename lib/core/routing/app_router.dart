@@ -14,7 +14,10 @@ import 'package:tadbirrah/features/household_setup/presentation/manager/cubit/ho
 import 'package:tadbirrah/features/household_setup/presentation/views/household_view.dart';
 import 'package:tadbirrah/features/kitchen/presentation/manager/cubit/kitchen_cubit.dart';
 import 'package:tadbirrah/features/kitchen/presentation/views/kitchen_view.dart';
+import 'package:tadbirrah/features/home/data/models/recipe_model.dart';
 import 'package:tadbirrah/features/onboarding/presentation/views/on_boarding_view.dart';
+import 'package:tadbirrah/features/recipe_details/presentation/manager/cubit/recipe_details_cubit.dart';
+import 'package:tadbirrah/features/recipe_details/presentation/views/recipe_details_view.dart';
 import '../../features/home/presentation/manager/cubit/home_cubit.dart';
 import '../../features/home/presentation/views/home_view.dart';
 import 'app_routes.dart';
@@ -55,6 +58,18 @@ class AppRouter {
             create: (context) => getIt<HouseholdSetupCubit>(),
             child: const HouseholdView(),
           ),
+        ),
+        GoRoute(
+          path: AppRoutes.recipeDetails,
+          parentNavigatorKey: rootNavigatorKey,
+          builder: (context, state) {
+            final recipe = state.extra as RecipeModel;
+            return BlocProvider(
+              create: (context) =>
+                  getIt<RecipeDetailsCubit>()..loadRecipe(recipe),
+              child: const RecipeDetailsView(),
+            );
+          },
         ),
         StatefulShellRoute.indexedStack(
           builder: (context, state, navigationShell) {

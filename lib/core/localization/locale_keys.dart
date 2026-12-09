@@ -209,6 +209,36 @@ abstract class LocaleKeys {
   static const setupSaveAndStart = 'setup.save_and_start';
   static const setupSaveSuccess = 'setup.save_success';
 
+  // Recipe Details keys
+  static const recipeMatchBadge = 'recipe_details.match_badge';
+  static const recipeTimeCategory = 'recipe_details.time_category';
+  static const recipeMissingCostTitle = 'recipe_details.missing_cost_title';
+  static const recipeEgpAmount = 'recipe_details.egp_amount';
+  static const recipeSavedFromPantry = 'recipe_details.saved_from_pantry';
+  static const recipeAvailableRatio = 'recipe_details.available_ratio';
+  static const recipeServingsTitle = 'recipe_details.servings_title';
+  static const recipeServingsSubtitle = 'recipe_details.servings_subtitle';
+  static const recipeServingsCount = 'recipe_details.servings_count';
+  static const recipeIngredientsTitle = 'recipe_details.ingredients_title';
+  static const recipeAddMissingToShopping =
+      'recipe_details.add_missing_to_shopping';
+  static const recipeAvailableStatus = 'recipe_details.available_status';
+  static const recipeMissingStatus = 'recipe_details.missing_status';
+  static const recipeOptionalBadge = 'recipe_details.optional_badge';
+  static const recipeSubstitutePrefix = 'recipe_details.substitute_prefix';
+  static const recipeNotesTitle = 'recipe_details.notes_title';
+  static const recipeAddNoteBtn = 'recipe_details.add_note_btn';
+  static const recipeNotesEmpty = 'recipe_details.notes_empty';
+  static const recipeNoteHint = 'recipe_details.note_hint';
+  static const recipeSaveBtn = 'recipe_details.save_btn';
+  static const recipeCookedTodayBtn = 'recipe_details.cooked_today_btn';
+  static const recipeCookedTodayDone = 'recipe_details.cooked_today_done';
+  static const recipeCookedTodaySuccess = 'recipe_details.cooked_today_success';
+  static const recipeStartCookingBtn = 'recipe_details.start_cooking_btn';
+  static const recipeCookingModeSoon = 'recipe_details.cooking_mode_soon';
+  static const recipeShoppingListSoon = 'recipe_details.shopping_list_soon';
+  static const recipeNoMissingItems = 'recipe_details.no_missing_items';
+
   /// Translates DB Arabic category values (`اقتصادي`, `فراخ`, ...) to the active locale.
   static String translateCategory(String dbCategory) {
     switch (dbCategory) {

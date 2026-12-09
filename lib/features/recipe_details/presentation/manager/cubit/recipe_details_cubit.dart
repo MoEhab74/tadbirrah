@@ -1,0 +1,211 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:tadbirrah/core/shared/household/data/repos/household_repo.dart';
+import 'package:tadbirrah/features/favorites/data/repos/favorites_repo.dart';
+import 'package:tadbirrah/features/home/data/models/recipe_ingredient_model.dart';
+import 'package:tadbirrah/features/home/data/models/recipe_model.dart';
+import 'package:tadbirrah/features/kitchen/data/repos/kitchen_repo.dart';
+import 'package:tadbirrah/features/recipe_details/data/models/cooking_note_model.dart';
+import 'package:tadbirrah/features/recipe_details/data/repos/recipe_details_repo.dart';
+
+part 'recipe_details_state.dart';
+
+class RecipeDetailsCubit extends Cubit<RecipeDetailsState> {
+  final RecipeDetailsRepo recipeDetailsRepo;
+  final HouseholdRepo householdRepo;
+  final KitchenRepo kitchenRepo;
+  final FavoritesRepo favoritesRepo;
+
+  RecipeDetailsCubit({
+    required this.recipeDetailsRepo,
+    required this.householdRepo,
+    required this.kitchenRepo,
+    required this.favoritesRepo,
+  }) : super(const RecipeDetailsState());
+
+  Future<void> loadRecipe(RecipeModel recipe) async {
+    emit(state.copyWith(
+      recipe: recipe,
+      servings: recipe.baseServings > 0 ? recipe.baseServings : 4,
+      isLoading: true,
+      clearError: true,
+      clearFeedback: true,
+    ));
+
+    final householdFuture = householdRepo.getHousehold();
+    final pantryFuture = kitchenRepo.getPantryItems();
+    final favoritesFuture = favoritesRepo.getFavoriteRecipeIds();
+    final notesFuture = recipeDetailsRepo.getCookingNotes(recipe.id);
+    final cookedTodayFuture = recipeDetailsRepo.isCookedToday(recipe.id);
+
+    final householdRes = await householdFuture;
+    final pantryRes = await pantryFuture;
+    final favoritesRes = await favoritesFuture;
+    final notesRes = await notesFuture;
+    final cookedTodayRes = await cookedTodayFuture;
+
+    if (isClosed) return;
+
+    int initialServings = state.servings;
+    householdRes.fold(
+      (_) {},
+      (household) {
+        if (household.familySize > 0) {
+          initialServings = household.familySize.clamp(1, 12);
+        }
+      },
+    );
+
+    final Set<String> pantryIds = {};
+    pantryRes.fold(
+      (_) {},
+      (items) {
+        for (final item in items) {
+          if (item.ingredientId != null && item.quantity > 0) {
+            pantryIds.add(item.ingredientId!);
+          }
+        }
+      },
+    );
+
+    bool isFav = false;
+    favoritesRes.fold(
+      (_) {},
+      (favIds) => isFav = favIds.contains(recipe.id),
+    );
+
+    List<CookingNoteModel> notes = const [];
+    notesRes.fold(
+      (_) {},
+      (list) => notes = list,
+    );
+
+    bool cookedToday = false;
+    cookedTodayRes.fold(
+      (_) {},
+      (logged) => cookedToday = logged,
+    );
+
+    emit(state.copyWith(
+      servings: initialServings,
+      availablePantryIds: pantryIds,
+      isFavorite: isFav,
+      notes: notes,
+      isCookedToday: cookedToday,
+      isLoading: false,
+    ));
+  }
+
+  /// Temporary per-recipe servings change (does not modify household profile).
+  void changeServings(int delta) {
+    final next = (state.servings + delta).clamp(1, 12);
+    if (next == state.servings) return;
+    emit(state.copyWith(
+      servings: next,
+      clearFeedback: true,
+      clearError: true,
+    ));
+  }
+
+  Future<void> toggleFavorite() async {
+    final recipe = state.recipe;
+    if (recipe == null) return;
+
+    final previous = state.isFavorite;
+    emit(state.copyWith(
+      isFavorite: !previous,
+      clearError: true,
+      clearFeedback: true,
+    ));
+
+    final result = await favoritesRepo.toggleFavorite(
+      recipeId: recipe.id,
+      isCurrentlyFavorite: previous,
+    );
+
+    if (isClosed) return;
+
+    result.fold(
+      (err) => emit(state.copyWith(
+        isFavorite: previous,
+        errorMessage: err.errorMessage,
+      )),
+      (_) {},
+    );
+  }
+
+  Future<void> addNote(String content) async {
+    final recipe = state.recipe;
+    final trimmed = content.trim();
+    if (recipe == null || trimmed.isEmpty) return;
+
+    emit(state.copyWith(
+      isSavingNote: true,
+      clearError: true,
+      clearFeedback: true,
+    ));
+
+    final result = await recipeDetailsRepo.addCookingNote(
+      recipeId: recipe.id,
+      content: trimmed,
+    );
+
+    if (isClosed) return;
+
+    result.fold(
+      (err) => emit(state.copyWith(
+        isSavingNote: false,
+        errorMessage: err.errorMessage,
+      )),
+      (newNote) => emit(state.copyWith(
+        isSavingNote: false,
+        notes: [newNote, ...state.notes],
+      )),
+    );
+  }
+
+  Future<void> deleteNote(String noteId) async {
+    final previousNotes = state.notes;
+    emit(state.copyWith(
+      notes: previousNotes.where((n) => n.id != noteId).toList(),
+      clearError: true,
+      clearFeedback: true,
+    ));
+
+    final result = await recipeDetailsRepo.deleteCookingNote(noteId);
+    if (isClosed) return;
+
+    result.fold(
+      (err) => emit(state.copyWith(
+        notes: previousNotes,
+        errorMessage: err.errorMessage,
+      )),
+      (_) {},
+    );
+  }
+
+  Future<void> markCookedToday({required String successMessage}) async {
+    final recipe = state.recipe;
+    if (recipe == null || state.isLoggingMeal || state.isCookedToday) return;
+
+    emit(state.copyWith(
+      isLoggingMeal: true,
+      clearError: true,
+      clearFeedback: true,
+    ));
+
+    final result = await recipeDetailsRepo.logMealCookedToday(recipe.id);
+    if (isClosed) return;
+
+    result.fold(
+      (err) => emit(state.copyWith(
+        isLoggingMeal: false,
+        errorMessage: err.errorMessage,
+      )),
+      (_) => emit(state.copyWith(
+        isLoggingMeal: false,
+        isCookedToday: true,
+        feedbackMessage: successMessage,
+      )),
+    );
+  }
+}

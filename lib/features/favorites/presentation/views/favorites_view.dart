@@ -16,6 +16,7 @@ import 'package:tadbirrah/features/favorites/presentation/widgets/favorites_cate
 import 'package:tadbirrah/features/favorites/presentation/widgets/favorites_empty_state.dart';
 import 'package:tadbirrah/features/favorites/presentation/widgets/favorites_header_section.dart';
 import 'package:tadbirrah/features/favorites/presentation/widgets/favorites_readiness_card.dart';
+import 'package:tadbirrah/features/recipe_details/presentation/widgets/recipe_open_container.dart';
 
 class FavoritesView extends StatelessWidget {
   const FavoritesView({super.key});
@@ -104,19 +105,23 @@ class FavoritesView extends StatelessWidget {
                             const AppSizedBox(height: 14),
                         itemBuilder: (context, index) {
                           final item = items[index];
-                          return FavoriteRecipeCard(
-                            item: item,
-                            onRemoveFavorite: () {
-                              cubit.removeFavorite(item.recipe.id);
-                              AppSnackBar.showUndo(
-                                context,
-                                message: LocaleKeys.favoritesRemovedMessage.tr(
-                                  namedArgs: {'name': item.recipe.nameAr},
-                                ),
-                                onUndo: () => cubit.restoreFavorite(item),
-                              );
-                            },
-                            onViewRecipeTap: () {},
+                          return RecipeOpenContainer(
+                            recipe: item.recipe,
+                            closedBuilder: (openContainer) =>
+                                FavoriteRecipeCard(
+                              item: item,
+                              onRemoveFavorite: () {
+                                cubit.removeFavorite(item.recipe.id);
+                                AppSnackBar.showUndo(
+                                  context,
+                                  message: LocaleKeys.favoritesRemovedMessage.tr(
+                                    namedArgs: {'name': item.recipe.nameAr},
+                                  ),
+                                  onUndo: () => cubit.restoreFavorite(item),
+                                );
+                              },
+                              onViewRecipeTap: openContainer,
+                            ),
                           );
                         },
                       ),

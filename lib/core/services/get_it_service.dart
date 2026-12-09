@@ -27,6 +27,9 @@ import 'package:tadbirrah/features/home/presentation/manager/cubit/home_cubit.da
 import 'package:tadbirrah/features/kitchen/data/repos/kitchen_repo.dart';
 import 'package:tadbirrah/features/kitchen/data/repos/kitchen_repo_impl.dart';
 import 'package:tadbirrah/features/kitchen/presentation/manager/cubit/kitchen_cubit.dart';
+import 'package:tadbirrah/features/recipe_details/data/repos/recipe_details_repo.dart';
+import 'package:tadbirrah/features/recipe_details/data/repos/recipe_details_repo_impl.dart';
+import 'package:tadbirrah/features/recipe_details/presentation/manager/cubit/recipe_details_cubit.dart';
 
 import '../api/api_consumer.dart';
 import '../api/api_endpoints.dart';
@@ -220,6 +223,20 @@ Future<void> setupGetIt() async {
       kitchenRepo: getIt<KitchenRepo>(),
       recommendationEngine: getIt<RecipeRecommendationEngine>(),
       authRepo: getIt<AuthRepo>(),
+    ),
+  );
+
+  // Recipe Details
+  getIt.registerLazySingleton<RecipeDetailsRepo>(
+    () => RecipeDetailsRepoImpl(supabaseClient: getIt<SupabaseClient>()),
+  );
+
+  getIt.registerFactory<RecipeDetailsCubit>(
+    () => RecipeDetailsCubit(
+      recipeDetailsRepo: getIt<RecipeDetailsRepo>(),
+      householdRepo: getIt<HouseholdRepo>(),
+      kitchenRepo: getIt<KitchenRepo>(),
+      favoritesRepo: getIt<FavoritesRepo>(),
     ),
   );
 }

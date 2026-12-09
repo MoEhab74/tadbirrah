@@ -21,6 +21,7 @@ import 'package:tadbirrah/features/home/presentation/widgets/home_kitchen_previe
 import 'package:tadbirrah/features/home/presentation/widgets/home_quick_actions_row.dart';
 import 'package:tadbirrah/features/home/presentation/widgets/recipe_suggestion_card.dart';
 import 'package:tadbirrah/features/home/presentation/widgets/refresh_suggestions_card.dart';
+import 'package:tadbirrah/features/recipe_details/presentation/widgets/recipe_open_container.dart';
 
 class HomeView extends StatelessWidget {
   const HomeView({super.key});
@@ -264,17 +265,20 @@ class _RecipesCarouselState extends State<_RecipesCarousel> {
 
               return AnimatedBuilder(
                 animation: _pageController,
-                child: RecipeSuggestionCard(
-                  title: recipe.nameAr,
-                  matchPercent: item.matchPercent,
-                  totalMinutes: recipe.totalTimeMin,
-                  availableCount: item.availableCount,
-                  totalIngredientsCount: item.totalRequiredCount,
-                  missingCostEgp: item.missingCostEgp,
-                  imageUrl: recipe.imageUrl,
-                  isFavorite: isFav,
-                  onFavoriteTap: () => widget.onFavoriteTap(recipe.id),
-                  onViewRecipeTap: () {},
+                child: RecipeOpenContainer(
+                  recipe: recipe,
+                  closedBuilder: (openContainer) => RecipeSuggestionCard(
+                    title: recipe.nameAr,
+                    matchPercent: item.matchPercent,
+                    totalMinutes: recipe.totalTimeMin,
+                    availableCount: item.availableCount,
+                    totalIngredientsCount: item.totalRequiredCount,
+                    missingCostEgp: item.missingCostEgp,
+                    imageUrl: recipe.imageUrl,
+                    isFavorite: isFav,
+                    onFavoriteTap: () => widget.onFavoriteTap(recipe.id),
+                    onViewRecipeTap: openContainer,
+                  ),
                 ),
                 builder: (context, child) {
                   final page = _pageController.hasClients &&
