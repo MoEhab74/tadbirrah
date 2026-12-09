@@ -228,6 +228,22 @@ class FamilyView extends StatelessWidget {
                                       isDestructive: true,
                                       onConfirm: familyCubit.logout,
                                     ),
+                                    onDeleteAccountTap: () =>
+                                        showAppWarningDialog(
+                                      context,
+                                      title: LocaleKeys
+                                          .familyDeleteAccountConfirmTitle
+                                          .tr(),
+                                      message: LocaleKeys
+                                          .familyDeleteAccountConfirmMessage
+                                          .tr(),
+                                      confirmText: LocaleKeys
+                                          .familyDeleteAccountConfirmCta
+                                          .tr(),
+                                      cancelText: LocaleKeys.familyCancel.tr(),
+                                      isDestructive: true,
+                                      onConfirm: familyCubit.deleteAccount,
+                                    ),
                                   ),
                           );
                         },

@@ -198,6 +198,49 @@ class AuthRepoImpl implements AuthRepo {
     }
   }
 
+  @override
+  Future<Either<ErrorModel, void>> deleteAccount() async {
+    try {
+      await supabaseClient.rpc('delete_own_account');
+
+      try {
+        await supabaseClient.auth.signOut();
+      } catch (_) {}
+
+      try {
+        final webClientId = ApiKeys.googleWebClientId;
+        final googleSignIn = webClientId != null && webClientId.isNotEmpty
+            ? GoogleSignIn(serverClientId: webClientId)
+            : GoogleSignIn();
+        await googleSignIn.signOut();
+      } catch (_) {}
+
+      await appDatabase.clearUserCache();
+      await householdSetupService.clearHouseholdSetupScreenSeen();
+
+      return const Right(null);
+    } on PostgrestException catch (e) {
+      return Left(
+        ErrorModel(
+          errorMessage: e.message.isNotEmpty
+              ? e.message
+              : 'تعذر حذف الحساب، تأكد من تفعيل دالة حذف الحساب على الخادم.',
+        ),
+      );
+    } on AuthException catch (e) {
+      return Left(
+        ErrorModel(
+          statusCode: int.tryParse(e.statusCode ?? ''),
+          errorMessage: _mapAuthErrorMessage(e.message),
+        ),
+      );
+    } catch (_) {
+      return const Left(
+        ErrorModel(errorMessage: 'تعذر حذف الحساب، حاول مرة أخرى.'),
+      );
+    }
+  }
+
   Future<bool> _syncHouseholdSetupStatus(String userId) async {
     try {
       final data = await supabaseClient

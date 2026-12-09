@@ -29,6 +29,7 @@ class FamilyProfileSection extends StatelessWidget {
     required this.onLanguageChanged,
     required this.onThemeChanged,
     required this.onLogoutTap,
+    required this.onDeleteAccountTap,
   });
 
   final int familySize;
@@ -47,6 +48,7 @@ class FamilyProfileSection extends StatelessWidget {
   final ValueChanged<bool> onLanguageChanged;
   final ValueChanged<bool> onThemeChanged;
   final VoidCallback onLogoutTap;
+  final VoidCallback onDeleteAccountTap;
 
   @override
   Widget build(BuildContext context) {
@@ -103,6 +105,26 @@ class FamilyProfileSection extends StatelessWidget {
                 color: context.isDarkMode
                     ? AppColors.errorContainer
                     : AppColors.error,
+              ),
+            ),
+          ),
+        ),
+        const AppSizedBox(height: 6),
+        Center(
+          child: TextButton(
+            onPressed: onDeleteAccountTap,
+            style: TextButton.styleFrom(
+              foregroundColor: context.isDarkMode
+                  ? AppColors.errorContainer.withValues(alpha: 0.85)
+                  : AppColors.error.withValues(alpha: 0.85),
+              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+            ),
+            child: Text(
+              LocaleKeys.familyDeleteAccount.tr(),
+              style: AppTextStyles.semiBold12.copyWith(
+                color: context.isDarkMode
+                    ? AppColors.errorContainer.withValues(alpha: 0.85)
+                    : AppColors.error.withValues(alpha: 0.85),
               ),
             ),
           ),

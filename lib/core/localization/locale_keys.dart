@@ -46,6 +46,13 @@ abstract class LocaleKeys {
   static const familyThemeDark = 'family.theme_dark';
   static const familyLogout = 'family.logout';
   static const familyLogoutConfirmMessage = 'family.logout_confirm_message';
+  static const familyDeleteAccount = 'family.delete_account';
+  static const familyDeleteAccountConfirmTitle =
+      'family.delete_account_confirm_title';
+  static const familyDeleteAccountConfirmMessage =
+      'family.delete_account_confirm_message';
+  static const familyDeleteAccountConfirmCta =
+      'family.delete_account_confirm_cta';
   static const familyCancel = 'family.cancel';
   static const familyVotingComplete = 'family.voting_complete';
   static const familyVotingTurn = 'family.voting_turn';

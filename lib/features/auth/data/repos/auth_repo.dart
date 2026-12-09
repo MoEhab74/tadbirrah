@@ -17,4 +17,6 @@ abstract class AuthRepo {
   Future<Either<ErrorModel, AuthUserModel>> signInWithGoogle();
 
   Future<Either<ErrorModel, void>> logout();
+
+  Future<Either<ErrorModel, void>> deleteAccount();
 }

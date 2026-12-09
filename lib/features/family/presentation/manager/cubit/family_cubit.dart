@@ -307,4 +307,13 @@ class FamilyCubit extends Cubit<FamilyState> {
       (_) => emit(state.copyWith(isLoggedOut: true, clearError: true)),
     );
   }
+
+  Future<void> deleteAccount() async {
+    final result = await _authRepo.deleteAccount();
+    if (isClosed) return;
+    result.fold(
+      (error) => emit(state.copyWith(errorMessage: error.errorMessage)),
+      (_) => emit(state.copyWith(isLoggedOut: true, clearError: true)),
+    );
+  }
 }
