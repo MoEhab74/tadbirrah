@@ -131,6 +131,9 @@
     "registered_ingredients": "Current Pantry Items",
     "sorted_by_location": "Sorted by location",
     "empty_message": "Your kitchen is empty — start by adding your first item",
+    "empty_title": "Your kitchen is empty",
+    "empty_subtitle": "Add what's in your fridge and pantry so we can suggest meals using what you already have.",
+    "empty_cta": "Add First Item",
     "deleted_message": "Removed \"{name}\" from your kitchen",
     "smart_tip_title": "Smart Kitchen",
     "smart_tip_badge": "Auto",
@@ -232,5 +235,19 @@
     "cooking_mode_soon": "Interactive Cooking Mode will open here soon!",
     "shopping_list_soon": "Shopping List will open here with {count} missing items soon!",
     "no_missing_items": "All recipe ingredients are already in your kitchen!"
+  },
+  "shopping": {
+    "title": "Shopping List",
+    "subtitle": "Missing items for today's meals",
+    "count_badge": "{count} items",
+    "remaining_total_title": "Remaining estimated cost",
+    "checked_summary": "{checked} of {total} bought",
+    "tap_hint": "Tap an item once you buy it",
+    "move_to_pantry_btn": "Move Bought Items to My Kitchen",
+    "select_first_error": "Check the items you bought first",
+    "moved_success": "Moved {count} items to My Kitchen ✓",
+    "added_from_recipe": "Added {count} missing items to Shopping List ✓",
+    "empty_title": "Your shopping list is empty",
+    "empty_subtitle": "Tap \"Add missing to list\" on any recipe and all missing ingredients will appear here."
   }
 }

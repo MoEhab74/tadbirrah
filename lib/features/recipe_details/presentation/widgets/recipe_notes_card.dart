@@ -133,7 +133,7 @@ class _RecipeNotesCardState extends State<RecipeNotesCard> {
                   onPressed: widget.isSaving ? null : _submit,
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.primary,
-                    foregroundColor: Colors.white,
+                    foregroundColor: AppColors.onPrimary,
                     elevation: 0,
                     padding: EdgeInsetsDirectional.symmetric(
                       horizontal: 14.w,
@@ -149,13 +149,13 @@ class _RecipeNotesCardState extends State<RecipeNotesCard> {
                           height: 16.w,
                           child: const CircularProgressIndicator(
                             strokeWidth: 2,
-                            color: Colors.white,
+                            color: AppColors.onPrimary,
                           ),
                         )
                       : Text(
                           LocaleKeys.recipeSaveBtn.tr(),
                           style: AppTextStyles.semiBold12.copyWith(
-                            color: Colors.white,
+                            color: AppColors.onPrimary,
                             fontWeight: FontWeight.w700,
                           ),
                         ),

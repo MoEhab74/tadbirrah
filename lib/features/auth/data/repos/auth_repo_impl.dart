@@ -3,11 +3,13 @@ import 'package:flutter/foundation.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:tadbirrah/core/api/api_endpoints.dart';
+import 'package:tadbirrah/core/cache/cache_helper.dart';
 import 'package:tadbirrah/core/database/app_database.dart';
 import 'package:tadbirrah/core/errors/errors/error_model.dart';
 import 'package:tadbirrah/core/services/household_setup_service.dart';
 import 'package:tadbirrah/features/auth/data/models/auth_user_model.dart';
 import 'package:tadbirrah/features/auth/data/repos/auth_repo.dart';
+import 'package:tadbirrah/features/shopping_list/data/repos/shopping_repo_impl.dart';
 
 class AuthRepoImpl implements AuthRepo {
   final SupabaseClient supabaseClient;
@@ -182,6 +184,7 @@ class AuthRepoImpl implements AuthRepo {
 
       await appDatabase.clearUserCache();
       await householdSetupService.clearHouseholdSetupScreenSeen();
+      await CacheHelper.removeData(key: ShoppingRepoImpl.storageKey);
 
       return const Right(null);
     } on AuthException catch (e) {
@@ -217,6 +220,7 @@ class AuthRepoImpl implements AuthRepo {
 
       await appDatabase.clearUserCache();
       await householdSetupService.clearHouseholdSetupScreenSeen();
+      await CacheHelper.removeData(key: ShoppingRepoImpl.storageKey);
 
       return const Right(null);
     } on PostgrestException catch (e) {

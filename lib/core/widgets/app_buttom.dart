@@ -12,6 +12,8 @@ class AppButton extends StatelessWidget {
   final double? height;
   final Color? backgroundColor;
   final Color? textColor;
+  final Color? borderColor;
+  final double? fontSize;
   final double? borderRadius;
   final List<List<dynamic>>? icon;
 
@@ -24,6 +26,8 @@ class AppButton extends StatelessWidget {
     this.height,
     this.backgroundColor,
     this.textColor,
+    this.borderColor,
+    this.fontSize,
     this.borderRadius,
     this.icon,
   });
@@ -37,9 +41,13 @@ class AppButton extends StatelessWidget {
         onPressed: isLoading ? null : onPressed,
         style: ElevatedButton.styleFrom(
           backgroundColor: backgroundColor ?? AppColors.primary,
+          foregroundColor: textColor ?? Colors.white,
           disabledBackgroundColor: AppColors.primary.withValues(alpha: 0.5),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(borderRadius ?? 16.r),
+            side: borderColor != null
+                ? BorderSide(color: borderColor!)
+                : BorderSide.none,
           ),
           elevation: 0,
         ),
@@ -71,6 +79,7 @@ class AppButton extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       textAlign: TextAlign.center,
                       style: AppTextStyles.semiBold16.copyWith(
+                        fontSize: fontSize ?? 16.sp,
                         color: textColor ?? Colors.white,
                         fontWeight: FontWeight.w600,
                       ),

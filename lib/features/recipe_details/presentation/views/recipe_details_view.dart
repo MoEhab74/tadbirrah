@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:tadbirrah/core/functions/animated_snack_bar.dart';
 import 'package:tadbirrah/core/localization/locale_keys.dart';
+import 'package:tadbirrah/core/services/get_it_service.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
 import 'package:tadbirrah/core/theme/styles/theme_extensions.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
@@ -13,6 +14,10 @@ import 'package:tadbirrah/features/recipe_details/presentation/widgets/recipe_co
 import 'package:tadbirrah/features/recipe_details/presentation/widgets/recipe_details_hero.dart';
 import 'package:tadbirrah/features/recipe_details/presentation/widgets/recipe_ingredients_card.dart';
 import 'package:tadbirrah/features/recipe_details/presentation/widgets/recipe_notes_card.dart';
+import 'package:tadbirrah/features/shopping_list/data/models/shopping_item_model.dart';
+import 'package:tadbirrah/features/shopping_list/data/repos/shopping_repo.dart';
+import 'package:tadbirrah/features/shopping_list/presentation/manager/cubit/shopping_cubit.dart';
+import 'package:tadbirrah/features/shopping_list/presentation/views/shopping_list_view.dart';
 
 class RecipeDetailsView extends StatelessWidget {
   const RecipeDetailsView({super.key});
@@ -103,19 +108,52 @@ class RecipeDetailsView extends StatelessWidget {
                   // 4. Ingredients List (Available vs Missing + Substitutes)
                   RecipeIngredientsCard(
                     state: state,
-                    onAddMissingToShoppingTap: () {
-                      if (state.missingCount == 0) {
+                    onAddMissingToShoppingTap: () async {
+                      final missingItems = state.requiredIngredients
+                          .where((ing) => !state.isIngredientAvailable(ing))
+                          .map(
+                            (ing) => ShoppingItemModel(
+                              ingredientId: ing.ingredientId,
+                              nameAr: ing.ingredient?.nameAr ?? '',
+                              category: ing.ingredient?.category ?? '',
+                              quantity: state.scaledQuantity(ing),
+                              unit: ing.unit,
+                              estimatedCostEgp: state.ingredientCostEgp(ing),
+                            ),
+                          )
+                          .toList();
+
+                      if (missingItems.isEmpty) {
                         AppSnackBar.showSuccess(
                           context,
                           message: LocaleKeys.recipeNoMissingItems.tr(),
                         );
-                      } else {
-                        AppSnackBar.showInfo(
-                          context,
-                          message: LocaleKeys.recipeShoppingListSoon.tr(
-                            namedArgs: {'count': '${state.missingCount}'},
+                        return;
+                      }
+
+                      await getIt<ShoppingRepo>().addOrMergeItems(missingItems);
+                      if (!context.mounted) return;
+
+                      AppSnackBar.showSuccess(
+                        context,
+                        message: LocaleKeys.shoppingAddedFromRecipe.tr(
+                          namedArgs: {'count': '${missingItems.length}'},
+                        ),
+                      );
+
+                      await Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) => BlocProvider(
+                            create: (_) =>
+                                getIt<ShoppingCubit>()..loadItems(),
+                            child: const ShoppingListView(),
                           ),
-                        );
+                        ),
+                      );
+
+                      // Refresh recipe details in case bought items were moved to pantry
+                      if (context.mounted) {
+                        cubit.loadRecipe(recipe);
                       }
                     },
                   ),

@@ -1,4 +1,4 @@
-import 'package:easy_localization/easy_localization.dart';
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:tadbirrah/core/localization/locale_keys.dart';
@@ -93,6 +93,7 @@ class FamilyAppSettingsCard extends StatelessWidget {
                 firstLabel: 'العربية',
                 secondLabel: 'EN',
                 isFirstSelected: isArabic,
+                keepFixedOrder: true,
                 onChanged: onLanguageChanged,
               ),
             ],
@@ -127,88 +128,153 @@ class FamilyAppSettingsCard extends StatelessWidget {
   }
 }
 
-class _MiniSegmentedPills extends StatelessWidget {
+class _MiniSegmentedPills extends StatefulWidget {
   const _MiniSegmentedPills({
     required this.firstLabel,
     required this.secondLabel,
     required this.isFirstSelected,
     required this.onChanged,
+    this.keepFixedOrder = false,
   });
 
   final String firstLabel;
   final String secondLabel;
   final bool isFirstSelected;
   final ValueChanged<bool> onChanged;
+  final bool keepFixedOrder;
+
+  @override
+  State<_MiniSegmentedPills> createState() => _MiniSegmentedPillsState();
+}
+
+class _MiniSegmentedPillsState extends State<_MiniSegmentedPills> {
+  static const _animDuration = Duration(milliseconds: 240);
+
+  late bool _selectedFirst;
+
+  @override
+  void initState() {
+    super.initState();
+    _selectedFirst = widget.isFirstSelected;
+  }
+
+  @override
+  void didUpdateWidget(covariant _MiniSegmentedPills oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.isFirstSelected != widget.isFirstSelected) {
+      _selectedFirst = widget.isFirstSelected;
+    }
+  }
+
+  void _handleTap(bool selectFirst) {
+    if (_selectedFirst == selectFirst) return;
+    setState(() => _selectedFirst = selectFirst);
+    widget.onChanged(selectFirst);
+  }
 
   @override
   Widget build(BuildContext context) {
     final _ = context.locale;
-    return Container(
+
+    // Step 1: Fixed-size outer track so both halves are always equal width.
+    final content = Container(
+      width: 132.w,
+      height: 34.h,
       padding: EdgeInsets.all(3.r),
       decoration: BoxDecoration(
         color: context.softSurface,
         borderRadius: BorderRadius.circular(12.r),
       ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
+      // Step 2: Stack with 2 layers (sliding pill underneath + labels on top).
+      child: Stack(
         children: [
-          _MiniPillItem(
-            label: firstLabel,
-            isSelected: isFirstSelected,
-            onTap: () => onChanged(true),
+          // Layer 1 (Bottom): Sliding active pill indicator.
+          AnimatedAlign(
+            duration: _animDuration,
+            curve: Curves.easeOutCubic,
+            alignment: _selectedFirst
+                ? AlignmentDirectional.centerStart
+                : AlignmentDirectional.centerEnd,
+            child: FractionallySizedBox(
+              widthFactor: 0.5,
+              heightFactor: 1,
+              child: Container(
+                decoration: BoxDecoration(
+                  color: context.cardBg,
+                  borderRadius: BorderRadius.circular(9.r),
+                  boxShadow: [
+                    BoxShadow(
+                      color: AppColors.onSurface.withValues(alpha: 0.06),
+                      blurRadius: 4,
+                      offset: const Offset(0, 1),
+                    ),
+                  ],
+                ),
+              ),
+            ),
           ),
-          const AppSizedBox(width: 4),
-          _MiniPillItem(
-            label: secondLabel,
-            isSelected: !isFirstSelected,
-            onTap: () => onChanged(false),
+
+          // Layer 2 (Top): Two equal-width tappable labels.
+          Row(
+            children: [
+              _MiniPillLabel(
+                label: widget.firstLabel,
+                isSelected: _selectedFirst,
+                duration: _animDuration,
+                onTap: () => _handleTap(true),
+              ),
+              _MiniPillLabel(
+                label: widget.secondLabel,
+                isSelected: !_selectedFirst,
+                duration: _animDuration,
+                onTap: () => _handleTap(false),
+              ),
+            ],
           ),
         ],
       ),
     );
+
+    if (widget.keepFixedOrder) {
+      return Directionality(
+        textDirection: TextDirection.rtl,
+        child: content,
+      );
+    }
+    return content;
   }
 }
 
-class _MiniPillItem extends StatelessWidget {
-  const _MiniPillItem({
+class _MiniPillLabel extends StatelessWidget {
+  const _MiniPillLabel({
     required this.label,
     required this.isSelected,
+    required this.duration,
     required this.onTap,
   });
 
   final String label;
   final bool isSelected;
+  final Duration duration;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(9.r),
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 180),
-        padding: EdgeInsetsDirectional.symmetric(
-          horizontal: 12.w,
-          vertical: 5.h,
-        ),
-        decoration: BoxDecoration(
-          color: isSelected ? context.cardBg : Colors.transparent,
-          borderRadius: BorderRadius.circular(9.r),
-          boxShadow: isSelected
-              ? [
-                  BoxShadow(
-                    color: AppColors.onSurface.withValues(alpha: 0.05),
-                    blurRadius: 4,
-                    offset: const Offset(0, 1),
-                  ),
-                ]
-              : null,
-        ),
-        child: Text(
-          label,
-          style: AppTextStyles.semiBold12.copyWith(
-            color: isSelected ? context.accentPrimary : context.textSecondary,
-            fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
+    // Step 3: Expanded gives each label exactly 50% width, matching the pill.
+    return Expanded(
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: Center(
+          // Step 4: Smoothly animate text color & weight in sync with the pill.
+          child: AnimatedDefaultTextStyle(
+            duration: duration,
+            curve: Curves.easeOutCubic,
+            style: AppTextStyles.semiBold12.copyWith(
+              color: isSelected ? context.accentPrimary : context.textSecondary,
+              fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
+            ),
+            child: Text(label),
           ),
         ),
       ),

@@ -8,6 +8,7 @@ import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
 import 'package:tadbirrah/core/theme/styles/theme_extensions.dart';
 import 'package:tadbirrah/core/widgets/app_buttom.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
+import 'package:tadbirrah/core/widgets/glass_badge.dart';
 
 class RecipeSuggestionCard extends StatelessWidget {
   const RecipeSuggestionCard({
@@ -66,22 +67,28 @@ class RecipeSuggestionCard extends StatelessWidget {
                   PositionedDirectional(
                     top: 10.h,
                     start: 10.w,
-                    child: Container(
-                      padding: EdgeInsetsDirectional.symmetric(
-                        horizontal: 10.w,
-                        vertical: 5.h,
-                      ),
-                      decoration: BoxDecoration(
-                        color: Colors.white.withValues(alpha: 0.92),
-                        borderRadius: BorderRadius.circular(100.r),
-                      ),
-                      child: Text(
-                        LocaleKeys.homeMatchFromKitchen.tr(
-                          namedArgs: {'percent': '$matchPercent'},
-                        ),
-                        style: AppTextStyles.semiBold12.copyWith(
-                          color: AppColors.tertiary,
-                        ),
+                    child: GlassBadge(
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Container(
+                            width: 7.w,
+                            height: 7.w,
+                            decoration: const BoxDecoration(
+                              color: AppColors.tertiaryFixed,
+                              shape: BoxShape.circle,
+                            ),
+                          ),
+                          const AppSizedBox(width: 6),
+                          Text(
+                            LocaleKeys.homeMatchFromKitchen.tr(
+                              namedArgs: {'percent': '$matchPercent'},
+                            ),
+                            style: AppTextStyles.semiBold12.copyWith(
+                              color: AppColors.onPrimary,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ),
@@ -93,22 +100,14 @@ class RecipeSuggestionCard extends StatelessWidget {
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Container(
-                          padding: EdgeInsetsDirectional.symmetric(
-                            horizontal: 10.w,
-                            vertical: 5.h,
-                          ),
-                          decoration: BoxDecoration(
-                            color: Colors.white.withValues(alpha: 0.92),
-                            borderRadius: BorderRadius.circular(100.r),
-                          ),
+                        GlassBadge(
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               HugeIcon(
                                 icon: HugeIcons.strokeRoundedStopWatch,
                                 size: 13.sp,
-                                color: AppColors.onSurface,
+                                color: AppColors.onPrimary,
                               ),
                               const AppSizedBox(width: 4),
                               Text(
@@ -116,37 +115,27 @@ class RecipeSuggestionCard extends StatelessWidget {
                                   namedArgs: {'minutes': '$totalMinutes'},
                                 ),
                                 style: AppTextStyles.semiBold12.copyWith(
-                                  color: AppColors.onSurface,
+                                  color: AppColors.onPrimary,
                                 ),
                               ),
                             ],
                           ),
                         ),
                         const AppSizedBox(width: 6),
-                        InkWell(
+                        GlassCircleButton(
+                          size: 34.w,
                           onTap: onFavoriteTap,
-                          borderRadius: BorderRadius.circular(100.r),
-                          child: Container(
-                            width: 34.w,
-                            height: 34.w,
-                            decoration: BoxDecoration(
-                              color: Colors.white.withValues(alpha: 0.92),
-                              shape: BoxShape.circle,
-                            ),
-                            child: Center(
-                              child: isFavorite
-                                  ? Icon(
-                                      Icons.favorite_rounded,
-                                      size: 18.sp,
-                                      color: AppColors.error,
-                                    )
-                                  : HugeIcon(
-                                      icon: HugeIcons.strokeRoundedFavourite,
-                                      size: 18.sp,
-                                      color: AppColors.onSurface,
-                                    ),
-                            ),
-                          ),
+                          child: isFavorite
+                              ? Icon(
+                                  Icons.favorite_rounded,
+                                  size: 18.sp,
+                                  color: AppColors.favoriteHeart,
+                                )
+                              : HugeIcon(
+                                  icon: HugeIcons.strokeRoundedFavourite,
+                                  size: 17.sp,
+                                  color: AppColors.onPrimary,
+                                ),
                         ),
                       ],
                     ),

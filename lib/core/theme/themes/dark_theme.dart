@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../styles/app_colors.dart';
 import '../styles/app_radius.dart';
@@ -47,7 +48,7 @@ ThemeData get darkTheme => ThemeData(
         iconTheme: const IconThemeData(color: AppColors.textPrimaryDark),
         titleTextStyle: GoogleFonts.cairo(
           color: AppColors.textPrimaryDark,
-          fontSize: 18,
+          fontSize: 18.sp,
           fontWeight: FontWeight.w600,
         ),
       ),
@@ -68,7 +69,7 @@ ThemeData get darkTheme => ThemeData(
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
           elevation: 0,
           textStyle: GoogleFonts.cairo(
-            fontSize: 14,
+            fontSize: 14.sp,
             fontWeight: FontWeight.w600,
           ),
           shape: RoundedRectangleBorder(
@@ -85,7 +86,7 @@ ThemeData get darkTheme => ThemeData(
           ),
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
           textStyle: GoogleFonts.cairo(
-            fontSize: 14,
+            fontSize: 14.sp,
             fontWeight: FontWeight.w600,
           ),
           shape: RoundedRectangleBorder(
@@ -97,7 +98,7 @@ ThemeData get darkTheme => ThemeData(
         style: TextButton.styleFrom(
           foregroundColor: AppColors.inversePrimary,
           textStyle: GoogleFonts.cairo(
-            fontSize: 14,
+            fontSize: 14.sp,
             fontWeight: FontWeight.w600,
           ),
           shape: RoundedRectangleBorder(
@@ -111,12 +112,12 @@ ThemeData get darkTheme => ThemeData(
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         hintStyle: GoogleFonts.cairo(
           color: AppColors.outline,
-          fontSize: 14,
+          fontSize: 14.sp,
           fontWeight: FontWeight.w400,
         ),
         labelStyle: GoogleFonts.cairo(
           color: AppColors.textSecondaryDark,
-          fontSize: 14,
+          fontSize: 14.sp,
           fontWeight: FontWeight.w500,
         ),
         border: OutlineInputBorder(
@@ -149,12 +150,12 @@ ThemeData get darkTheme => ThemeData(
         secondarySelectedColor: AppColors.primary,
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
         labelStyle: GoogleFonts.cairo(
-          fontSize: 12,
+          fontSize: 12.sp,
           fontWeight: FontWeight.w500,
           color: AppColors.textPrimaryDark,
         ),
         secondaryLabelStyle: GoogleFonts.cairo(
-          fontSize: 12,
+          fontSize: 12.sp,
           fontWeight: FontWeight.w500,
           color: Colors.white,
         ),

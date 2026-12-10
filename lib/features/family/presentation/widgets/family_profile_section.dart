@@ -5,6 +5,7 @@ import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
 import 'package:tadbirrah/core/theme/styles/theme_extensions.dart';
+import 'package:tadbirrah/core/widgets/app_buttom.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
 import 'package:tadbirrah/features/family/presentation/widgets/family_app_settings_card.dart';
 import 'package:tadbirrah/features/family/presentation/widgets/family_basics_card.dart';
@@ -80,34 +81,19 @@ class FamilyProfileSection extends StatelessWidget {
           onThemeChanged: onThemeChanged,
         ),
         const AppSizedBox(height: 16),
-        SizedBox(
+        AppButton(
+          text: LocaleKeys.familyLogout.tr(),
           height: 48.h,
-          child: OutlinedButton(
-            onPressed: onLogoutTap,
-            style: OutlinedButton.styleFrom(
-              backgroundColor: context.cardBg,
-              foregroundColor: context.isDarkMode
+          fontSize: 14.sp,
+          backgroundColor: context.cardBg,
+          textColor: context.isDarkMode
+              ? AppColors.errorContainer
+              : AppColors.error,
+          borderColor: (context.isDarkMode
                   ? AppColors.errorContainer
-                  : AppColors.error,
-              side: BorderSide(
-                color: (context.isDarkMode
-                        ? AppColors.errorContainer
-                        : AppColors.error)
-                    .withValues(alpha: 0.3),
-              ),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(16.r),
-              ),
-            ),
-            child: Text(
-              LocaleKeys.familyLogout.tr(),
-              style: AppTextStyles.semiBold14.copyWith(
-                color: context.isDarkMode
-                    ? AppColors.errorContainer
-                    : AppColors.error,
-              ),
-            ),
-          ),
+                  : AppColors.error)
+              .withValues(alpha: 0.3),
+          onPressed: onLogoutTap,
         ),
         const AppSizedBox(height: 6),
         Center(

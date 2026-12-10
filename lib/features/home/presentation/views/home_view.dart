@@ -227,7 +227,8 @@ class _RecipesCarouselState extends State<_RecipesCarousel> {
     initialPage: 1,
   );
   int _currentIndex = 1;
-
+  
+  // We use didUpdateWidget to reset the page index when the suggestions list changes
   @override
   void didUpdateWidget(covariant _RecipesCarousel oldWidget) {
     super.didUpdateWidget(oldWidget);

@@ -5,6 +5,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
+import 'package:tadbirrah/core/widgets/app_sized_box.dart';
+import 'package:tadbirrah/core/widgets/glass_badge.dart';
 
 class RecipeDetailsHero extends StatelessWidget {
   final String? imageUrl;
@@ -48,9 +50,9 @@ class RecipeDetailsHero extends StatelessWidget {
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                   colors: [
-                    Colors.black.withValues(alpha: 0.25),
+                    AppColors.roastedEspresso.withValues(alpha: 0.28),
                     Colors.transparent,
-                    Colors.black.withValues(alpha: 0.45),
+                    AppColors.roastedEspresso.withValues(alpha: 0.48),
                   ],
                   stops: const [0.0, 0.45, 1.0],
                 ),
@@ -65,22 +67,26 @@ class RecipeDetailsHero extends StatelessWidget {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  _CircleActionButton(
+                  GlassCircleButton(
+                    size: 38.w,
                     onTap: onBackTap,
                     child: Icon(
                       Icons.arrow_back_ios_new_rounded,
-                      size: 17.sp,
-                      color: AppColors.onSurface,
+                      size: 16.sp,
+                      color: AppColors.onPrimary,
                     ),
                   ),
-                  _CircleActionButton(
+                  GlassCircleButton(
+                    size: 38.w,
                     onTap: onFavoriteTap,
                     child: Icon(
                       isFavorite
                           ? Icons.favorite_rounded
                           : Icons.favorite_border_rounded,
                       size: 19.sp,
-                      color: isFavorite ? AppColors.error : AppColors.onSurface,
+                      color: isFavorite
+                          ? AppColors.favoriteHeart
+                          : AppColors.onPrimary,
                     ),
                   ),
                 ],
@@ -95,34 +101,32 @@ class RecipeDetailsHero extends StatelessWidget {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Container(
-                    padding: EdgeInsetsDirectional.symmetric(
-                      horizontal: 11.w,
-                      vertical: 5.h,
-                    ),
-                    decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: 0.92),
-                      borderRadius: BorderRadius.circular(100.r),
-                    ),
-                    child: Text(
-                      LocaleKeys.recipeMatchBadge.tr(
-                        namedArgs: {'percent': '$matchPercent'},
-                      ),
-                      style: AppTextStyles.semiBold12.copyWith(
-                        color: AppColors.onTertiaryFixedVariant,
-                        fontWeight: FontWeight.w700,
-                      ),
+                  GlassBadge(
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Container(
+                          width: 7.w,
+                          height: 7.w,
+                          decoration: const BoxDecoration(
+                            color: AppColors.tertiaryFixed,
+                            shape: BoxShape.circle,
+                          ),
+                        ),
+                        const AppSizedBox(width: 6),
+                        Text(
+                          LocaleKeys.recipeMatchBadge.tr(
+                            namedArgs: {'percent': '$matchPercent'},
+                          ),
+                          style: AppTextStyles.semiBold12.copyWith(
+                            color: AppColors.onPrimary,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                  Container(
-                    padding: EdgeInsetsDirectional.symmetric(
-                      horizontal: 11.w,
-                      vertical: 5.h,
-                    ),
-                    decoration: BoxDecoration(
-                      color: Colors.black.withValues(alpha: 0.42),
-                      borderRadius: BorderRadius.circular(100.r),
-                    ),
+                  GlassBadge(
                     child: Text(
                       LocaleKeys.recipeTimeCategory.tr(
                         namedArgs: {
@@ -131,7 +135,7 @@ class RecipeDetailsHero extends StatelessWidget {
                         },
                       ),
                       style: AppTextStyles.semiBold12.copyWith(
-                        color: Colors.white,
+                        color: AppColors.onPrimary,
                       ),
                     ),
                   ),
@@ -148,74 +152,18 @@ class RecipeDetailsHero extends StatelessWidget {
         ? CachedNetworkImage(
             imageUrl: imageUrl!,
             fit: BoxFit.cover,
-            placeholder: (_, __) => const _HeroFallback(),
-            errorWidget: (_, __, ___) => const _HeroFallback(),
+            placeholder: (_, __) => Image.asset(
+              'assets/images/meal.png',
+              fit: BoxFit.cover,
+            ),
+            errorWidget: (_, __, ___) => Image.asset(
+              'assets/images/meal.png',
+              fit: BoxFit.cover,
+            ),
           )
-        : const _HeroFallback();
-  }
-}
-
-class _HeroFallback extends StatelessWidget {
-  const _HeroFallback();
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      decoration: const BoxDecoration(
-        gradient: LinearGradient(
-          begin: AlignmentDirectional.topStart,
-          end: AlignmentDirectional.bottomEnd,
-          colors: [
-            Color(0xFF5C2C1D),
-            AppColors.spicedRust,
-            AppColors.burntTerracotta,
-          ],
-        ),
-      ),
-      child: Center(
-        child: Container(
-          width: 64.w,
-          height: 64.w,
-          decoration: BoxDecoration(
-            color: Colors.white.withValues(alpha: 0.16),
-            borderRadius: BorderRadius.circular(18.r),
-            border: Border.all(color: Colors.white.withValues(alpha: 0.25)),
-          ),
-          child: Icon(
-            Icons.restaurant_menu_rounded,
-            size: 32.sp,
-            color: Colors.white,
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _CircleActionButton extends StatelessWidget {
-  final VoidCallback onTap;
-  final Widget child;
-
-  const _CircleActionButton({
-    required this.onTap,
-    required this.child,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: Colors.white.withValues(alpha: 0.92),
-      shape: const CircleBorder(),
-      elevation: 1,
-      child: InkWell(
-        onTap: onTap,
-        customBorder: const CircleBorder(),
-        child: SizedBox(
-          width: 38.w,
-          height: 38.w,
-          child: Center(child: child),
-        ),
-      ),
-    );
+        : Image.asset(
+            'assets/images/meal.png',
+            fit: BoxFit.cover,
+          );
   }
 }

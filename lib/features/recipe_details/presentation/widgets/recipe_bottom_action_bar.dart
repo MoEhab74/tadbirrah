@@ -91,7 +91,7 @@ class RecipeBottomActionBar extends StatelessWidget {
                 onPressed: onStartCookingTap,
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColors.primary,
-                  foregroundColor: Colors.white,
+                  foregroundColor: AppColors.onPrimary,
                   elevation: 0,
                   padding: EdgeInsets.symmetric(vertical: 14.h),
                   shape: RoundedRectangleBorder(
@@ -101,7 +101,7 @@ class RecipeBottomActionBar extends StatelessWidget {
                 child: Text(
                   LocaleKeys.recipeStartCookingBtn.tr(),
                   style: AppTextStyles.semiBold14.copyWith(
-                    color: Colors.white,
+                    color: AppColors.onPrimary,
                     fontWeight: FontWeight.w700,
                   ),
                 ),

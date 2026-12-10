@@ -5,10 +5,12 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:tadbirrah/core/functions/animated_snack_bar.dart';
 import 'package:tadbirrah/core/functions/app_warning_dialog.dart';
+import 'package:tadbirrah/core/functions/screen_transition_overlay.dart';
 import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/routing/app_routes.dart';
 import 'package:tadbirrah/core/shared/household/cubit/household_cubit.dart';
 import 'package:tadbirrah/core/shared/household/data/models/household_model.dart';
+import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/theme_cubit.dart';
 import 'package:tadbirrah/core/widgets/app_offline_widget.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
@@ -211,12 +213,47 @@ class FamilyView extends StatelessWidget {
                                       householdCubit,
                                     ),
                                     onLanguageChanged: (isArabic) {
-                                      context.setLocale(
-                                          Locale(isArabic ? 'ar' : 'en'));
+                                      final currentIsArabic =
+                                          context.locale.languageCode == 'ar';
+                                      if (isArabic == currentIsArabic) return;
+                                      final isDark =
+                                          context.read<ThemeCubit>().state ==
+                                              ThemeMode.dark;
+                                      runScreenSweepTransition(
+                                        context,
+                                        sweepColor: isDark
+                                            ? AppColors.backgroundDark
+                                            : AppColors.surface,
+                                        icon: Icons.translate_rounded,
+                                        iconColor: isDark
+                                            ? AppColors.inversePrimary
+                                            : AppColors.primary,
+                                        onApplyChange: () => context.setLocale(
+                                          Locale(isArabic ? 'ar' : 'en'),
+                                        ),
+                                      );
                                     },
-                                    onThemeChanged: (isLight) => context
-                                        .read<ThemeCubit>()
-                                        .setTheme(isLight),
+                                    onThemeChanged: (isLight) {
+                                      final currentIsLight =
+                                          context.read<ThemeCubit>().state !=
+                                              ThemeMode.dark;
+                                      if (isLight == currentIsLight) return;
+                                      runScreenSweepTransition(
+                                        context,
+                                        sweepColor: isLight
+                                            ? AppColors.surface
+                                            : AppColors.backgroundDark,
+                                        icon: isLight
+                                            ? Icons.wb_sunny_rounded
+                                            : Icons.nightlight_round,
+                                        iconColor: isLight
+                                            ? AppColors.primary
+                                            : AppColors.inversePrimary,
+                                        onApplyChange: () => context
+                                            .read<ThemeCubit>()
+                                            .setTheme(isLight),
+                                      );
+                                    },
                                     onLogoutTap: () => showAppWarningDialog(
                                       context,
                                       title: LocaleKeys.familyLogout.tr(),

@@ -11,4 +11,5 @@ class AppRoutes {
   static const String auth = '/auth';
   static const String householdSetup = '/household-setup';
   static const String recipeDetails = '/recipe-details';
+  static const String shoppingList = '/shopping-list';
 }

@@ -210,7 +210,7 @@ class _StepperButton extends StatelessWidget {
         child: Icon(
           icon,
           size: 16.sp,
-          color: isPrimary ? Colors.white : context.textPrimary,
+          color: isPrimary ? AppColors.onPrimary : context.textPrimary,
         ),
       ),
     );

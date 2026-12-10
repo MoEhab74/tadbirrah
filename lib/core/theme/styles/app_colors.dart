@@ -68,6 +68,7 @@ class AppColors {
   // Error States
   // ==========================================
   static const Color error = Color(0xFFBA1A1A);
+  static const Color favoriteHeart = Color(0xFFFF6B6B);
   static const Color onError = Color(0xFFFFFFFF);
   static const Color errorContainer = Color(0xFFFFDAD6);
   static const Color onErrorContainer = Color(0xFF93000A);

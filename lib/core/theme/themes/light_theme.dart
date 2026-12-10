@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../styles/app_colors.dart';
 import '../styles/app_radius.dart';
@@ -47,7 +48,7 @@ ThemeData get lightTheme => ThemeData(
         iconTheme: const IconThemeData(color: AppColors.onSurface),
         titleTextStyle: GoogleFonts.epilogue(
           color: AppColors.onSurface,
-          fontSize: 18,
+          fontSize: 18.sp,
           fontWeight: FontWeight.w600,
         ),
       ),
@@ -66,7 +67,7 @@ ThemeData get lightTheme => ThemeData(
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
           elevation: 0,
           textStyle: GoogleFonts.epilogue(
-            fontSize: 14,
+            fontSize: 14.sp,
             fontWeight: FontWeight.w600,
           ),
           shape: RoundedRectangleBorder(
@@ -83,7 +84,7 @@ ThemeData get lightTheme => ThemeData(
           ),
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
           textStyle: GoogleFonts.epilogue(
-            fontSize: 14,
+            fontSize: 14.sp,
             fontWeight: FontWeight.w600,
           ),
           shape: RoundedRectangleBorder(
@@ -95,7 +96,7 @@ ThemeData get lightTheme => ThemeData(
         style: TextButton.styleFrom(
           foregroundColor: AppColors.primary,
           textStyle: GoogleFonts.epilogue(
-            fontSize: 14,
+            fontSize: 14.sp,
             fontWeight: FontWeight.w600,
           ),
           shape: RoundedRectangleBorder(
@@ -109,12 +110,12 @@ ThemeData get lightTheme => ThemeData(
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         hintStyle: GoogleFonts.epilogue(
           color: AppColors.outline,
-          fontSize: 14,
+          fontSize: 14.sp,
           fontWeight: FontWeight.w400,
         ),
         labelStyle: GoogleFonts.epilogue(
           color: AppColors.onSurfaceVariant,
-          fontSize: 14,
+          fontSize: 14.sp,
           fontWeight: FontWeight.w500,
         ),
         border: OutlineInputBorder(
@@ -141,12 +142,12 @@ ThemeData get lightTheme => ThemeData(
         secondarySelectedColor: AppColors.primaryContainer,
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
         labelStyle: GoogleFonts.epilogue(
-          fontSize: 12,
+          fontSize: 12.sp,
           fontWeight: FontWeight.w500,
           color: AppColors.onSurface,
         ),
         secondaryLabelStyle: GoogleFonts.epilogue(
-          fontSize: 12,
+          fontSize: 12.sp,
           fontWeight: FontWeight.w500,
           color: AppColors.onPrimary,
         ),

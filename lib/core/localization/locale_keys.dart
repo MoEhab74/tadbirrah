@@ -136,6 +136,9 @@ abstract class LocaleKeys {
   static const kitchenRegisteredIngredients = 'kitchen.registered_ingredients';
   static const kitchenSortedByLocation = 'kitchen.sorted_by_location';
   static const kitchenEmptyMessage = 'kitchen.empty_message';
+  static const kitchenEmptyTitle = 'kitchen.empty_title';
+  static const kitchenEmptySubtitle = 'kitchen.empty_subtitle';
+  static const kitchenEmptyCta = 'kitchen.empty_cta';
   static const kitchenDeletedMessage = 'kitchen.deleted_message';
   static const kitchenSmartTipTitle = 'kitchen.smart_tip_title';
   static const kitchenSmartTipBadge = 'kitchen.smart_tip_badge';
@@ -238,6 +241,20 @@ abstract class LocaleKeys {
   static const recipeCookingModeSoon = 'recipe_details.cooking_mode_soon';
   static const recipeShoppingListSoon = 'recipe_details.shopping_list_soon';
   static const recipeNoMissingItems = 'recipe_details.no_missing_items';
+
+  // Shopping List keys
+  static const shoppingTitle = 'shopping.title';
+  static const shoppingSubtitle = 'shopping.subtitle';
+  static const shoppingCountBadge = 'shopping.count_badge';
+  static const shoppingRemainingTotalTitle = 'shopping.remaining_total_title';
+  static const shoppingCheckedSummary = 'shopping.checked_summary';
+  static const shoppingTapHint = 'shopping.tap_hint';
+  static const shoppingMoveToPantryBtn = 'shopping.move_to_pantry_btn';
+  static const shoppingSelectFirstError = 'shopping.select_first_error';
+  static const shoppingMovedSuccess = 'shopping.moved_success';
+  static const shoppingAddedFromRecipe = 'shopping.added_from_recipe';
+  static const shoppingEmptyTitle = 'shopping.empty_title';
+  static const shoppingEmptySubtitle = 'shopping.empty_subtitle';
 
   /// Translates DB Arabic category values (`اقتصادي`, `فراخ`, ...) to the active locale.
   static String translateCategory(String dbCategory) {
