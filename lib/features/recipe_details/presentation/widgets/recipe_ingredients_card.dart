@@ -79,12 +79,26 @@ class RecipeIngredientsCard extends StatelessWidget {
               final ing = ingredients[index];
               final isAvailable = state.isIngredientAvailable(ing);
               final qtyText = _formatQuantity(state.scaledQuantity(ing));
-              final costEgp = state.ingredientCostEgp(ing);
+              final haveQty = state.pantryQuantity(ing);
+              final missingQty = state.missingQuantity(ing);
+              final costEgp = state.missingIngredientCostEgp(ing);
+
+              // Show partial hint if user has some in pantry, just not enough.
+              String? partialHint;
+              if (!isAvailable && haveQty > 0) {
+                partialHint = LocaleKeys.recipePartialPantryHint.tr(
+                  namedArgs: {
+                    'have': '${_formatQuantity(haveQty)} ${ing.unit}',
+                    'need': '${_formatQuantity(missingQty)} ${ing.unit}',
+                  },
+                );
+              }
 
               return _IngredientRow(
                 ingredient: ing,
                 isAvailable: isAvailable,
                 quantityLabel: '$qtyText ${ing.unit}',
+                partialHint: partialHint,
                 costEgp: costEgp,
               );
             },
@@ -108,12 +122,14 @@ class _IngredientRow extends StatelessWidget {
   final RecipeIngredientModel ingredient;
   final bool isAvailable;
   final String quantityLabel;
+  final String? partialHint;
   final int costEgp;
 
   const _IngredientRow({
     required this.ingredient,
     required this.isAvailable,
     required this.quantityLabel,
+    this.partialHint,
     required this.costEgp,
   });
 
@@ -192,6 +208,16 @@ class _IngredientRow extends StatelessWidget {
                     color: context.textSecondary,
                   ),
                 ),
+                if (partialHint != null) ...[
+                  const AppSizedBox(height: 3),
+                  Text(
+                    partialHint!,
+                    style: AppTextStyles.semiBold12.copyWith(
+                      fontSize: 11.sp,
+                      color: context.accentPrimary,
+                    ),
+                  ),
+                ],
                 if (hasSubstitute) ...[
                   const AppSizedBox(height: 4),
                   Text(

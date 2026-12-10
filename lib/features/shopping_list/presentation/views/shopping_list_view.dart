@@ -2,16 +2,17 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:hugeicons/hugeicons.dart';
+import 'package:go_router/go_router.dart';
 import 'package:tadbirrah/core/functions/animated_snack_bar.dart';
 import 'package:tadbirrah/core/localization/locale_keys.dart';
-import 'package:tadbirrah/core/theme/styles/app_colors.dart';
+import 'package:tadbirrah/core/routing/app_routes.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
 import 'package:tadbirrah/core/theme/styles/theme_extensions.dart';
 import 'package:tadbirrah/core/widgets/app_buttom.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
 import 'package:tadbirrah/features/shopping_list/presentation/manager/cubit/shopping_cubit.dart';
 import 'package:tadbirrah/features/shopping_list/presentation/widgets/shopping_cost_summary_card.dart';
+import 'package:tadbirrah/features/shopping_list/presentation/widgets/shopping_empty_state.dart';
 import 'package:tadbirrah/features/shopping_list/presentation/widgets/shopping_item_tile.dart';
 
 class ShoppingListView extends StatelessWidget {
@@ -117,7 +118,12 @@ class ShoppingListView extends StatelessWidget {
 
                   // 2. Empty State OR Summary + Checklist
                   if (state.items.isEmpty)
-                    _ShoppingEmptyState()
+                    ShoppingEmptyState(
+                      onExploreTap: () {
+                        Navigator.of(context).popUntil((r) => r.isFirst);
+                        context.go(AppRoutes.home);
+                      },
+                    )
                   else ...[
                     ShoppingCostSummaryCard(
                       remainingCostEgp: state.remainingCostEgp,
@@ -175,53 +181,6 @@ class ShoppingListView extends StatelessWidget {
                 ),
         );
       },
-    );
-  }
-}
-
-class _ShoppingEmptyState extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: EdgeInsetsDirectional.only(top: 56.h, start: 16.w, end: 16.w),
-      child: Column(
-        children: [
-          Container(
-            width: 112.w,
-            height: 112.w,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: context.softSurface,
-              border: Border.all(color: context.cardBorder),
-            ),
-            child: Center(
-              child: HugeIcon(
-                icon: HugeIcons.strokeRoundedShoppingBasket01,
-                size: 42.sp,
-                color: AppColors.primary,
-              ),
-            ),
-          ),
-          const AppSizedBox(height: 20),
-          Text(
-            LocaleKeys.shoppingEmptyTitle.tr(),
-            textAlign: TextAlign.center,
-            style: AppTextStyles.semiBold20.copyWith(
-              color: context.textPrimary,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-          const AppSizedBox(height: 8),
-          Text(
-            LocaleKeys.shoppingEmptySubtitle.tr(),
-            textAlign: TextAlign.center,
-            style: AppTextStyles.regular14.copyWith(
-              color: context.textSecondary,
-              height: 1.5,
-            ),
-          ),
-        ],
-      ),
     );
   }
 }

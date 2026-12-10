@@ -222,6 +222,7 @@
     "in_shopping_list": "في المشتريات ✓",
     "available_status": "متوفر",
     "missing_status": "ناقص • {cost} ج.م",
+    "partial_pantry_hint": "متوفر عندك {have} • ناقص {need}",
     "optional_badge": "اختياري",
     "substitute_prefix": "بديل: {note}",
     "notes_title": "ملاحظاتك على الوصفة",

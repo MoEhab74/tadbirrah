@@ -3,7 +3,7 @@ part of 'recipe_details_cubit.dart';
 class RecipeDetailsState {
   final RecipeModel? recipe;
   final int servings;
-  final Set<String> availablePantryIds;
+  final Map<String, double> pantryQuantities;
   final Set<String> shoppingItemIds;
   final bool isFavorite;
   final bool isCookedToday;
@@ -17,7 +17,7 @@ class RecipeDetailsState {
   const RecipeDetailsState({
     this.recipe,
     this.servings = 4,
-    this.availablePantryIds = const {},
+    this.pantryQuantities = const {},
     this.shoppingItemIds = const {},
     this.isFavorite = false,
     this.isCookedToday = false,
@@ -35,16 +35,30 @@ class RecipeDetailsState {
     return servings / (base > 0 ? base : 4);
   }
 
-  bool isIngredientAvailable(RecipeIngredientModel ing) {
-    return availablePantryIds.contains(ing.ingredientId);
+  /// Total quantity of this ingredient currently available in the user's pantry.
+  double pantryQuantity(RecipeIngredientModel ing) {
+    return pantryQuantities[ing.ingredientId] ?? 0;
   }
 
+  /// Required quantity for this recipe after scaling by [servings].
   double scaledQuantity(RecipeIngredientModel ing) {
     return ing.quantity * scaleFactor;
   }
 
-  int ingredientCostEgp(RecipeIngredientModel ing) {
-    return (scaledQuantity(ing) * ing.avgPricePerUnit).round();
+  /// How much more of this ingredient is needed (0 if pantry has enough).
+  double missingQuantity(RecipeIngredientModel ing) {
+    final diff = scaledQuantity(ing) - pantryQuantity(ing);
+    return diff > 0.001 ? diff : 0;
+  }
+
+  /// True only if the pantry has at least the required scaled quantity.
+  bool isIngredientAvailable(RecipeIngredientModel ing) {
+    return missingQuantity(ing) == 0;
+  }
+
+  /// Cost of ONLY the missing portion of this ingredient.
+  int missingIngredientCostEgp(RecipeIngredientModel ing) {
+    return (missingQuantity(ing) * ing.avgPricePerUnit).round();
   }
 
   List<RecipeIngredientModel> get requiredIngredients {
@@ -67,9 +81,7 @@ class RecipeDetailsState {
   int get missingCostEgp {
     double total = 0;
     for (final ing in requiredIngredients) {
-      if (!isIngredientAvailable(ing)) {
-        total += scaledQuantity(ing) * ing.avgPricePerUnit;
-      }
+      total += missingQuantity(ing) * ing.avgPricePerUnit;
     }
     return total.round();
   }
@@ -77,9 +89,10 @@ class RecipeDetailsState {
   int get savedCostEgp {
     double total = 0;
     for (final ing in requiredIngredients) {
-      if (isIngredientAvailable(ing)) {
-        total += scaledQuantity(ing) * ing.avgPricePerUnit;
-      }
+      final needed = scaledQuantity(ing);
+      final have = pantryQuantity(ing);
+      final covered = have < needed ? have : needed;
+      total += covered * ing.avgPricePerUnit;
     }
     return total.round();
   }
@@ -98,7 +111,7 @@ class RecipeDetailsState {
   RecipeDetailsState copyWith({
     RecipeModel? recipe,
     int? servings,
-    Set<String>? availablePantryIds,
+    Map<String, double>? pantryQuantities,
     Set<String>? shoppingItemIds,
     bool? isFavorite,
     bool? isCookedToday,
@@ -114,7 +127,7 @@ class RecipeDetailsState {
     return RecipeDetailsState(
       recipe: recipe ?? this.recipe,
       servings: servings ?? this.servings,
-      availablePantryIds: availablePantryIds ?? this.availablePantryIds,
+      pantryQuantities: pantryQuantities ?? this.pantryQuantities,
       shoppingItemIds: shoppingItemIds ?? this.shoppingItemIds,
       isFavorite: isFavorite ?? this.isFavorite,
       isCookedToday: isCookedToday ?? this.isCookedToday,

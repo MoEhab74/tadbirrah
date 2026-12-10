@@ -222,6 +222,7 @@
     "in_shopping_list": "In Shopping List ✓",
     "available_status": "Available",
     "missing_status": "Missing • {cost} EGP",
+    "partial_pantry_hint": "You have {have} • need {need} more",
     "optional_badge": "Optional",
     "substitute_prefix": "Swap: {note}",
     "notes_title": "Your Cooking Notes",

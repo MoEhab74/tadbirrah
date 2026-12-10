@@ -130,9 +130,10 @@ class RecipeDetailsView extends StatelessWidget {
                               ingredientId: ing.ingredientId,
                               nameAr: ing.ingredient?.nameAr ?? '',
                               category: ing.ingredient?.category ?? '',
-                              quantity: state.scaledQuantity(ing),
+                              quantity: state.missingQuantity(ing),
                               unit: ing.unit,
-                              estimatedCostEgp: state.ingredientCostEgp(ing),
+                              estimatedCostEgp:
+                                  state.missingIngredientCostEgp(ing),
                             ),
                           )
                           .toList();

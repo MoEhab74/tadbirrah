@@ -60,13 +60,14 @@ class RecipeDetailsCubit extends Cubit<RecipeDetailsState> {
       },
     );
 
-    final Set<String> pantryIds = {};
+    final Map<String, double> pantryMap = {};
     pantryRes.fold(
       (_) {},
       (items) {
         for (final item in items) {
           if (item.ingredientId != null && item.quantity > 0) {
-            pantryIds.add(item.ingredientId!);
+            pantryMap[item.ingredientId!] =
+                (pantryMap[item.ingredientId!] ?? 0) + item.quantity;
           }
         }
       },
@@ -102,7 +103,7 @@ class RecipeDetailsCubit extends Cubit<RecipeDetailsState> {
 
     emit(state.copyWith(
       servings: initialServings,
-      availablePantryIds: pantryIds,
+      pantryQuantities: pantryMap,
       shoppingItemIds: shoppingIds,
       isFavorite: isFav,
       notes: notes,

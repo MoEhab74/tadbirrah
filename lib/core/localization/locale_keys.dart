@@ -228,6 +228,7 @@ abstract class LocaleKeys {
   static const recipeInShoppingList = 'recipe_details.in_shopping_list';
   static const recipeAvailableStatus = 'recipe_details.available_status';
   static const recipeMissingStatus = 'recipe_details.missing_status';
+  static const recipePartialPantryHint = 'recipe_details.partial_pantry_hint';
   static const recipeOptionalBadge = 'recipe_details.optional_badge';
   static const recipeSubstitutePrefix = 'recipe_details.substitute_prefix';
   static const recipeNotesTitle = 'recipe_details.notes_title';
