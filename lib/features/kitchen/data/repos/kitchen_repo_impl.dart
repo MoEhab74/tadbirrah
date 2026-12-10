@@ -92,6 +92,22 @@ class KitchenRepoImpl implements KitchenRepo {
       return const Left(ErrorModel(errorMessage: 'يرجى تسجيل الدخول أولاً.'));
     }
 
+    // Ensure tiny quantities (e.g. 0.03 kg garlic) don't appear as 0.0
+    final safeQuantity = quantity < 0.1 ? 0.1 : quantity;
+
+    // Smart merge: if this ingredient is already in the pantry, increase its quantity
+    // instead of creating a duplicate row.
+    final cachedPantry = await appDatabase.getAllCachedPantryItems();
+    final existingIndex =
+        cachedPantry.indexWhere((e) => e.ingredientId == ingredientId);
+    if (existingIndex != -1) {
+      final existing = cachedPantry[existingIndex];
+      return updatePantryItem(
+        id: existing.id,
+        quantity: existing.quantity + safeQuantity,
+      );
+    }
+
     // 1) Generate UUID locally so local & remote rows share the exact same ID
     final newId = _uuid.v4();
     final cachedIng = await appDatabase.getCachedIngredientById(ingredientId);
@@ -99,7 +115,7 @@ class KitchenRepoImpl implements KitchenRepo {
       id: newId,
       householdId: userId,
       ingredientId: ingredientId,
-      quantity: quantity,
+      quantity: safeQuantity,
       unit: unit,
       storageLocation: storageLocation,
       expiryDate: expiryDate,
@@ -123,7 +139,7 @@ class KitchenRepoImpl implements KitchenRepo {
       'id': newId,
       'household_id': userId,
       'ingredient_id': ingredientId,
-      'quantity': quantity,
+      'quantity': safeQuantity,
       'unit': unit,
       'storage_location': storageLocation,
       if (expiryDate != null)
