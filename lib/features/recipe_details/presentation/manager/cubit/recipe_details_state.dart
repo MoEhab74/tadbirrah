@@ -4,6 +4,7 @@ class RecipeDetailsState {
   final RecipeModel? recipe;
   final int servings;
   final Set<String> availablePantryIds;
+  final Set<String> shoppingItemIds;
   final bool isFavorite;
   final bool isCookedToday;
   final List<CookingNoteModel> notes;
@@ -17,6 +18,7 @@ class RecipeDetailsState {
     this.recipe,
     this.servings = 4,
     this.availablePantryIds = const {},
+    this.shoppingItemIds = const {},
     this.isFavorite = false,
     this.isCookedToday = false,
     this.notes = const [],
@@ -84,10 +86,20 @@ class RecipeDetailsState {
 
   int get missingCount => totalRequiredCount - availableRequiredCount;
 
+  /// True when every missing required ingredient is already in the shopping list.
+  bool get areMissingItemsInShopping {
+    final missing = requiredIngredients
+        .where((ing) => !isIngredientAvailable(ing))
+        .toList();
+    if (missing.isEmpty) return false;
+    return missing.every((ing) => shoppingItemIds.contains(ing.ingredientId));
+  }
+
   RecipeDetailsState copyWith({
     RecipeModel? recipe,
     int? servings,
     Set<String>? availablePantryIds,
+    Set<String>? shoppingItemIds,
     bool? isFavorite,
     bool? isCookedToday,
     List<CookingNoteModel>? notes,
@@ -103,6 +115,7 @@ class RecipeDetailsState {
       recipe: recipe ?? this.recipe,
       servings: servings ?? this.servings,
       availablePantryIds: availablePantryIds ?? this.availablePantryIds,
+      shoppingItemIds: shoppingItemIds ?? this.shoppingItemIds,
       isFavorite: isFavorite ?? this.isFavorite,
       isCookedToday: isCookedToday ?? this.isCookedToday,
       notes: notes ?? this.notes,

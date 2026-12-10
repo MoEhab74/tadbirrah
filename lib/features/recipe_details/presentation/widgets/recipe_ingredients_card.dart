@@ -53,9 +53,13 @@ class RecipeIngredientsCard extends StatelessWidget {
                   tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                 ),
                 child: Text(
-                  LocaleKeys.recipeAddMissingToShopping.tr(),
+                  state.areMissingItemsInShopping
+                      ? LocaleKeys.recipeInShoppingList.tr()
+                      : LocaleKeys.recipeAddMissingToShopping.tr(),
                   style: AppTextStyles.semiBold12.copyWith(
-                    color: context.accentPrimary,
+                    color: state.areMissingItemsInShopping
+                        ? context.oliveBadgeText
+                        : context.accentPrimary,
                     fontWeight: FontWeight.w700,
                   ),
                 ),

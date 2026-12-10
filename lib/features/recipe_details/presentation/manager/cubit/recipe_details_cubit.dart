@@ -6,6 +6,7 @@ import 'package:tadbirrah/features/home/data/models/recipe_model.dart';
 import 'package:tadbirrah/features/kitchen/data/repos/kitchen_repo.dart';
 import 'package:tadbirrah/features/recipe_details/data/models/cooking_note_model.dart';
 import 'package:tadbirrah/features/recipe_details/data/repos/recipe_details_repo.dart';
+import 'package:tadbirrah/features/shopping_list/data/repos/shopping_repo.dart';
 
 part 'recipe_details_state.dart';
 
@@ -14,12 +15,14 @@ class RecipeDetailsCubit extends Cubit<RecipeDetailsState> {
   final HouseholdRepo householdRepo;
   final KitchenRepo kitchenRepo;
   final FavoritesRepo favoritesRepo;
+  final ShoppingRepo shoppingRepo;
 
   RecipeDetailsCubit({
     required this.recipeDetailsRepo,
     required this.householdRepo,
     required this.kitchenRepo,
     required this.favoritesRepo,
+    required this.shoppingRepo,
   }) : super(const RecipeDetailsState());
 
   Future<void> loadRecipe(RecipeModel recipe) async {
@@ -36,12 +39,14 @@ class RecipeDetailsCubit extends Cubit<RecipeDetailsState> {
     final favoritesFuture = favoritesRepo.getFavoriteRecipeIds();
     final notesFuture = recipeDetailsRepo.getCookingNotes(recipe.id);
     final cookedTodayFuture = recipeDetailsRepo.isCookedToday(recipe.id);
+    final shoppingFuture = shoppingRepo.getItems();
 
     final householdRes = await householdFuture;
     final pantryRes = await pantryFuture;
     final favoritesRes = await favoritesFuture;
     final notesRes = await notesFuture;
     final cookedTodayRes = await cookedTodayFuture;
+    final shoppingRes = await shoppingFuture;
 
     if (isClosed) return;
 
@@ -85,9 +90,20 @@ class RecipeDetailsCubit extends Cubit<RecipeDetailsState> {
       (logged) => cookedToday = logged,
     );
 
+    final Set<String> shoppingIds = {};
+    shoppingRes.fold(
+      (_) {},
+      (items) {
+        for (final item in items) {
+          shoppingIds.add(item.ingredientId);
+        }
+      },
+    );
+
     emit(state.copyWith(
       servings: initialServings,
       availablePantryIds: pantryIds,
+      shoppingItemIds: shoppingIds,
       isFavorite: isFav,
       notes: notes,
       isCookedToday: cookedToday,

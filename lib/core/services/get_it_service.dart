@@ -240,6 +240,7 @@ Future<void> setupGetIt() async {
       householdRepo: getIt<HouseholdRepo>(),
       kitchenRepo: getIt<KitchenRepo>(),
       favoritesRepo: getIt<FavoritesRepo>(),
+      shoppingRepo: getIt<ShoppingRepo>(),
     ),
   );
 

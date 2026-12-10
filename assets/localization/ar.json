@@ -219,6 +219,7 @@
     "servings_count": "{count} أفراد",
     "ingredients_title": "المكونات",
     "add_missing_to_shopping": "+ نقل الناقص للمشتريات",
+    "in_shopping_list": "في المشتريات ✓",
     "available_status": "متوفر",
     "missing_status": "ناقص • {cost} ج.م",
     "optional_badge": "اختياري",

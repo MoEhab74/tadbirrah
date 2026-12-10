@@ -1,12 +1,16 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:tadbirrah/core/localization/locale_keys.dart';
+import 'package:tadbirrah/core/routing/app_routes.dart';
+import 'package:tadbirrah/core/services/get_it_service.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
 import 'package:tadbirrah/core/theme/styles/theme_extensions.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
+import 'package:tadbirrah/features/shopping_list/data/repos/shopping_repo.dart';
 
 class FamilyTopBar extends StatelessWidget {
   const FamilyTopBar({
@@ -65,6 +69,68 @@ class FamilyTopBar extends StatelessWidget {
             ],
           ),
         ),
+        // Shopping List button with live item count badge
+        ValueListenableBuilder<int>(
+          valueListenable: getIt<ShoppingRepo>().itemsCountNotifier,
+          builder: (context, count, _) {
+            return Stack(
+              clipBehavior: Clip.none,
+              children: [
+                InkWell(
+                  onTap: () => context.push(AppRoutes.shoppingList),
+                  borderRadius: BorderRadius.circular(100.r),
+                  child: Container(
+                    width: 40.w,
+                    height: 40.w,
+                    decoration: BoxDecoration(
+                      color: context.cardBg,
+                      shape: BoxShape.circle,
+                      border: Border.all(color: context.cardBorder),
+                    ),
+                    child: Center(
+                      child: HugeIcon(
+                        icon: HugeIcons.strokeRoundedShoppingBasket01,
+                        size: 19.sp,
+                        color: context.textPrimary,
+                      ),
+                    ),
+                  ),
+                ),
+                if (count > 0)
+                  PositionedDirectional(
+                    top: -2.h,
+                    end: -2.w,
+                    child: Container(
+                      constraints: BoxConstraints(
+                        minWidth: 18.w,
+                        minHeight: 18.w,
+                      ),
+                      padding: EdgeInsets.symmetric(horizontal: 4.w),
+                      decoration: BoxDecoration(
+                        color: AppColors.primary,
+                        borderRadius: BorderRadius.circular(100.r),
+                        border: Border.all(
+                          color: context.scaffoldBg,
+                          width: 1.5,
+                        ),
+                      ),
+                      child: Center(
+                        child: Text(
+                          count > 9 ? '9+' : '$count',
+                          style: AppTextStyles.semiBold12.copyWith(
+                            fontSize: 10.sp,
+                            color: AppColors.onPrimary,
+                            height: 1.1,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            );
+          },
+        ),
+        const AppSizedBox(width: 8),
         InkWell(
           onTap: onNotificationsTap,
           borderRadius: BorderRadius.circular(100.r),

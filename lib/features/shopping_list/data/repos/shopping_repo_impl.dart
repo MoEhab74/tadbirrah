@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:dartz/dartz.dart';
+import 'package:flutter/foundation.dart';
 import 'package:tadbirrah/core/cache/cache_helper.dart';
 import 'package:tadbirrah/core/errors/errors/error_model.dart';
 import 'package:tadbirrah/features/shopping_list/data/models/shopping_item_model.dart';
@@ -7,6 +8,15 @@ import 'package:tadbirrah/features/shopping_list/data/repos/shopping_repo.dart';
 
 class ShoppingRepoImpl implements ShoppingRepo {
   static const storageKey = 'shopping_list_items';
+
+  final ValueNotifier<int> _itemsCount = ValueNotifier<int>(0);
+
+  ShoppingRepoImpl() {
+    _itemsCount.value = _readLocal().length;
+  }
+
+  @override
+  ValueListenable<int> get itemsCountNotifier => _itemsCount;
 
   List<ShoppingItemModel> _readLocal() {
     final raw = CacheHelper.getString(key: storageKey);
@@ -21,6 +31,7 @@ class ShoppingRepoImpl implements ShoppingRepo {
   Future<void> _saveLocal(List<ShoppingItemModel> items) async {
     final encoded = jsonEncode(items.map((e) => e.toJson()).toList());
     await CacheHelper.saveData(key: storageKey, value: encoded);
+    _itemsCount.value = items.length;
   }
 
   @override

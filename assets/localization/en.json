@@ -219,6 +219,7 @@
     "servings_count": "{count} servings",
     "ingredients_title": "Ingredients",
     "add_missing_to_shopping": "+ Add missing to list",
+    "in_shopping_list": "In Shopping List ✓",
     "available_status": "Available",
     "missing_status": "Missing • {cost} EGP",
     "optional_badge": "Optional",

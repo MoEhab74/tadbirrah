@@ -109,8 +109,22 @@ class RecipeDetailsView extends StatelessWidget {
                   RecipeIngredientsCard(
                     state: state,
                     onAddMissingToShoppingTap: () async {
-                      final missingItems = state.requiredIngredients
-                          .where((ing) => !state.isIngredientAvailable(ing))
+                      if (state.missingCount == 0) {
+                        AppSnackBar.showSuccess(
+                          context,
+                          message: LocaleKeys.recipeNoMissingItems.tr(),
+                        );
+                        return;
+                      }
+
+                      // Only add missing ingredients that aren't already in the shopping list.
+                      final newMissingItems = state.requiredIngredients
+                          .where(
+                            (ing) =>
+                                !state.isIngredientAvailable(ing) &&
+                                !state.shoppingItemIds
+                                    .contains(ing.ingredientId),
+                          )
                           .map(
                             (ing) => ShoppingItemModel(
                               ingredientId: ing.ingredientId,
@@ -123,24 +137,19 @@ class RecipeDetailsView extends StatelessWidget {
                           )
                           .toList();
 
-                      if (missingItems.isEmpty) {
+                      if (newMissingItems.isNotEmpty) {
+                        await getIt<ShoppingRepo>()
+                            .addOrMergeItems(newMissingItems);
+                        if (!context.mounted) return;
                         AppSnackBar.showSuccess(
                           context,
-                          message: LocaleKeys.recipeNoMissingItems.tr(),
+                          message: LocaleKeys.shoppingAddedFromRecipe.tr(
+                            namedArgs: {'count': '${newMissingItems.length}'},
+                          ),
                         );
-                        return;
                       }
 
-                      await getIt<ShoppingRepo>().addOrMergeItems(missingItems);
                       if (!context.mounted) return;
-
-                      AppSnackBar.showSuccess(
-                        context,
-                        message: LocaleKeys.shoppingAddedFromRecipe.tr(
-                          namedArgs: {'count': '${missingItems.length}'},
-                        ),
-                      );
-
                       await Navigator.of(context).push(
                         MaterialPageRoute(
                           builder: (_) => BlocProvider(
@@ -151,7 +160,7 @@ class RecipeDetailsView extends StatelessWidget {
                         ),
                       );
 
-                      // Refresh recipe details in case bought items were moved to pantry
+                      // Refresh recipe details (updates pantry & shopping list status)
                       if (context.mounted) {
                         cubit.loadRecipe(recipe);
                       }
