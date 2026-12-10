@@ -26,6 +26,7 @@ class AuthCubit extends Cubit<AuthState> {
       email: email,
       password: password,
     );
+    if (isClosed) return;
     result.fold(
       (error) => emit(AuthFailure(errorMessage: error.errorMessage)),
       (user) => emit(AuthSuccess(user: user, isSignUp: false)),
@@ -43,6 +44,7 @@ class AuthCubit extends Cubit<AuthState> {
       email: email,
       password: password,
     );
+    if (isClosed) return;
     result.fold(
       (error) => emit(AuthFailure(errorMessage: error.errorMessage)),
       (user) => emit(AuthSuccess(user: user, isSignUp: true)),
@@ -52,6 +54,7 @@ class AuthCubit extends Cubit<AuthState> {
   Future<void> signInWithGoogle() async {
     emit(AuthLoading());
     final result = await _authRepo.signInWithGoogle();
+    if (isClosed) return;
     result.fold(
       (error) => emit(AuthFailure(errorMessage: error.errorMessage)),
       (user) => emit(AuthSuccess(user: user, isSignUp: false)),

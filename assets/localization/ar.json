@@ -73,7 +73,13 @@
     "winner_dialog_votes": "{votes} من {total} أصوات",
     "winner_dialog_tie_note": "كان في تعادل! اخترنا الأوفر والأقرب لمطبخكم",
     "winner_dialog_open_recipe": "افتح الوصفة",
-    "winner_dialog_new_vote": "تصويت جديد"
+    "winner_dialog_new_vote": "تصويت جديد",
+    "voting_no_extra_cost": "بدون تكلفة إضافية",
+    "voting_all_available": "كل المكونات متوفرة",
+    "voting_available_ratio": "{available} من {total} مكونات",
+    "voting_pick_one_first": "اختاروا أكلة واحدة على الأقل الأول",
+    "load_error": "تعذر تحميل بيانات العائلة حالياً",
+    "save_error": "تعذر حفظ التعديلات حالياً"
   },
   "home": {
     "offline_subtitle": "وصّلي بالإنترنت عشان نجيبلك اقتراحات النهارده على قد ميزانيتك ومطبخك.",
@@ -177,7 +183,30 @@
     "or_continue_with": "أو المتابعة عبر",
     "continue_with_google": "المتابعة باستخدام حساب Google",
     "one_account_title": "حساب واحد يكفي البيت كله",
-    "one_account_body": "سجّل حساب أسرتك مرة واحدة لإدارة المكونات والميزانية، وكل أفراد العيلة يقدروا يصوّتوا على غداء النهارده من نفس الموبايل."
+    "one_account_body": "سجّل حساب أسرتك مرة واحدة لإدارة المكونات والميزانية، وكل أفراد العيلة يقدروا يصوّتوا على غداء النهارده من نفس الموبايل.",
+    "reset_step_badge": "الخطوة {step} من 3",
+    "reset_email_title": "نسيت كلمة المرور؟",
+    "reset_email_subtitle": "ولا يهمك! اكتب البريد الإلكتروني المسجل بيه وهنبعتلك كود تحقق من 6 أرقام فوراً.",
+    "reset_send_code_cta": "إرسال كود التحقق",
+    "reset_remembered_prompt": "افتكرت كلمة المرور؟",
+    "reset_back_to_login": "رجوع لتسجيل الدخول",
+    "reset_otp_title": "اكتب كود التحقق",
+    "reset_otp_subtitle": "بعتنالك كود من 6 أرقام على {email}",
+    "reset_otp_label": "كود التحقق (6 أرقام)",
+    "reset_otp_incomplete_error": "من فضلك أدخل كود التحقق المكوّن من 6 أرقام",
+    "reset_resend_hint": "موصلش الكود؟",
+    "reset_resend_cta": "إعادة الإرسال",
+    "reset_resend_countdown": "إعادة الإرسال ({seconds}ث)",
+    "reset_verify_cta": "تحقق من الكود",
+    "reset_change_email": "تغيير البريد الإلكتروني",
+    "reset_new_pass_title": "كلمة مرور جديدة",
+    "reset_new_pass_subtitle": "اختار كلمة مرور جديدة وقوية عشان تحفظ بيانات بيتك ومطبخك بأمان.",
+    "reset_new_pass_label": "كلمة المرور الجديدة",
+    "reset_pass_rule": "يجب أن تكون 8 أحرف على الأقل",
+    "reset_save_pass_cta": "حفظ كلمة المرور",
+    "reset_code_sent_success": "تم إرسال كود التحقق لبريدك الإلكتروني",
+    "reset_code_verified_success": "تم التحقق من الكود بنجاح",
+    "reset_password_updated_success": "تم تغيير كلمة المرور بنجاح! يمكنك تسجيل الدخول الآن"
   },
   "onboarding": {
     "brand_name": "تدبيرة",
@@ -211,7 +240,14 @@
     "preferred_meals_title": "الأكلات المفضلة للأسرة",
     "disliked_section_title": "مكونات مش بنحبها (هنستبعدها تلقائياً)",
     "save_and_start": "حفظ ملف البيت وابدأ الاقتراحات",
-    "save_success": "تم حفظ ملف البيت بنجاح! أهلاً بيكم في تدبيرة"
+    "save_success": "تم حفظ ملف البيت بنجاح! أهلاً بيكم في تدبيرة",
+    "incomplete_error": "يرجى إكمال بيانات البيت والميزانية والأكلات المفضلة أولاً.",
+    "cat_casseroles": "طواجن وصواني فرن",
+    "cat_chicken": "فراخ ودواجن",
+    "cat_budget": "أكلات اقتصادية",
+    "cat_traditional": "شعبي وطبيخ",
+    "cat_quick": "سريعة (٣٠ د)",
+    "cat_meat": "لحوم"
   },
   "recipe_details": {
     "match_badge": "{percent}٪ متوفر في مطبخك",

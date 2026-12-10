@@ -246,6 +246,86 @@ class AuthRepoImpl implements AuthRepo {
     }
   }
 
+  @override
+  Future<Either<ErrorModel, void>> sendPasswordResetOtp({
+    required String email,
+  }) async {
+    try {
+      await supabaseClient.auth.resetPasswordForEmail(email.trim());
+      return const Right(null);
+    } on AuthException catch (e) {
+      return Left(
+        ErrorModel(
+          statusCode: int.tryParse(e.statusCode ?? ''),
+          errorMessage: _mapAuthErrorMessage(e.message),
+        ),
+      );
+    } catch (_) {
+      return const Left(
+        ErrorModel(
+          errorMessage: 'تعذر إرسال كود التحقق، تأكد من الاتصال بالإنترنت.',
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<Either<ErrorModel, void>> verifyPasswordResetOtp({
+    required String email,
+    required String token,
+  }) async {
+    try {
+      await supabaseClient.auth.verifyOTP(
+        email: email.trim(),
+        token: token.trim(),
+        type: OtpType.recovery,
+      );
+      return const Right(null);
+    } on AuthException catch (e) {
+      return Left(
+        ErrorModel(
+          statusCode: int.tryParse(e.statusCode ?? ''),
+          errorMessage: _mapAuthErrorMessage(e.message),
+        ),
+      );
+    } catch (_) {
+      return const Left(
+        ErrorModel(
+          errorMessage: 'تعذر التحقق من الكود، حاول مرة أخرى.',
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<Either<ErrorModel, void>> updatePassword({
+    required String newPassword,
+  }) async {
+    try {
+      await supabaseClient.auth.updateUser(
+        UserAttributes(password: newPassword),
+      );
+      // Sign out the temporary recovery session so the user signs in cleanly.
+      try {
+        await supabaseClient.auth.signOut();
+      } catch (_) {}
+      return const Right(null);
+    } on AuthException catch (e) {
+      return Left(
+        ErrorModel(
+          statusCode: int.tryParse(e.statusCode ?? ''),
+          errorMessage: _mapAuthErrorMessage(e.message),
+        ),
+      );
+    } catch (_) {
+      return const Left(
+        ErrorModel(
+          errorMessage: 'تعذر تحديث كلمة المرور، حاول مرة أخرى.',
+        ),
+      );
+    }
+  }
+
   Future<bool> _syncHouseholdSetupStatus(String userId) async {
     try {
       final data = await supabaseClient
@@ -281,8 +361,21 @@ class AuthRepoImpl implements AuthRepo {
     if (lower.contains('password should be at least')) {
       return 'كلمة المرور ضعيفة، يجب أن تكون 6 أحرف على الأقل.';
     }
-    if (lower.contains('rate limit')) {
+    if (lower.contains('rate limit') || lower.contains('for security purposes')) {
       return 'حاولت كثيراً، انتظر لحظة ثم حاول مرة أخرى.';
+    }
+    if (lower.contains('token has expired') ||
+        lower.contains('otp_expired') ||
+        lower.contains('invalid') && lower.contains('token')) {
+      return 'كود التحقق غير صحيح أو منتهي الصلاحية.';
+    }
+    if (lower.contains('different from the old password') ||
+        lower.contains('same_password')) {
+      return 'كلمة المرور الجديدة يجب أن تختلف عن القديمة.';
+    }
+    if (lower.contains('error sending recovery email') ||
+        lower.contains('unexpected_failure')) {
+      return 'تعذر إرسال بريد التحقق حالياً، حاول مرة أخرى بعد قليل.';
     }
     return message;
   }

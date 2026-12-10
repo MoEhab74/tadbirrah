@@ -1,7 +1,4 @@
-import 'package:dio/dio.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get_it/get_it.dart';
-import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:tadbirrah/core/cache/cache_helper.dart';
 import 'package:tadbirrah/core/database/app_database.dart';
@@ -12,6 +9,7 @@ import 'package:tadbirrah/core/theme/theme_cubit.dart';
 import 'package:tadbirrah/features/auth/data/repos/auth_repo.dart';
 import 'package:tadbirrah/features/auth/data/repos/auth_repo_impl.dart';
 import 'package:tadbirrah/features/auth/presentation/manager/cubit/auth_cubit.dart';
+import 'package:tadbirrah/features/auth/presentation/manager/cubit/forgot_password_cubit.dart';
 import 'package:tadbirrah/core/shared/household/cubit/household_cubit.dart';
 import 'package:tadbirrah/core/shared/household/data/repos/household_repo.dart';
 import 'package:tadbirrah/core/shared/household/data/repos/household_repo_impl.dart';
@@ -38,11 +36,6 @@ import 'package:tadbirrah/features/shopping_list/data/repos/shopping_repo.dart';
 import 'package:tadbirrah/features/shopping_list/data/repos/shopping_repo_impl.dart';
 import 'package:tadbirrah/features/shopping_list/presentation/manager/cubit/shopping_cubit.dart';
 
-import '../api/api_consumer.dart';
-import '../api/api_endpoints.dart';
-import '../api/dio_consumer.dart';
-import '../api/dio_interceptor.dart';
-import '../cache/secure_cache_helper.dart';
 import 'logged_in_service.dart';
 import 'onboarding_service.dart';
 
@@ -50,14 +43,6 @@ final getIt = GetIt.instance;
 
 Future<void> setupGetIt() async {
   // Storage
-  getIt.registerLazySingleton<FlutterSecureStorage>(
-    () => const FlutterSecureStorage(),
-  );
-
-  getIt.registerLazySingleton<SecureCacheHelper>(
-    () => SecureCacheHelper(secureStorage: getIt<FlutterSecureStorage>()),
-  );
-
   getIt.registerLazySingleton<CacheHelper>(
     () => CacheHelper(),
   );
@@ -93,45 +78,6 @@ Future<void> setupGetIt() async {
     ),
   );
 
-  // Dio & Interceptors
-  getIt.registerLazySingleton<DioInterceptor>(
-    () => DioInterceptor(secureCacheHelper: getIt<SecureCacheHelper>()),
-  );
-
-  getIt.registerLazySingleton<PrettyDioLogger>(
-    () => PrettyDioLogger(
-      requestHeader: true,
-      requestBody: true,
-      responseBody: true,
-      responseHeader: false,
-      error: true,
-      compact: true,
-    ),
-  );
-
-  getIt.registerLazySingleton<Dio>(() {
-    final dio = Dio(
-      BaseOptions(
-        baseUrl: ApiEndpoints.supabaseUrl,
-        connectTimeout: ApiEndpoints.connectTimeout,
-        receiveTimeout: ApiEndpoints.receiveTimeout,
-        sendTimeout: ApiEndpoints.sendTimeout,
-      ),
-    );
-
-    dio.interceptors.addAll([
-      getIt<DioInterceptor>(),
-      getIt<PrettyDioLogger>(),
-    ]);
-
-    return dio;
-  });
-
-  // API Consumer
-  getIt.registerLazySingleton<ApiConsumer>(
-    () => DioConsumer(dio: getIt<Dio>()),
-  );
-
   // Supabase Instance to be used across the app for authentication and database operations
   getIt.registerLazySingleton<SupabaseClient>(() => Supabase.instance.client);
 
@@ -147,6 +93,10 @@ Future<void> setupGetIt() async {
 
   getIt.registerFactory<AuthCubit>(
     () => AuthCubit(getIt<AuthRepo>()),
+  );
+
+  getIt.registerFactory<ForgotPasswordCubit>(
+    () => ForgotPasswordCubit(getIt<AuthRepo>()),
   );
 
   // Shared Household

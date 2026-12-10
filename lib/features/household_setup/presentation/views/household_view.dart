@@ -26,14 +26,14 @@ class HouseholdView extends StatefulWidget {
 class _HouseholdViewState extends State<HouseholdView> {
   final _nameController = TextEditingController();
 
-  static const Map<String, String> _previewCategories = {
-    'طواجن': 'طواجن وصواني فرن',
-    'فراخ': 'فراخ ودواجن',
-    'اقتصادي': 'أكلات اقتصادية',
-    'شعبي': 'شعبي وطبيخ',
-    'سريع': 'سريعة (٣٠ د)',
-    'لحوم': 'لحوم',
-  };
+  Map<String, String> get _previewCategories => {
+        'طواجن': LocaleKeys.setupCatCasseroles.tr(),
+        'فراخ': LocaleKeys.setupCatChicken.tr(),
+        'اقتصادي': LocaleKeys.setupCatBudget.tr(),
+        'شعبي': LocaleKeys.setupCatTraditional.tr(),
+        'سريع': LocaleKeys.setupCatQuick.tr(),
+        'لحوم': LocaleKeys.setupCatMeat.tr(),
+      };
 
   @override
   void initState() {

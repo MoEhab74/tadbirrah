@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:dartz/dartz.dart';
 import 'package:drift/drift.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:tadbirrah/core/cache/cache_helper.dart';
 import 'package:tadbirrah/core/database/app_database.dart';
 import 'package:tadbirrah/core/errors/errors/error_model.dart';
 import 'package:tadbirrah/core/shared/household/data/models/household_model.dart';
@@ -54,10 +55,12 @@ class HouseholdRepoImpl implements HouseholdRepo {
     }
   }
 
+  static const _ingredientsLastSyncKey = 'ingredients_catalog_last_sync_ms';
+  static const _catalogRefreshInterval = Duration(hours: 24);
+
   @override
   Future<Either<ErrorModel, List<IngredientModel>>> getAllIngredients() async {
-    // 1) Get all cached ingredients from the local database first without making a network request to Supabase.
-    // This is faster and works offline.
+    // 1) Return cached ingredients immediately (0ms, works offline).
     final cached = await appDatabase.getAllCachedIngredients();
     if (cached.isNotEmpty) {
       final models = cached
@@ -71,37 +74,18 @@ class HouseholdRepoImpl implements HouseholdRepo {
             ),
           )
           .toList();
+
+      // Refresh catalog silently in the background if older than 24h so price
+      // updates or newly added catalog items eventually reach the device.
+      if (_isCatalogStale()) {
+        unawaited(_refreshIngredientsFromSupabase());
+      }
       return Right(models);
     }
 
-    // 2) If no cached ingredients are found, fetch from Supabase and cache them locally for future use.
+    // 2) First run (empty cache): fetch from Supabase and cache locally.
     try {
-      final response = await supabaseClient
-          .from('ingredients')
-          .select()
-          .order('name_ar', ascending: true);
-
-      final ingredients = (response as List<dynamic>)
-          .map((json) => IngredientModel.fromJson(json as Map<String, dynamic>))
-          .toList();
-
-      // Map the fetched ingredients to Drift companions and save them in the local database for offline access.
-      final companions = ingredients
-          .map(
-            (item) => CachedIngredientsCompanion.insert(
-              id: item.id,
-              nameAr: item.nameAr,
-              category: item.category,
-              defaultUnit: item.defaultUnit,
-              avgPricePerUnit: Value(item.avgPricePerUnit),
-            ),
-          )
-          .toList();
-
-      await appDatabase.saveIngredients(
-        companions,
-      );
-
+      final ingredients = await _refreshIngredientsFromSupabase();
       return Right(ingredients);
     } on PostgrestException catch (e) {
       return Left(
@@ -117,6 +101,43 @@ class HouseholdRepoImpl implements HouseholdRepo {
         ),
       );
     }
+  }
+
+  bool _isCatalogStale() {
+    final lastMs = CacheHelper.getInt(key: _ingredientsLastSyncKey);
+    if (lastMs == null) return true;
+    final age = DateTime.now().millisecondsSinceEpoch - lastMs;
+    return age >= _catalogRefreshInterval.inMilliseconds;
+  }
+
+  Future<List<IngredientModel>> _refreshIngredientsFromSupabase() async {
+    final response = await supabaseClient
+        .from('ingredients')
+        .select()
+        .order('name_ar', ascending: true);
+
+    final ingredients = (response as List<dynamic>)
+        .map((json) => IngredientModel.fromJson(json as Map<String, dynamic>))
+        .toList();
+
+    final companions = ingredients
+        .map(
+          (item) => CachedIngredientsCompanion.insert(
+            id: item.id,
+            nameAr: item.nameAr,
+            category: item.category,
+            defaultUnit: item.defaultUnit,
+            avgPricePerUnit: Value(item.avgPricePerUnit),
+          ),
+        )
+        .toList();
+
+    await appDatabase.saveIngredients(companions);
+    await CacheHelper.saveData(
+      key: _ingredientsLastSyncKey,
+      value: DateTime.now().millisecondsSinceEpoch,
+    );
+    return ingredients;
   }
 
   @override

@@ -1,4 +1,6 @@
 import 'package:bloc/bloc.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/services/household_setup_service.dart';
 import 'package:tadbirrah/core/shared/household/data/models/ingredient_model.dart';
 import 'package:tadbirrah/core/shared/household/data/repos/household_repo.dart';
@@ -18,6 +20,7 @@ class HouseholdSetupCubit extends Cubit<HouseholdSetupState> {
     if (state.allIngredients.isNotEmpty) return;
     emit(state.copyWith(isLoadingIngredients: true));
     final result = await householdRepo.getAllIngredients();
+    if (isClosed) return;
     result.fold(
       (error) => emit(state.copyWith(isLoadingIngredients: false)),
       (ingredients) {
@@ -88,7 +91,7 @@ class HouseholdSetupCubit extends Cubit<HouseholdSetupState> {
     if (!state.isFormComplete) {
       emit(state.copyWith(
         status: HouseholdSetupStatus.failure,
-        errorMessage: 'يرجى إكمال بيانات البيت والميزانية والأكلات المفضلة أولاً.',
+        errorMessage: LocaleKeys.setupIncompleteError.tr(),
       ));
       return;
     }
@@ -101,6 +104,7 @@ class HouseholdSetupCubit extends Cubit<HouseholdSetupState> {
       preferredCategories: state.selectedCategories.toList(),
       dislikedIngredientIds: state.dislikedIngredientIds.toList(),
     );
+    if (isClosed) return;
     await result.fold(
       (error) async {
         emit(state.copyWith(
@@ -110,6 +114,7 @@ class HouseholdSetupCubit extends Cubit<HouseholdSetupState> {
       },
       (_) async {
         await householdSetupService.setHouseholdSetupScreenSeen();
+        if (isClosed) return;
         emit(state.copyWith(status: HouseholdSetupStatus.success));
       },
     );

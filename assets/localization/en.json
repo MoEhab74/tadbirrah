@@ -73,7 +73,13 @@
     "winner_dialog_votes": "{votes} of {total} votes",
     "winner_dialog_tie_note": "It was a tie! We picked the best fit for your kitchen",
     "winner_dialog_open_recipe": "Open Recipe",
-    "winner_dialog_new_vote": "New Vote"
+    "winner_dialog_new_vote": "New Vote",
+    "voting_no_extra_cost": "No extra cost",
+    "voting_all_available": "All ingredients ready",
+    "voting_available_ratio": "{available} of {total} ingredients",
+    "voting_pick_one_first": "Pick at least one meal first",
+    "load_error": "Could not load family data right now",
+    "save_error": "Could not save changes right now"
   },
   "home": {
     "offline_subtitle": "Connect to the internet to load today's suggestions tailored to your budget and kitchen.",
@@ -177,7 +183,30 @@
     "or_continue_with": "Or continue with",
     "continue_with_google": "Continue with Google",
     "one_account_title": "One account for the whole home",
-    "one_account_body": "Sign up once to manage pantry items and budget, and everyone in the family can vote on lunch from the same phone."
+    "one_account_body": "Sign up once to manage pantry items and budget, and everyone in the family can vote on lunch from the same phone.",
+    "reset_step_badge": "Step {step} of 3",
+    "reset_email_title": "Forgot Password?",
+    "reset_email_subtitle": "No worries! Enter your registered email and we will send you a 6-digit verification code.",
+    "reset_send_code_cta": "Send Verification Code",
+    "reset_remembered_prompt": "Remembered your password?",
+    "reset_back_to_login": "Back to Login",
+    "reset_otp_title": "Enter Verification Code",
+    "reset_otp_subtitle": "We sent a 6-digit code to {email}",
+    "reset_otp_label": "Verification Code (6 digits)",
+    "reset_otp_incomplete_error": "Please enter the full 6-digit verification code",
+    "reset_resend_hint": "Didn't receive it?",
+    "reset_resend_cta": "Resend Code",
+    "reset_resend_countdown": "Resend ({seconds}s)",
+    "reset_verify_cta": "Verify Code",
+    "reset_change_email": "Change email address",
+    "reset_new_pass_title": "Create New Password",
+    "reset_new_pass_subtitle": "Choose a strong new password to keep your household & kitchen data safe.",
+    "reset_new_pass_label": "New Password",
+    "reset_pass_rule": "Must be at least 8 characters",
+    "reset_save_pass_cta": "Save New Password",
+    "reset_code_sent_success": "Verification code sent to your email",
+    "reset_code_verified_success": "Code verified successfully",
+    "reset_password_updated_success": "Password updated! You can now log in"
   },
   "onboarding": {
     "brand_name": "Tadbirrah",
@@ -211,7 +240,14 @@
     "preferred_meals_title": "Family's Favorite Categories",
     "disliked_section_title": "Disliked ingredients (excluded automatically)",
     "save_and_start": "Save Profile & Start Suggestions",
-    "save_success": "Household profile saved! Welcome to Tadbirrah"
+    "save_success": "Household profile saved! Welcome to Tadbirrah",
+    "incomplete_error": "Please complete your home name, budget, and preferred meals first.",
+    "cat_casseroles": "Oven & Casseroles",
+    "cat_chicken": "Chicken & Poultry",
+    "cat_budget": "Budget-Friendly",
+    "cat_traditional": "Traditional Egyptian",
+    "cat_quick": "Quick (30 min)",
+    "cat_meat": "Meats"
   },
   "recipe_details": {
     "match_badge": "{percent}% in your kitchen",

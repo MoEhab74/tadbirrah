@@ -19,4 +19,17 @@ abstract class AuthRepo {
   Future<Either<ErrorModel, void>> logout();
 
   Future<Either<ErrorModel, void>> deleteAccount();
+
+  Future<Either<ErrorModel, void>> sendPasswordResetOtp({
+    required String email,
+  });
+
+  Future<Either<ErrorModel, void>> verifyPasswordResetOtp({
+    required String email,
+    required String token,
+  });
+
+  Future<Either<ErrorModel, void>> updatePassword({
+    required String newPassword,
+  });
 }

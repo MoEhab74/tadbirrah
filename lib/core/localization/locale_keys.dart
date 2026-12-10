@@ -80,6 +80,12 @@ abstract class LocaleKeys {
   static const familyWinnerDialogOpenRecipe =
       'family.winner_dialog_open_recipe';
   static const familyWinnerDialogNewVote = 'family.winner_dialog_new_vote';
+  static const familyVotingNoExtraCost = 'family.voting_no_extra_cost';
+  static const familyVotingAllAvailable = 'family.voting_all_available';
+  static const familyVotingAvailableRatio = 'family.voting_available_ratio';
+  static const familyVotingPickOneFirst = 'family.voting_pick_one_first';
+  static const familyLoadError = 'family.load_error';
+  static const familySaveError = 'family.save_error';
 
   // Home feature keys
   static const homeOfflineSubtitle = 'home.offline_subtitle';
@@ -184,6 +190,31 @@ abstract class LocaleKeys {
   static const authContinueWithGoogle = 'auth.continue_with_google';
   static const authOneAccountTitle = 'auth.one_account_title';
   static const authOneAccountBody = 'auth.one_account_body';
+  static const authResetStepBadge = 'auth.reset_step_badge';
+  static const authResetEmailTitle = 'auth.reset_email_title';
+  static const authResetEmailSubtitle = 'auth.reset_email_subtitle';
+  static const authResetSendCodeCta = 'auth.reset_send_code_cta';
+  static const authResetRememberedPrompt = 'auth.reset_remembered_prompt';
+  static const authResetBackToLogin = 'auth.reset_back_to_login';
+  static const authResetOtpTitle = 'auth.reset_otp_title';
+  static const authResetOtpSubtitle = 'auth.reset_otp_subtitle';
+  static const authResetOtpLabel = 'auth.reset_otp_label';
+  static const authResetOtpIncompleteError = 'auth.reset_otp_incomplete_error';
+  static const authResetResendHint = 'auth.reset_resend_hint';
+  static const authResetResendCta = 'auth.reset_resend_cta';
+  static const authResetResendCountdown = 'auth.reset_resend_countdown';
+  static const authResetVerifyCta = 'auth.reset_verify_cta';
+  static const authResetChangeEmail = 'auth.reset_change_email';
+  static const authResetNewPassTitle = 'auth.reset_new_pass_title';
+  static const authResetNewPassSubtitle = 'auth.reset_new_pass_subtitle';
+  static const authResetNewPassLabel = 'auth.reset_new_pass_label';
+  static const authResetPassRule = 'auth.reset_pass_rule';
+  static const authResetSavePassCta = 'auth.reset_save_pass_cta';
+  static const authResetCodeSentSuccess = 'auth.reset_code_sent_success';
+  static const authResetCodeVerifiedSuccess =
+      'auth.reset_code_verified_success';
+  static const authResetPasswordUpdatedSuccess =
+      'auth.reset_password_updated_success';
 
   // Onboarding feature keys
   static const onboardingBrandName = 'onboarding.brand_name';
@@ -218,6 +249,13 @@ abstract class LocaleKeys {
   static const setupDislikedSectionTitle = 'setup.disliked_section_title';
   static const setupSaveAndStart = 'setup.save_and_start';
   static const setupSaveSuccess = 'setup.save_success';
+  static const setupIncompleteError = 'setup.incomplete_error';
+  static const setupCatCasseroles = 'setup.cat_casseroles';
+  static const setupCatChicken = 'setup.cat_chicken';
+  static const setupCatBudget = 'setup.cat_budget';
+  static const setupCatTraditional = 'setup.cat_traditional';
+  static const setupCatQuick = 'setup.cat_quick';
+  static const setupCatMeat = 'setup.cat_meat';
 
   // Recipe Details keys
   static const recipeMatchBadge = 'recipe_details.match_badge';

@@ -126,7 +126,7 @@ class FamilyCubit extends Cubit<FamilyState> {
       emit(state.copyWith(
         status: FamilyStatus.failure,
         allIngredients: ingredients,
-        errorMessage: firstError ?? 'تعذر تحميل بيانات العائلة حالياً',
+        errorMessage: firstError ?? LocaleKeys.familyLoadError.tr(),
       ));
       return;
     }
@@ -163,12 +163,19 @@ class FamilyCubit extends Cubit<FamilyState> {
 
     return recommended.take(3).map((item) {
       final costLabel = item.missingCostEgp == 0
-          ? 'بدون تكلفة إضافية'
-          : '${item.missingCostEgp} ج.م';
+          ? LocaleKeys.familyVotingNoExtraCost.tr()
+          : LocaleKeys.familyEgpAmount.tr(
+              namedArgs: {'amount': '${item.missingCostEgp}'},
+            );
       final availabilityLabel =
           item.availableCount == item.totalRequiredCount
-              ? 'كل المكونات متوفرة'
-              : '${item.availableCount} من ${item.totalRequiredCount} مكونات';
+              ? LocaleKeys.familyVotingAllAvailable.tr()
+              : LocaleKeys.familyVotingAvailableRatio.tr(
+                  namedArgs: {
+                    'available': '${item.availableCount}',
+                    'total': '${item.totalRequiredCount}',
+                  },
+                );
 
       return FamilyVotingCandidateUi(
         id: item.recipe.id,
@@ -220,7 +227,7 @@ class FamilyCubit extends Cubit<FamilyState> {
         state.candidates.map((c) => c.votes).reduce((a, b) => a > b ? a : b);
     if (maxVotes == 0) {
       emit(state.copyWith(
-        errorMessage: 'اختاروا أكلة واحدة على الأقل الأول',
+        errorMessage: LocaleKeys.familyVotingPickOneFirst.tr(),
         clearFeedback: true,
         clearWinnerResult: true,
       ));
@@ -263,7 +270,7 @@ class FamilyCubit extends Cubit<FamilyState> {
       emit(state.copyWith(
         isUpdatingHousehold: false,
         errorMessage:
-            householdCubit.state.errorMessage ?? 'تعذر حفظ التعديلات حالياً',
+            householdCubit.state.errorMessage ?? LocaleKeys.familySaveError.tr(),
       ));
       return;
     }
