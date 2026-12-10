@@ -365,6 +365,12 @@ class $CachedPantryItemsTable extends CachedPantryItems
   late final GeneratedColumn<String> storageLocation = GeneratedColumn<String>(
       'storage_location', aliasedName, false,
       type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _expiryDateMeta =
+      const VerificationMeta('expiryDate');
+  @override
+  late final GeneratedColumn<DateTime> expiryDate = GeneratedColumn<DateTime>(
+      'expiry_date', aliasedName, true,
+      type: DriftSqlType.dateTime, requiredDuringInsert: false);
   static const VerificationMeta _addedAtMeta =
       const VerificationMeta('addedAt');
   @override
@@ -403,6 +409,7 @@ class $CachedPantryItemsTable extends CachedPantryItems
         quantity,
         unit,
         storageLocation,
+        expiryDate,
         addedAt,
         ingredientNameAr,
         ingredientCategory,
@@ -465,6 +472,12 @@ class $CachedPantryItemsTable extends CachedPantryItems
     } else if (isInserting) {
       context.missing(_storageLocationMeta);
     }
+    if (data.containsKey('expiry_date')) {
+      context.handle(
+          _expiryDateMeta,
+          expiryDate.isAcceptableOrUnknown(
+              data['expiry_date']!, _expiryDateMeta));
+    }
     if (data.containsKey('added_at')) {
       context.handle(_addedAtMeta,
           addedAt.isAcceptableOrUnknown(data['added_at']!, _addedAtMeta));
@@ -511,6 +524,8 @@ class $CachedPantryItemsTable extends CachedPantryItems
           .read(DriftSqlType.string, data['${effectivePrefix}unit'])!,
       storageLocation: attachedDatabase.typeMapping.read(
           DriftSqlType.string, data['${effectivePrefix}storage_location'])!,
+      expiryDate: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}expiry_date']),
       addedAt: attachedDatabase.typeMapping
           .read(DriftSqlType.dateTime, data['${effectivePrefix}added_at'])!,
       ingredientNameAr: attachedDatabase.typeMapping.read(
@@ -538,6 +553,7 @@ class CachedPantryItem extends DataClass
   final double quantity;
   final String unit;
   final String storageLocation;
+  final DateTime? expiryDate;
   final DateTime addedAt;
   final String? ingredientNameAr;
   final String? ingredientCategory;
@@ -550,6 +566,7 @@ class CachedPantryItem extends DataClass
       required this.quantity,
       required this.unit,
       required this.storageLocation,
+      this.expiryDate,
       required this.addedAt,
       this.ingredientNameAr,
       this.ingredientCategory,
@@ -566,6 +583,9 @@ class CachedPantryItem extends DataClass
     map['quantity'] = Variable<double>(quantity);
     map['unit'] = Variable<String>(unit);
     map['storage_location'] = Variable<String>(storageLocation);
+    if (!nullToAbsent || expiryDate != null) {
+      map['expiry_date'] = Variable<DateTime>(expiryDate);
+    }
     map['added_at'] = Variable<DateTime>(addedAt);
     if (!nullToAbsent || ingredientNameAr != null) {
       map['ingredient_name_ar'] = Variable<String>(ingredientNameAr);
@@ -589,6 +609,9 @@ class CachedPantryItem extends DataClass
       quantity: Value(quantity),
       unit: Value(unit),
       storageLocation: Value(storageLocation),
+      expiryDate: expiryDate == null && nullToAbsent
+          ? const Value.absent()
+          : Value(expiryDate),
       addedAt: Value(addedAt),
       ingredientNameAr: ingredientNameAr == null && nullToAbsent
           ? const Value.absent()
@@ -611,6 +634,7 @@ class CachedPantryItem extends DataClass
       quantity: serializer.fromJson<double>(json['quantity']),
       unit: serializer.fromJson<String>(json['unit']),
       storageLocation: serializer.fromJson<String>(json['storageLocation']),
+      expiryDate: serializer.fromJson<DateTime?>(json['expiryDate']),
       addedAt: serializer.fromJson<DateTime>(json['addedAt']),
       ingredientNameAr: serializer.fromJson<String?>(json['ingredientNameAr']),
       ingredientCategory:
@@ -630,6 +654,7 @@ class CachedPantryItem extends DataClass
       'quantity': serializer.toJson<double>(quantity),
       'unit': serializer.toJson<String>(unit),
       'storageLocation': serializer.toJson<String>(storageLocation),
+      'expiryDate': serializer.toJson<DateTime?>(expiryDate),
       'addedAt': serializer.toJson<DateTime>(addedAt),
       'ingredientNameAr': serializer.toJson<String?>(ingredientNameAr),
       'ingredientCategory': serializer.toJson<String?>(ingredientCategory),
@@ -646,6 +671,7 @@ class CachedPantryItem extends DataClass
           double? quantity,
           String? unit,
           String? storageLocation,
+          Value<DateTime?> expiryDate = const Value.absent(),
           DateTime? addedAt,
           Value<String?> ingredientNameAr = const Value.absent(),
           Value<String?> ingredientCategory = const Value.absent(),
@@ -658,6 +684,7 @@ class CachedPantryItem extends DataClass
         quantity: quantity ?? this.quantity,
         unit: unit ?? this.unit,
         storageLocation: storageLocation ?? this.storageLocation,
+        expiryDate: expiryDate.present ? expiryDate.value : this.expiryDate,
         addedAt: addedAt ?? this.addedAt,
         ingredientNameAr: ingredientNameAr.present
             ? ingredientNameAr.value
@@ -683,6 +710,8 @@ class CachedPantryItem extends DataClass
       storageLocation: data.storageLocation.present
           ? data.storageLocation.value
           : this.storageLocation,
+      expiryDate:
+          data.expiryDate.present ? data.expiryDate.value : this.expiryDate,
       addedAt: data.addedAt.present ? data.addedAt.value : this.addedAt,
       ingredientNameAr: data.ingredientNameAr.present
           ? data.ingredientNameAr.value
@@ -706,6 +735,7 @@ class CachedPantryItem extends DataClass
           ..write('quantity: $quantity, ')
           ..write('unit: $unit, ')
           ..write('storageLocation: $storageLocation, ')
+          ..write('expiryDate: $expiryDate, ')
           ..write('addedAt: $addedAt, ')
           ..write('ingredientNameAr: $ingredientNameAr, ')
           ..write('ingredientCategory: $ingredientCategory, ')
@@ -723,6 +753,7 @@ class CachedPantryItem extends DataClass
       quantity,
       unit,
       storageLocation,
+      expiryDate,
       addedAt,
       ingredientNameAr,
       ingredientCategory,
@@ -738,6 +769,7 @@ class CachedPantryItem extends DataClass
           other.quantity == this.quantity &&
           other.unit == this.unit &&
           other.storageLocation == this.storageLocation &&
+          other.expiryDate == this.expiryDate &&
           other.addedAt == this.addedAt &&
           other.ingredientNameAr == this.ingredientNameAr &&
           other.ingredientCategory == this.ingredientCategory &&
@@ -752,6 +784,7 @@ class CachedPantryItemsCompanion extends UpdateCompanion<CachedPantryItem> {
   final Value<double> quantity;
   final Value<String> unit;
   final Value<String> storageLocation;
+  final Value<DateTime?> expiryDate;
   final Value<DateTime> addedAt;
   final Value<String?> ingredientNameAr;
   final Value<String?> ingredientCategory;
@@ -765,6 +798,7 @@ class CachedPantryItemsCompanion extends UpdateCompanion<CachedPantryItem> {
     this.quantity = const Value.absent(),
     this.unit = const Value.absent(),
     this.storageLocation = const Value.absent(),
+    this.expiryDate = const Value.absent(),
     this.addedAt = const Value.absent(),
     this.ingredientNameAr = const Value.absent(),
     this.ingredientCategory = const Value.absent(),
@@ -779,6 +813,7 @@ class CachedPantryItemsCompanion extends UpdateCompanion<CachedPantryItem> {
     required double quantity,
     required String unit,
     required String storageLocation,
+    this.expiryDate = const Value.absent(),
     this.addedAt = const Value.absent(),
     this.ingredientNameAr = const Value.absent(),
     this.ingredientCategory = const Value.absent(),
@@ -798,6 +833,7 @@ class CachedPantryItemsCompanion extends UpdateCompanion<CachedPantryItem> {
     Expression<double>? quantity,
     Expression<String>? unit,
     Expression<String>? storageLocation,
+    Expression<DateTime>? expiryDate,
     Expression<DateTime>? addedAt,
     Expression<String>? ingredientNameAr,
     Expression<String>? ingredientCategory,
@@ -812,6 +848,7 @@ class CachedPantryItemsCompanion extends UpdateCompanion<CachedPantryItem> {
       if (quantity != null) 'quantity': quantity,
       if (unit != null) 'unit': unit,
       if (storageLocation != null) 'storage_location': storageLocation,
+      if (expiryDate != null) 'expiry_date': expiryDate,
       if (addedAt != null) 'added_at': addedAt,
       if (ingredientNameAr != null) 'ingredient_name_ar': ingredientNameAr,
       if (ingredientCategory != null) 'ingredient_category': ingredientCategory,
@@ -829,6 +866,7 @@ class CachedPantryItemsCompanion extends UpdateCompanion<CachedPantryItem> {
       Value<double>? quantity,
       Value<String>? unit,
       Value<String>? storageLocation,
+      Value<DateTime?>? expiryDate,
       Value<DateTime>? addedAt,
       Value<String?>? ingredientNameAr,
       Value<String?>? ingredientCategory,
@@ -842,6 +880,7 @@ class CachedPantryItemsCompanion extends UpdateCompanion<CachedPantryItem> {
       quantity: quantity ?? this.quantity,
       unit: unit ?? this.unit,
       storageLocation: storageLocation ?? this.storageLocation,
+      expiryDate: expiryDate ?? this.expiryDate,
       addedAt: addedAt ?? this.addedAt,
       ingredientNameAr: ingredientNameAr ?? this.ingredientNameAr,
       ingredientCategory: ingredientCategory ?? this.ingredientCategory,
@@ -875,6 +914,9 @@ class CachedPantryItemsCompanion extends UpdateCompanion<CachedPantryItem> {
     if (storageLocation.present) {
       map['storage_location'] = Variable<String>(storageLocation.value);
     }
+    if (expiryDate.present) {
+      map['expiry_date'] = Variable<DateTime>(expiryDate.value);
+    }
     if (addedAt.present) {
       map['added_at'] = Variable<DateTime>(addedAt.value);
     }
@@ -904,6 +946,7 @@ class CachedPantryItemsCompanion extends UpdateCompanion<CachedPantryItem> {
           ..write('quantity: $quantity, ')
           ..write('unit: $unit, ')
           ..write('storageLocation: $storageLocation, ')
+          ..write('expiryDate: $expiryDate, ')
           ..write('addedAt: $addedAt, ')
           ..write('ingredientNameAr: $ingredientNameAr, ')
           ..write('ingredientCategory: $ingredientCategory, ')
@@ -1694,6 +1737,7 @@ typedef $$CachedPantryItemsTableCreateCompanionBuilder
   required double quantity,
   required String unit,
   required String storageLocation,
+  Value<DateTime?> expiryDate,
   Value<DateTime> addedAt,
   Value<String?> ingredientNameAr,
   Value<String?> ingredientCategory,
@@ -1709,6 +1753,7 @@ typedef $$CachedPantryItemsTableUpdateCompanionBuilder
   Value<double> quantity,
   Value<String> unit,
   Value<String> storageLocation,
+  Value<DateTime?> expiryDate,
   Value<DateTime> addedAt,
   Value<String?> ingredientNameAr,
   Value<String?> ingredientCategory,
@@ -1746,6 +1791,9 @@ class $$CachedPantryItemsTableFilterComposer
   ColumnFilters<String> get storageLocation => $composableBuilder(
       column: $table.storageLocation,
       builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get expiryDate => $composableBuilder(
+      column: $table.expiryDate, builder: (column) => ColumnFilters(column));
 
   ColumnFilters<DateTime> get addedAt => $composableBuilder(
       column: $table.addedAt, builder: (column) => ColumnFilters(column));
@@ -1795,6 +1843,9 @@ class $$CachedPantryItemsTableOrderingComposer
       column: $table.storageLocation,
       builder: (column) => ColumnOrderings(column));
 
+  ColumnOrderings<DateTime> get expiryDate => $composableBuilder(
+      column: $table.expiryDate, builder: (column) => ColumnOrderings(column));
+
   ColumnOrderings<DateTime> get addedAt => $composableBuilder(
       column: $table.addedAt, builder: (column) => ColumnOrderings(column));
 
@@ -1840,6 +1891,9 @@ class $$CachedPantryItemsTableAnnotationComposer
 
   GeneratedColumn<String> get storageLocation => $composableBuilder(
       column: $table.storageLocation, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get expiryDate => $composableBuilder(
+      column: $table.expiryDate, builder: (column) => column);
 
   GeneratedColumn<DateTime> get addedAt =>
       $composableBuilder(column: $table.addedAt, builder: (column) => column);
@@ -1889,6 +1943,7 @@ class $$CachedPantryItemsTableTableManager extends RootTableManager<
             Value<double> quantity = const Value.absent(),
             Value<String> unit = const Value.absent(),
             Value<String> storageLocation = const Value.absent(),
+            Value<DateTime?> expiryDate = const Value.absent(),
             Value<DateTime> addedAt = const Value.absent(),
             Value<String?> ingredientNameAr = const Value.absent(),
             Value<String?> ingredientCategory = const Value.absent(),
@@ -1903,6 +1958,7 @@ class $$CachedPantryItemsTableTableManager extends RootTableManager<
             quantity: quantity,
             unit: unit,
             storageLocation: storageLocation,
+            expiryDate: expiryDate,
             addedAt: addedAt,
             ingredientNameAr: ingredientNameAr,
             ingredientCategory: ingredientCategory,
@@ -1917,6 +1973,7 @@ class $$CachedPantryItemsTableTableManager extends RootTableManager<
             required double quantity,
             required String unit,
             required String storageLocation,
+            Value<DateTime?> expiryDate = const Value.absent(),
             Value<DateTime> addedAt = const Value.absent(),
             Value<String?> ingredientNameAr = const Value.absent(),
             Value<String?> ingredientCategory = const Value.absent(),
@@ -1931,6 +1988,7 @@ class $$CachedPantryItemsTableTableManager extends RootTableManager<
             quantity: quantity,
             unit: unit,
             storageLocation: storageLocation,
+            expiryDate: expiryDate,
             addedAt: addedAt,
             ingredientNameAr: ingredientNameAr,
             ingredientCategory: ingredientCategory,

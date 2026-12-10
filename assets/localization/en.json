@@ -67,7 +67,13 @@
     "selected_count": "{count} selected",
     "search_ingredient_hint": "Search ingredient (e.g., okra, liver, garlic...)",
     "no_matching_ingredients": "No matching ingredients found",
-    "save_changes": "Save Changes"
+    "save_changes": "Save Changes",
+    "winner_dialog_badge": "Today's Voting Winner",
+    "winner_dialog_title": "Today's lunch is decided!",
+    "winner_dialog_votes": "{votes} of {total} votes",
+    "winner_dialog_tie_note": "It was a tie! We picked the best fit for your kitchen",
+    "winner_dialog_open_recipe": "Open Recipe",
+    "winner_dialog_new_vote": "New Vote"
   },
   "home": {
     "offline_subtitle": "Connect to the internet to load today's suggestions tailored to your budget and kitchen.",
@@ -234,6 +240,10 @@
     "cooked_today_done": "Cooked Today ✓",
     "cooked_today_success": "Logged in today's meal history ✓",
     "start_cooking_btn": "Start Cooking Now",
+    "missing_cook_title": "Some ingredients are missing!",
+    "missing_cook_message": "You're still missing {count} ingredients ({items}) — start cooking anyway?",
+    "missing_cook_confirm": "Start",
+    "missing_cook_cancel": "Back",
     "cooking_mode_soon": "Interactive Cooking Mode will open here soon!",
     "shopping_list_soon": "Shopping List will open here with {count} missing items soon!",
     "no_missing_items": "All recipe ingredients are already in your kitchen!"
@@ -269,5 +279,21 @@
     "offline_subtitle": "Connect to the internet to load your meal history and weekly spending.",
     "empty_title": "No meals logged yet",
     "empty_subtitle": "Tap \"Cooked Today\" on any recipe to track your weekly spending and keep suggestions varied."
+  },
+  "cooking_mode": {
+    "title": "Interactive Cooking Mode",
+    "step_badge": "Step {current} of {total}",
+    "step_pill": "Step {current}",
+    "step_minutes": "{minutes} min",
+    "timer_label": "Step Timer",
+    "timer_start": "Start",
+    "timer_pause": "Pause",
+    "timer_reset": "Reset",
+    "timer_done": "Time's up! Ready for the next step ✓",
+    "ingredients_title": "Recipe Ingredients ({servings} servings)",
+    "prev_btn": "Previous",
+    "next_btn": "Next Step",
+    "finish_btn": "Finished Cooking — Bon Appétit!",
+    "finish_success": "Well done! Logged \"{name}\" in today's meal history ✓"
   }
 }

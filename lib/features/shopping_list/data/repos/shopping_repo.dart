@@ -19,4 +19,6 @@ abstract class ShoppingRepo {
   Future<Either<ErrorModel, List<ShoppingItemModel>>> removeItems(
     Set<String> ingredientIds,
   );
+
+  Future<void> clearAll();
 }

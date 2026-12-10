@@ -67,7 +67,13 @@
     "selected_count": "{count} محدد",
     "search_ingredient_hint": "ابحث عن مكون (مثلاً: بامية، كبدة، ثوم...)",
     "no_matching_ingredients": "مفيش مكونات مطابقة لبحثك",
-    "save_changes": "حفظ التعديلات"
+    "save_changes": "حفظ التعديلات",
+    "winner_dialog_badge": "فائز تصويت النهارده",
+    "winner_dialog_title": "غداء النهارده محسوم!",
+    "winner_dialog_votes": "{votes} من {total} أصوات",
+    "winner_dialog_tie_note": "كان في تعادل! اخترنا الأوفر والأقرب لمطبخكم",
+    "winner_dialog_open_recipe": "افتح الوصفة",
+    "winner_dialog_new_vote": "تصويت جديد"
   },
   "home": {
     "offline_subtitle": "وصّلي بالإنترنت عشان نجيبلك اقتراحات النهارده على قد ميزانيتك ومطبخك.",
@@ -234,6 +240,10 @@
     "cooked_today_done": "اتطبخت النهارده ✓",
     "cooked_today_success": "تم تسجيل الوصفة في سجل أكلات النهارده ✓",
     "start_cooking_btn": "ابدأ الطبخ الآن",
+    "missing_cook_title": "لسه في مكونات ناقصة!",
+    "missing_cook_message": "ناقصك {count} مكونات للوصفة دي ({items}) — عايز تبدأ الطبخ برضه؟",
+    "missing_cook_confirm": "ابدأ",
+    "missing_cook_cancel": "رجوع",
     "cooking_mode_soon": "وضع الطبخ التفاعلي هيتفتح هنا قريباً!",
     "shopping_list_soon": "قائمة المشتريات هتتفتح هنا وتنقل {count} نواقص قريباً!",
     "no_missing_items": "كل مكونات الوصفة متوفرة في مطبخك فعلاً!"
@@ -269,5 +279,21 @@
     "offline_subtitle": "وصّل بالإنترنت عشان نعرض سجل أكلات بيتكم ومصاريف الأسبوع.",
     "empty_title": "سجل أكلاتك لسه فاضي",
     "empty_subtitle": "لما تطبخ أي وصفة اضغط على \"طبختها النهارده\" عشان نتابع مصاريف الأسبوع وننوّعلكم في الاقتراحات."
+  },
+  "cooking_mode": {
+    "title": "وضع الطبخ التفاعلي",
+    "step_badge": "خطوة {current} من {total}",
+    "step_pill": "الخطوة {current}",
+    "step_minutes": "{minutes} دقيقة",
+    "timer_label": "مؤقت الخطوة",
+    "timer_start": "ابدأ",
+    "timer_pause": "إيقاف",
+    "timer_reset": "إعادة",
+    "timer_done": "انتهى وقت الخطوة! جاهز للخطوة اللي بعدها ✓",
+    "ingredients_title": "مقادير الوصفة ({servings} أفراد)",
+    "prev_btn": "السابق",
+    "next_btn": "الخطوة التالية",
+    "finish_btn": "أنهيت الطبخ — بالهنا والشفا!",
+    "finish_success": "تسلم إيدك! تم تسجيل \"{name}\" في سجل أكلات النهارده ✓"
   }
 }

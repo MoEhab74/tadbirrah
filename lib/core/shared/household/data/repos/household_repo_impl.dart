@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:dartz/dartz.dart';
 import 'package:drift/drift.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -10,8 +12,14 @@ import 'package:tadbirrah/core/shared/household/data/repos/household_repo.dart';
 class HouseholdRepoImpl implements HouseholdRepo {
   final SupabaseClient supabaseClient;
   final AppDatabase appDatabase;
+  final _householdChangesController =
+      StreamController<HouseholdModel>.broadcast();
 
   HouseholdRepoImpl({required this.supabaseClient, required this.appDatabase});
+
+  @override
+  Stream<HouseholdModel> get onHouseholdChanged =>
+      _householdChangesController.stream;
 
   @override
   Future<Either<ErrorModel, HouseholdModel>> getHousehold() async {
@@ -158,7 +166,9 @@ class HouseholdRepoImpl implements HouseholdRepo {
           .select()
           .single();
 
-      return Right(HouseholdModel.fromJson(response));
+      final updated = HouseholdModel.fromJson(response);
+      _householdChangesController.add(updated);
+      return Right(updated);
     } on PostgrestException catch (e) {
       return Left(
         ErrorModel(

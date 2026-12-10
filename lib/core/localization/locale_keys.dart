@@ -73,6 +73,13 @@ abstract class LocaleKeys {
   static const familySearchIngredientHint = 'family.search_ingredient_hint';
   static const familyNoMatchingIngredients = 'family.no_matching_ingredients';
   static const familySaveChanges = 'family.save_changes';
+  static const familyWinnerDialogBadge = 'family.winner_dialog_badge';
+  static const familyWinnerDialogTitle = 'family.winner_dialog_title';
+  static const familyWinnerDialogVotes = 'family.winner_dialog_votes';
+  static const familyWinnerDialogTieNote = 'family.winner_dialog_tie_note';
+  static const familyWinnerDialogOpenRecipe =
+      'family.winner_dialog_open_recipe';
+  static const familyWinnerDialogNewVote = 'family.winner_dialog_new_vote';
 
   // Home feature keys
   static const homeOfflineSubtitle = 'home.offline_subtitle';
@@ -240,6 +247,10 @@ abstract class LocaleKeys {
   static const recipeCookedTodayDone = 'recipe_details.cooked_today_done';
   static const recipeCookedTodaySuccess = 'recipe_details.cooked_today_success';
   static const recipeStartCookingBtn = 'recipe_details.start_cooking_btn';
+  static const recipeMissingCookTitle = 'recipe_details.missing_cook_title';
+  static const recipeMissingCookMessage = 'recipe_details.missing_cook_message';
+  static const recipeMissingCookConfirm = 'recipe_details.missing_cook_confirm';
+  static const recipeMissingCookCancel = 'recipe_details.missing_cook_cancel';
   static const recipeCookingModeSoon = 'recipe_details.cooking_mode_soon';
   static const recipeShoppingListSoon = 'recipe_details.shopping_list_soon';
   static const recipeNoMissingItems = 'recipe_details.no_missing_items';
@@ -275,6 +286,22 @@ abstract class LocaleKeys {
   static const mealHistoryOfflineSubtitle = 'meal_history.offline_subtitle';
   static const mealHistoryEmptyTitle = 'meal_history.empty_title';
   static const mealHistoryEmptySubtitle = 'meal_history.empty_subtitle';
+
+  // Cooking Mode keys
+  static const cookingModeTitle = 'cooking_mode.title';
+  static const cookingModeStepBadge = 'cooking_mode.step_badge';
+  static const cookingModeStepPill = 'cooking_mode.step_pill';
+  static const cookingModeStepMinutes = 'cooking_mode.step_minutes';
+  static const cookingModeTimerLabel = 'cooking_mode.timer_label';
+  static const cookingModeTimerStart = 'cooking_mode.timer_start';
+  static const cookingModeTimerPause = 'cooking_mode.timer_pause';
+  static const cookingModeTimerReset = 'cooking_mode.timer_reset';
+  static const cookingModeTimerDone = 'cooking_mode.timer_done';
+  static const cookingModeIngredientsTitle = 'cooking_mode.ingredients_title';
+  static const cookingModePrevBtn = 'cooking_mode.prev_btn';
+  static const cookingModeNextBtn = 'cooking_mode.next_btn';
+  static const cookingModeFinishBtn = 'cooking_mode.finish_btn';
+  static const cookingModeFinishSuccess = 'cooking_mode.finish_success';
 
   /// Translates DB Arabic category values (`اقتصادي`, `فراخ`, ...) to the active locale.
   static String translateCategory(String dbCategory) {

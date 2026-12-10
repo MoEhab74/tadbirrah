@@ -1,3 +1,4 @@
+import 'package:tadbirrah/core/functions/pantry_unit_converter.dart';
 import 'package:tadbirrah/core/shared/household/data/models/household_model.dart';
 import 'package:tadbirrah/features/home/data/models/recipe_model.dart';
 import 'package:tadbirrah/features/home/data/models/recommended_recipe_model.dart';
@@ -11,14 +12,14 @@ class RecipeRecommendationEngine {
     required HouseholdModel household,
     required List<PantryItemModel> pantryItems,
   }) {
-    final availablePantryIds = _extractAvailablePantryIds(pantryItems);
+    final pantryByIngredient = groupPantryByIngredientId(pantryItems);
 
     return recipes
         .map(
           (recipe) => _evaluateRecipe(
             recipe: recipe,
             familySize: household.familySize,
-            availablePantryIds: availablePantryIds,
+            pantryByIngredient: pantryByIngredient,
           ),
         )
         .toList();
@@ -34,27 +35,31 @@ class RecipeRecommendationEngine {
     final effectiveBudget = budgetOverride ?? household.dailyBudget;
     final dislikedIds = household.dislikedIngredientIds.toSet();
     final preferredCategories = household.preferredCategories.toSet();
-    final availablePantryIds = _extractAvailablePantryIds(pantryItems);
+    final pantryByIngredient = groupPantryByIngredientId(pantryItems);
 
     final List<RecommendedRecipeModel> evaluated = [];
 
     for (final recipe in allRecipes) {
-      // Stage 1: Hard Filter — skip any recipe containing a disliked ingredient
-      final hasDisliked = recipe.ingredients
-          .any((ing) => dislikedIds.contains(ing.ingredientId));
+      // Stage 1: Hard Filter — skip any recipe whose required ingredients
+      // include a disliked ingredient (optional ingredients can be omitted).
+      final hasDisliked = recipe.ingredients.any(
+        (ing) => !ing.isOptional && dislikedIds.contains(ing.ingredientId),
+      );
       if (hasDisliked) continue;
 
       // Stage 2: Cost & Pantry Match Calculation
       final baseEvaluation = _evaluateRecipe(
         recipe: recipe,
         familySize: household.familySize,
-        availablePantryIds: availablePantryIds,
+        pantryByIngredient: pantryByIngredient,
       );
 
       // Stage 4 (pre-compute): Scoring
       double score = baseEvaluation.matchPercent * 0.5;
       if (preferredCategories.contains(recipe.category)) score += 20;
-      if (baseEvaluation.missingCostEgp == 0) score += 15;
+      final isFullyReady = baseEvaluation.totalRequiredCount > 0 &&
+          baseEvaluation.availableCount == baseEvaluation.totalRequiredCount;
+      if (isFullyReady && baseEvaluation.missingCostEgp == 0) score += 15;
       if (recentMealLogRecipeIds.contains(recipe.id)) score -= 40;
 
       evaluated.add(
@@ -76,29 +81,33 @@ class RecipeRecommendationEngine {
         .toList();
 
     if (withinBudget.isNotEmpty) {
-      withinBudget.sort((a, b) => b.score.compareTo(a.score));
+      withinBudget.sort((a, b) {
+        final byScore = b.score.compareTo(a.score);
+        if (byScore != 0) return byScore;
+        final byCost = a.missingCostEgp.compareTo(b.missingCostEgp);
+        if (byCost != 0) return byCost;
+        return a.recipe.totalTimeMin.compareTo(b.recipe.totalTimeMin);
+      });
       return withinBudget;
     }
 
-    // Fallback: return cheapest options so the screen is never empty
-    evaluated.sort((a, b) => a.missingCostEgp.compareTo(b.missingCostEgp));
+    // Fallback: return cheapest options first, breaking ties by highest score
+    evaluated.sort((a, b) {
+      final byCost = a.missingCostEgp.compareTo(b.missingCostEgp);
+      if (byCost != 0) return byCost;
+      return b.score.compareTo(a.score);
+    });
     return evaluated;
-  }
-
-  Set<String> _extractAvailablePantryIds(List<PantryItemModel> pantryItems) {
-    return pantryItems
-        .where((item) => item.ingredientId != null && item.quantity > 0)
-        .map((item) => item.ingredientId!)
-        .toSet();
   }
 
   RecommendedRecipeModel _evaluateRecipe({
     required RecipeModel recipe,
     required int familySize,
-    required Set<String> availablePantryIds,
+    required Map<String, List<PantryItemModel>> pantryByIngredient,
   }) {
+    final safeFamilySize = familySize > 0 ? familySize : 4;
     final scaleFactor =
-        familySize / (recipe.baseServings > 0 ? recipe.baseServings : 4);
+        safeFamilySize / (recipe.baseServings > 0 ? recipe.baseServings : 4);
 
     final requiredIngredients =
         recipe.ingredients.where((ing) => !ing.isOptional).toList();
@@ -108,10 +117,18 @@ class RecipeRecommendationEngine {
     final List<String> missingNames = [];
 
     for (final ing in requiredIngredients) {
-      if (availablePantryIds.contains(ing.ingredientId)) {
+      final needed = ing.quantity * scaleFactor;
+      final have = availablePantryQuantity(
+        pantryByIngredient: pantryByIngredient,
+        ingredientId: ing.ingredientId,
+        targetUnit: ing.unit,
+      );
+      final missing = (needed - have) > 0.001 ? (needed - have) : 0.0;
+
+      if (missing == 0) {
         availableCount++;
       } else {
-        missingCost += ing.quantity * scaleFactor * ing.avgPricePerUnit;
+        missingCost += missing * ing.avgPricePerUnit;
         final name = ing.ingredient?.nameAr;
         if (name != null && name.isNotEmpty) {
           missingNames.add(name);

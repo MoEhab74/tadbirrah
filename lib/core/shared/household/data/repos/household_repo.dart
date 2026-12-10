@@ -4,6 +4,9 @@ import 'package:tadbirrah/core/shared/household/data/models/household_model.dart
 import 'package:tadbirrah/core/shared/household/data/models/ingredient_model.dart';
 
 abstract class HouseholdRepo {
+  /// Emits the updated [HouseholdModel] whenever household settings change.
+  Stream<HouseholdModel> get onHouseholdChanged;
+
   /// Fetch the current authenticated user's household profile from Supabase.
   Future<Either<ErrorModel, HouseholdModel>> getHousehold();
 

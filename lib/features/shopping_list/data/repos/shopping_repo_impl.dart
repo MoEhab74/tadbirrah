@@ -120,4 +120,10 @@ class ShoppingRepoImpl implements ShoppingRepo {
       );
     }
   }
+
+  @override
+  Future<void> clearAll() async {
+    await CacheHelper.removeData(key: storageKey);
+    _itemsCount.value = 0;
+  }
 }

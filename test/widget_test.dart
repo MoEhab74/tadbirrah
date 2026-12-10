@@ -1,16 +1,42 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tadbirrah/core/cache/cache_helper.dart';
+import 'package:tadbirrah/core/functions/pantry_unit_converter.dart';
+import 'package:tadbirrah/core/routing/app_router.dart';
+import 'package:tadbirrah/core/routing/app_routes.dart';
 import 'package:tadbirrah/core/services/get_it_service.dart';
+import 'package:tadbirrah/core/shared/household/data/models/household_model.dart';
+import 'package:tadbirrah/core/shared/household/data/models/ingredient_model.dart';
+import 'package:tadbirrah/features/home/data/models/recipe_ingredient_model.dart';
+import 'package:tadbirrah/features/home/data/models/recipe_model.dart';
+import 'package:tadbirrah/features/home/data/services/recipe_recommendation_engine.dart';
+import 'package:tadbirrah/features/kitchen/data/models/pantry_item_model.dart';
+import 'package:tadbirrah/features/recipe_details/presentation/manager/cubit/recipe_details_cubit.dart';
 import 'package:tadbirrah/main.dart';
 
 void main() {
-  testWidgets('Test TadbirrahApp startup', (WidgetTester tester) async {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  setUpAll(() async {
+    GoogleFonts.config.allowRuntimeFetching = false;
     SharedPreferences.setMockInitialValues({});
+    await EasyLocalization.ensureInitialized();
     await CacheHelper.init();
+    await getIt.reset();
     await setupGetIt();
+    AppRouter.init(AppRoutes.onboarding);
+  });
+
+  testWidgets('TadbirrahApp renders onboarding route without errors', (
+    WidgetTester tester,
+  ) async {
+    tester.view.physicalSize = const Size(375, 812);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
 
     await tester.pumpWidget(
       EasyLocalization(
@@ -21,6 +47,161 @@ void main() {
         child: const TadbirrahApp(),
       ),
     );
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(seconds: 2));
+
+    expect(find.byType(TadbirrahApp), findsOneWidget);
+  });
+
+  group('Pantry unit conversion & cost consistency', () {
+    test('converts grams to kilograms and milliliters to liters', () {
+      expect(
+        convertPantryQuantity(500, fromUnit: 'جم', toUnit: 'كيلو'),
+        closeTo(0.5, 0.0001),
+      );
+      expect(
+        convertPantryQuantity(1.5, fromUnit: 'كيلو', toUnit: 'جم'),
+        closeTo(1500, 0.0001),
+      );
+      expect(
+        convertPantryQuantity(250, fromUnit: 'مل', toUnit: 'لتر'),
+        closeTo(0.25, 0.0001),
+      );
+    });
+
+    test('Home engine and RecipeDetailsState compute identical missing cost', () {
+      const chickenIng = IngredientModel(
+        id: 'ing-chicken',
+        nameAr: 'فراخ',
+        category: 'دواجن',
+        defaultUnit: 'كيلو',
+        avgPricePerUnit: 100,
+      );
+      const recipe = RecipeModel(
+        id: 'rec-1',
+        nameAr: 'فراخ مشوية',
+        category: 'فراخ',
+        baseServings: 4,
+        ingredients: [
+          RecipeIngredientModel(
+            id: 'ri-1',
+            recipeId: 'rec-1',
+            ingredientId: 'ing-chicken',
+            quantity: 1.0,
+            unit: 'كيلو',
+            ingredient: chickenIng,
+          ),
+        ],
+      );
+      const household = HouseholdModel(
+        id: 'hh-1',
+        familySize: 4,
+        dailyBudget: 200,
+      );
+      // User has 250g (0.25 kg) in pantry -> missing 0.75 kg -> 75 EGP
+      const pantry = [
+        PantryItemModel(
+          id: 'p-1',
+          householdId: 'hh-1',
+          ingredientId: 'ing-chicken',
+          quantity: 250,
+          unit: 'جم',
+          storageLocation: 'الفريزر',
+          ingredient: chickenIng,
+        ),
+      ];
+
+      final engineResult = RecipeRecommendationEngine().evaluateRecipes(
+        recipes: const [recipe],
+        household: household,
+        pantryItems: pantry,
+      ).first;
+
+      final detailsState = RecipeDetailsState(
+        recipe: recipe,
+        servings: 4,
+        pantryByIngredient: groupPantryByIngredientId(pantry),
+      );
+
+      expect(engineResult.missingCostEgp, 75);
+      expect(detailsState.missingCostEgp, 75);
+      expect(engineResult.availableCount, detailsState.availableRequiredCount);
+      expect(engineResult.matchPercent, detailsState.matchPercent);
+    });
+
+    test('optional disliked ingredients do not exclude recipes and ties favor cheaper meals', () {
+      const rice = IngredientModel(
+        id: 'ing-rice',
+        nameAr: 'أرز',
+        category: 'أساسيات وبقوليات',
+        defaultUnit: 'كيلو',
+        avgPricePerUnit: 30,
+      );
+      const chili = IngredientModel(
+        id: 'ing-chili',
+        nameAr: 'فلفل حامي',
+        category: 'خضار',
+        defaultUnit: 'كيلو',
+        avgPricePerUnit: 25,
+      );
+      const expensive = RecipeModel(
+        id: 'rec-exp',
+        nameAr: 'أكلة أغلى',
+        category: 'اقتصادي',
+        baseServings: 4,
+        ingredients: [
+          RecipeIngredientModel(
+            id: 'ri-e1',
+            recipeId: 'rec-exp',
+            ingredientId: 'ing-rice',
+            quantity: 2.0,
+            unit: 'كيلو',
+            ingredient: rice,
+          ),
+        ],
+      );
+      const cheaperWithOptionalChili = RecipeModel(
+        id: 'rec-cheap',
+        nameAr: 'أكلة أوفر',
+        category: 'اقتصادي',
+        baseServings: 4,
+        ingredients: [
+          RecipeIngredientModel(
+            id: 'ri-c1',
+            recipeId: 'rec-cheap',
+            ingredientId: 'ing-rice',
+            quantity: 1.0,
+            unit: 'كيلو',
+            ingredient: rice,
+          ),
+          RecipeIngredientModel(
+            id: 'ri-c2',
+            recipeId: 'rec-cheap',
+            ingredientId: 'ing-chili',
+            quantity: 0.1,
+            unit: 'كيلو',
+            isOptional: true,
+            ingredient: chili,
+          ),
+        ],
+      );
+
+      const household = HouseholdModel(
+        id: 'hh-1',
+        familySize: 4,
+        dailyBudget: 150,
+        preferredCategories: ['اقتصادي'],
+        dislikedIngredientIds: ['ing-chili'],
+      );
+
+      final ranked = RecipeRecommendationEngine().recommend(
+        allRecipes: const [expensive, cheaperWithOptionalChili],
+        household: household,
+        pantryItems: const [],
+        recentMealLogRecipeIds: const {},
+      );
+
+      expect(ranked.length, 2);
+      expect(ranked.first.recipe.id, 'rec-cheap');
+    });
   });
 }

@@ -21,6 +21,7 @@ import 'package:tadbirrah/features/family/presentation/widgets/family_loading_sk
 import 'package:tadbirrah/features/family/presentation/widgets/family_profile_section.dart';
 import 'package:tadbirrah/features/family/presentation/widgets/family_voting_empty_state.dart';
 import 'package:tadbirrah/features/family/presentation/widgets/family_voting_section.dart';
+import 'package:tadbirrah/features/family/presentation/widgets/family_voting_winner_dialog.dart';
 
 class FamilyView extends StatelessWidget {
   const FamilyView({super.key});
@@ -43,12 +44,28 @@ class FamilyView extends StatelessWidget {
     return BlocListener<FamilyCubit, FamilyState>(
       listenWhen: (prev, curr) =>
           curr.isLoggedOut != prev.isLoggedOut ||
+          (curr.winnerResult != null &&
+              curr.winnerResult != prev.winnerResult) ||
           (curr.feedbackMessage != null &&
               curr.feedbackMessage != prev.feedbackMessage) ||
           (curr.errorMessage != null && curr.errorMessage != prev.errorMessage),
       listener: (context, state) {
         if (state.isLoggedOut) {
           context.go(AppRoutes.auth);
+          return;
+        }
+        if (state.winnerResult != null) {
+          final result = state.winnerResult!;
+          familyCubit.clearWinnerResult();
+          FamilyVotingWinnerDialog.show(
+            context,
+            result: result,
+            onOpenRecipe: () => context.push(
+              AppRoutes.recipeDetails,
+              extra: result.winner.recipe,
+            ),
+            onResetVoting: familyCubit.resetVotes,
+          );
           return;
         }
         if (state.feedbackMessage != null) {

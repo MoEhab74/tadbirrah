@@ -1,8 +1,10 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:tadbirrah/core/functions/pantry_unit_converter.dart';
 import 'package:tadbirrah/core/shared/household/data/repos/household_repo.dart';
 import 'package:tadbirrah/features/favorites/data/repos/favorites_repo.dart';
 import 'package:tadbirrah/features/home/data/models/recipe_ingredient_model.dart';
 import 'package:tadbirrah/features/home/data/models/recipe_model.dart';
+import 'package:tadbirrah/features/kitchen/data/models/pantry_item_model.dart';
 import 'package:tadbirrah/features/kitchen/data/repos/kitchen_repo.dart';
 import 'package:tadbirrah/features/recipe_details/data/models/cooking_note_model.dart';
 import 'package:tadbirrah/features/recipe_details/data/repos/recipe_details_repo.dart';
@@ -25,10 +27,15 @@ class RecipeDetailsCubit extends Cubit<RecipeDetailsState> {
     required this.shoppingRepo,
   }) : super(const RecipeDetailsState());
 
-  Future<void> loadRecipe(RecipeModel recipe) async {
+  Future<void> loadRecipe(
+    RecipeModel recipe, {
+    bool preserveServings = false,
+  }) async {
     emit(state.copyWith(
       recipe: recipe,
-      servings: recipe.baseServings > 0 ? recipe.baseServings : 4,
+      servings: preserveServings
+          ? state.servings
+          : (recipe.baseServings > 0 ? recipe.baseServings : 4),
       isLoading: true,
       clearError: true,
       clearFeedback: true,
@@ -51,25 +58,22 @@ class RecipeDetailsCubit extends Cubit<RecipeDetailsState> {
     if (isClosed) return;
 
     int initialServings = state.servings;
-    householdRes.fold(
-      (_) {},
-      (household) {
-        if (household.familySize > 0) {
-          initialServings = household.familySize.clamp(1, 12);
-        }
-      },
-    );
+    if (!preserveServings) {
+      householdRes.fold(
+        (_) {},
+        (household) {
+          if (household.familySize > 0) {
+            initialServings = household.familySize.clamp(1, 12);
+          }
+        },
+      );
+    }
 
-    final Map<String, double> pantryMap = {};
+    Map<String, List<PantryItemModel>> pantryByIngredient = const {};
     pantryRes.fold(
       (_) {},
       (items) {
-        for (final item in items) {
-          if (item.ingredientId != null && item.quantity > 0) {
-            pantryMap[item.ingredientId!] =
-                (pantryMap[item.ingredientId!] ?? 0) + item.quantity;
-          }
-        }
+        pantryByIngredient = groupPantryByIngredientId(items);
       },
     );
 
@@ -103,7 +107,7 @@ class RecipeDetailsCubit extends Cubit<RecipeDetailsState> {
 
     emit(state.copyWith(
       servings: initialServings,
-      pantryQuantities: pantryMap,
+      pantryByIngredient: pantryByIngredient,
       shoppingItemIds: shoppingIds,
       isFavorite: isFav,
       notes: notes,
@@ -137,6 +141,7 @@ class RecipeDetailsCubit extends Cubit<RecipeDetailsState> {
     final result = await favoritesRepo.toggleFavorite(
       recipeId: recipe.id,
       isCurrentlyFavorite: previous,
+      recipe: recipe,
     );
 
     if (isClosed) return;

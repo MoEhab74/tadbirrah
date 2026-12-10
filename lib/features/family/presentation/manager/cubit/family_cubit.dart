@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:bloc/bloc.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:tadbirrah/core/localization/locale_keys.dart';
@@ -27,17 +29,49 @@ class FamilyCubit extends Cubit<FamilyState> {
         _kitchenRepo = kitchenRepo,
         _recommendationEngine = recommendationEngine,
         _authRepo = authRepo,
-        super(const FamilyState());
+        super(const FamilyState()) {
+    _pantrySub = _kitchenRepo.onPantryChanged.listen((_) => _refreshPantry());
+    _householdSub =
+        _householdRepo.onHouseholdChanged.listen(_onHouseholdChanged);
+  }
 
   final HouseholdRepo _householdRepo;
   final HomeRepo _homeRepo;
   final KitchenRepo _kitchenRepo;
   final RecipeRecommendationEngine _recommendationEngine;
   final AuthRepo _authRepo;
+  late final StreamSubscription<void> _pantrySub;
+  late final StreamSubscription<HouseholdModel> _householdSub;
 
+  HouseholdModel? _cachedHousehold;
   List<RecipeModel> _cachedRecipes = const [];
   List<PantryItemModel> _cachedPantry = const [];
   Set<String> _cachedRecentMealIds = const {};
+
+  Future<void> _refreshPantry() async {
+    if (isClosed || _cachedRecipes.isEmpty) return;
+    final pantryRes = await _kitchenRepo.getPantryItems();
+    if (isClosed) return;
+    pantryRes.fold(
+      (_) {},
+      (items) {
+        _cachedPantry = items;
+        final household = _cachedHousehold ?? const HouseholdModel(id: '');
+        emit(state.copyWith(
+          candidates: _buildCandidates(household, preserveVotes: true),
+        ));
+      },
+    );
+  }
+
+  void _onHouseholdChanged(HouseholdModel updated) {
+    if (isClosed) return;
+    _cachedHousehold = updated;
+    if (_cachedRecipes.isEmpty) return;
+    emit(state.copyWith(
+      candidates: _buildCandidates(updated, preserveVotes: true),
+    ));
+  }
 
   Future<void> loadFamilyData() async {
     emit(state.copyWith(
@@ -82,6 +116,11 @@ class FamilyCubit extends Cubit<FamilyState> {
       (_) {},
       (data) => _cachedRecentMealIds = data as Set<String>,
     );
+
+    if (isClosed) return;
+    if (household != null) {
+      _cachedHousehold = household;
+    }
 
     if (household == null && _cachedRecipes.isEmpty) {
       emit(state.copyWith(
@@ -136,6 +175,7 @@ class FamilyCubit extends Cubit<FamilyState> {
         title: item.recipe.nameAr,
         subtitle: '$costLabel • $availabilityLabel',
         votes: existingVotes[item.recipe.id] ?? 0,
+        recipe: item.recipe,
       );
     }).toList();
   }
@@ -182,14 +222,26 @@ class FamilyCubit extends Cubit<FamilyState> {
       emit(state.copyWith(
         errorMessage: 'اختاروا أكلة واحدة على الأقل الأول',
         clearFeedback: true,
+        clearWinnerResult: true,
       ));
       return;
     }
-    final winner = state.candidates.firstWhere((c) => c.votes == maxVotes);
+    final tied = state.candidates.where((c) => c.votes == maxVotes).toList();
+    final winner = tied.first;
     emit(state.copyWith(
-      feedbackMessage: 'تم اعتماد "${winner.title}" لغداء النهارده!',
+      winnerResult: VotingWinnerResult(
+        winner: winner,
+        totalVotes: state.totalVotes,
+        isTieBreak: tied.length > 1,
+      ),
       clearError: true,
+      clearFeedback: true,
     ));
+  }
+
+  void clearWinnerResult() {
+    if (state.winnerResult == null) return;
+    emit(state.copyWith(clearWinnerResult: true));
   }
   
   // Household update logic
@@ -315,5 +367,12 @@ class FamilyCubit extends Cubit<FamilyState> {
       (error) => emit(state.copyWith(errorMessage: error.errorMessage)),
       (_) => emit(state.copyWith(isLoggedOut: true, clearError: true)),
     );
+  }
+
+  @override
+  Future<void> close() {
+    _pantrySub.cancel();
+    _householdSub.cancel();
+    return super.close();
   }
 }

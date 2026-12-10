@@ -8,6 +8,7 @@ import 'package:tadbirrah/core/widgets/app_buttom.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
 import 'package:tadbirrah/features/family/presentation/widgets/family_voting_candidate_card.dart';
 import 'package:tadbirrah/features/family/presentation/widgets/family_voting_status_card.dart';
+import 'package:tadbirrah/features/home/data/models/recipe_model.dart';
 
 class FamilyVotingCandidateUi {
   const FamilyVotingCandidateUi({
@@ -15,12 +16,14 @@ class FamilyVotingCandidateUi {
     required this.title,
     required this.subtitle,
     required this.votes,
+    required this.recipe,
   });
 
   final String id;
   final String title;
   final String subtitle;
   final int votes;
+  final RecipeModel recipe;
 
   FamilyVotingCandidateUi copyWith({int? votes}) {
     return FamilyVotingCandidateUi(
@@ -28,6 +31,7 @@ class FamilyVotingCandidateUi {
       title: title,
       subtitle: subtitle,
       votes: votes ?? this.votes,
+      recipe: recipe,
     );
   }
 }

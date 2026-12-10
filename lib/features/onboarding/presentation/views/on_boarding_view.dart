@@ -322,11 +322,14 @@ class _OnBoardingViewState extends State<OnBoardingView>
                                       icon: HugeIcons.strokeRoundedHeart,
                                     ),
                                     const AppSizedBox(width: 6),
-                                    Text(
-                                      LocaleKeys.onboardingMadeWithLove.tr(),
-                                      style: AppTextStyles.medium14.copyWith(
-                                        fontSize: 12.sp,
-                                        color: AppColors.outline,
+                                    Flexible(
+                                      child: Text(
+                                        LocaleKeys.onboardingMadeWithLove.tr(),
+                                        textAlign: TextAlign.center,
+                                        style: AppTextStyles.medium14.copyWith(
+                                          fontSize: 12.sp,
+                                          color: AppColors.outline,
+                                        ),
                                       ),
                                     ),
                                   ],

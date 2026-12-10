@@ -2,6 +2,18 @@ part of 'family_cubit.dart';
 
 enum FamilyStatus { initial, loading, loaded, failure }
 
+class VotingWinnerResult {
+  const VotingWinnerResult({
+    required this.winner,
+    required this.totalVotes,
+    required this.isTieBreak,
+  });
+
+  final FamilyVotingCandidateUi winner;
+  final int totalVotes;
+  final bool isTieBreak;
+}
+
 class FamilyState {
   const FamilyState({
     this.status = FamilyStatus.initial,
@@ -12,6 +24,7 @@ class FamilyState {
     this.isLightTheme = true,
     this.isUpdatingHousehold = false,
     this.isLoggedOut = false,
+    this.winnerResult,
     this.errorMessage,
     this.feedbackMessage,
   });
@@ -24,6 +37,7 @@ class FamilyState {
   final bool isLightTheme;
   final bool isUpdatingHousehold;
   final bool isLoggedOut;
+  final VotingWinnerResult? winnerResult;
   final String? errorMessage;
   final String? feedbackMessage;
 
@@ -61,6 +75,8 @@ class FamilyState {
     bool? isLightTheme,
     bool? isUpdatingHousehold,
     bool? isLoggedOut,
+    VotingWinnerResult? winnerResult,
+    bool clearWinnerResult = false,
     String? errorMessage,
     bool clearError = false,
     String? feedbackMessage,
@@ -75,6 +91,8 @@ class FamilyState {
       isLightTheme: isLightTheme ?? this.isLightTheme,
       isUpdatingHousehold: isUpdatingHousehold ?? this.isUpdatingHousehold,
       isLoggedOut: isLoggedOut ?? this.isLoggedOut,
+      winnerResult:
+          clearWinnerResult ? null : (winnerResult ?? this.winnerResult),
       errorMessage: clearError ? null : (errorMessage ?? this.errorMessage),
       feedbackMessage:
           clearFeedback ? null : (feedbackMessage ?? this.feedbackMessage),

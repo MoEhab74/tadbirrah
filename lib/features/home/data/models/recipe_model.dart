@@ -52,4 +52,20 @@ class RecipeModel {
           .toList(),
     );
   }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'name_ar': nameAr,
+      if (descriptionAr != null) 'description_ar': descriptionAr,
+      if (imageUrl != null) 'image_url': imageUrl,
+      'category': category,
+      'prep_time_min': prepTimeMin,
+      'cook_time_min': cookTimeMin,
+      'difficulty': difficulty,
+      'base_servings': baseServings,
+      'steps': steps,
+      'recipe_ingredients': ingredients.map((e) => e.toJson()).toList(),
+    };
+  }
 }

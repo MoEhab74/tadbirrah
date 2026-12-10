@@ -38,4 +38,17 @@ class RecipeIngredientModel {
           : null,
     );
   }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'recipe_id': recipeId,
+      'ingredient_id': ingredientId,
+      'quantity': quantity,
+      'unit': unit,
+      'is_optional': isOptional,
+      if (substituteNote != null) 'substitute_note': substituteNote,
+      if (ingredient != null) 'ingredients': ingredient!.toJson(),
+    };
+  }
 }

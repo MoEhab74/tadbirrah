@@ -30,6 +30,7 @@ import 'package:tadbirrah/features/kitchen/presentation/manager/cubit/kitchen_cu
 import 'package:tadbirrah/features/recipe_details/data/repos/recipe_details_repo.dart';
 import 'package:tadbirrah/features/recipe_details/data/repos/recipe_details_repo_impl.dart';
 import 'package:tadbirrah/features/recipe_details/presentation/manager/cubit/recipe_details_cubit.dart';
+import 'package:tadbirrah/features/cooking_mode/presentation/manager/cubit/cooking_mode_cubit.dart';
 import 'package:tadbirrah/features/meal_history/data/repos/meal_history_repo.dart';
 import 'package:tadbirrah/features/meal_history/data/repos/meal_history_repo_impl.dart';
 import 'package:tadbirrah/features/meal_history/presentation/manager/cubit/meal_history_cubit.dart';
@@ -140,6 +141,7 @@ Future<void> setupGetIt() async {
       supabaseClient: getIt<SupabaseClient>(),
       householdSetupService: getIt<HouseholdSetupService>(),
       appDatabase: getIt<AppDatabase>(),
+      shoppingRepo: getIt<ShoppingRepo>(),
     ),
   );
 
@@ -217,6 +219,7 @@ Future<void> setupGetIt() async {
       kitchenRepo: getIt<KitchenRepo>(),
       householdRepo: getIt<HouseholdRepo>(),
       favoritesRepo: getIt<FavoritesRepo>(),
+      recipeDetailsRepo: getIt<RecipeDetailsRepo>(),
       recommendationEngine: getIt<RecipeRecommendationEngine>(),
     ),
   );
@@ -267,5 +270,10 @@ Future<void> setupGetIt() async {
       mealHistoryRepo: getIt<MealHistoryRepo>(),
       householdRepo: getIt<HouseholdRepo>(),
     ),
+  );
+
+  // Cooking Mode
+  getIt.registerFactory<CookingModeCubit>(
+    () => CookingModeCubit(recipeDetailsRepo: getIt<RecipeDetailsRepo>()),
   );
 }

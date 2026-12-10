@@ -17,6 +17,7 @@ class FavoritesCubit extends Cubit<FavoritesState> {
   final RecipeRecommendationEngine recommendationEngine;
   late final StreamSubscription<FavoriteChangeEvent> _favoritesSub;
   late final StreamSubscription<void> _pantrySub;
+  late final StreamSubscription<HouseholdModel> _householdSub;
 
   FavoritesCubit({
     required this.favoritesRepo,
@@ -26,6 +27,26 @@ class FavoritesCubit extends Cubit<FavoritesState> {
   }) : super(const FavoritesState()) {
     _favoritesSub = favoritesRepo.onFavoritesChanged.listen(_onFavoriteChanged);
     _pantrySub = kitchenRepo.onPantryChanged.listen((_) => _refreshPantry());
+    _householdSub =
+        householdRepo.onHouseholdChanged.listen(_onHouseholdChanged);
+  }
+
+  Future<void> _onHouseholdChanged(HouseholdModel updatedHousehold) async {
+    if (isClosed) return;
+    if (state.favorites.isEmpty) {
+      emit(state.copyWith(household: updatedHousehold));
+      return;
+    }
+    final pantryResult = await kitchenRepo.getPantryItems();
+    if (isClosed) return;
+    final pantryItems = pantryResult.getOrElse(() => const []);
+    final recipes = state.favorites.map((e) => e.recipe).toList();
+    final evaluated = recommendationEngine.evaluateRecipes(
+      recipes: recipes,
+      household: updatedHousehold,
+      pantryItems: pantryItems,
+    );
+    emit(state.copyWith(household: updatedHousehold, favorites: evaluated));
   }
 
   Future<void> _refreshPantry() async {
@@ -79,6 +100,7 @@ class FavoritesCubit extends Cubit<FavoritesState> {
     final householdResult = await householdFuture;
     final pantryResult = await pantryFuture;
     final favoritesResult = await favoritesFuture;
+    if (isClosed) return;
 
     favoritesResult.fold(
       (error) => emit(
@@ -167,6 +189,7 @@ class FavoritesCubit extends Cubit<FavoritesState> {
     await favoritesRepo.toggleFavorite(
       recipeId: item.recipe.id,
       isCurrentlyFavorite: false,
+      recipe: item.recipe,
     );
   }
 
@@ -174,6 +197,7 @@ class FavoritesCubit extends Cubit<FavoritesState> {
   Future<void> close() {
     _favoritesSub.cancel();
     _pantrySub.cancel();
+    _householdSub.cancel();
     return super.close();
   }
 }

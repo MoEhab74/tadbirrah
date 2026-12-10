@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:dartz/dartz.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:tadbirrah/core/errors/errors/error_model.dart';
@@ -6,8 +8,12 @@ import 'package:tadbirrah/features/recipe_details/data/repos/recipe_details_repo
 
 class RecipeDetailsRepoImpl implements RecipeDetailsRepo {
   final SupabaseClient supabaseClient;
+  final _mealLoggedController = StreamController<String>.broadcast();
 
   RecipeDetailsRepoImpl({required this.supabaseClient});
+
+  @override
+  Stream<String> get onMealLogged => _mealLoggedController.stream;
 
   String? get _userId => supabaseClient.auth.currentUser?.id;
 
@@ -129,6 +135,7 @@ class RecipeDetailsRepoImpl implements RecipeDetailsRepo {
         'cooked_at': _todayIsoDate,
       });
 
+      _mealLoggedController.add(recipeId);
       return const Right(null);
     } on PostgrestException catch (e) {
       return Left(ErrorModel(errorMessage: e.message));

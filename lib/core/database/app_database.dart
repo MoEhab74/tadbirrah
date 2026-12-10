@@ -27,6 +27,7 @@ class CachedPantryItems extends Table {
   RealColumn get quantity => real()();
   TextColumn get unit => text()();
   TextColumn get storageLocation => text()();
+  DateTimeColumn get expiryDate => dateTime().nullable()();
   DateTimeColumn get addedAt => dateTime().withDefault(currentDateAndTime)();
   
   // These fields why??
@@ -68,7 +69,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase() : super(_openConnection());
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -81,6 +82,9 @@ class AppDatabase extends _$AppDatabase {
           }
           if (from < 4) {
             await m.createTable(cachedFavorites);
+          }
+          if (from < 5) {
+            await m.addColumn(cachedPantryItems, cachedPantryItems.expiryDate);
           }
         },
       );
@@ -202,6 +206,10 @@ class AppDatabase extends _$AppDatabase {
         b.insertAllOnConflictUpdate(cachedFavorites, items);
       });
     });
+  }
+
+  Future<void> upsertCachedFavorite(CachedFavoritesCompanion item) async {
+    await into(cachedFavorites).insertOnConflictUpdate(item);
   }
 
   Future<void> deleteCachedFavorite(String recipeId) async {

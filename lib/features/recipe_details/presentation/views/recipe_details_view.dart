@@ -3,11 +3,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:tadbirrah/core/functions/animated_snack_bar.dart';
+import 'package:tadbirrah/core/functions/app_warning_dialog.dart';
 import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/services/get_it_service.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
 import 'package:tadbirrah/core/theme/styles/theme_extensions.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
+import 'package:tadbirrah/features/cooking_mode/presentation/manager/cubit/cooking_mode_cubit.dart';
+import 'package:tadbirrah/features/cooking_mode/presentation/views/cooking_mode_view.dart';
 import 'package:tadbirrah/features/recipe_details/presentation/manager/cubit/recipe_details_cubit.dart';
 import 'package:tadbirrah/features/recipe_details/presentation/widgets/recipe_bottom_action_bar.dart';
 import 'package:tadbirrah/features/recipe_details/presentation/widgets/recipe_cost_servings_card.dart';
@@ -163,7 +166,7 @@ class RecipeDetailsView extends StatelessWidget {
 
                       // Refresh recipe details (updates pantry & shopping list status)
                       if (context.mounted) {
-                        cubit.loadRecipe(recipe);
+                        cubit.loadRecipe(recipe, preserveServings: true);
                       }
                     },
                   ),
@@ -188,11 +191,47 @@ class RecipeDetailsView extends StatelessWidget {
             onCookedTodayTap: () => cubit.markCookedToday(
               successMessage: LocaleKeys.recipeCookedTodaySuccess.tr(),
             ),
-            onStartCookingTap: () {
-              AppSnackBar.showInfo(
-                context,
-                message: LocaleKeys.recipeCookingModeSoon.tr(),
+            onStartCookingTap: () async {
+              if (state.missingCount > 0) {
+                final missingNames = state.requiredIngredients
+                    .where((ing) => !state.isIngredientAvailable(ing))
+                    .map((ing) => ing.ingredient?.nameAr ?? '')
+                    .where((name) => name.isNotEmpty)
+                    .take(3)
+                    .join('، ');
+
+                final proceed = await showAppWarningDialog(
+                  context,
+                  title: LocaleKeys.recipeMissingCookTitle.tr(),
+                  message: LocaleKeys.recipeMissingCookMessage.tr(
+                    namedArgs: {
+                      'count': '${state.missingCount}',
+                      'items': missingNames,
+                    },
+                  ),
+                  confirmText: LocaleKeys.recipeMissingCookConfirm.tr(),
+                  cancelText: LocaleKeys.recipeMissingCookCancel.tr(),
+                );
+
+                if (proceed != true || !context.mounted) return;
+              }
+
+              final finished = await Navigator.of(context).push<bool>(
+                MaterialPageRoute(
+                  builder: (_) => BlocProvider(
+                    create: (_) => getIt<CookingModeCubit>()
+                      ..startCooking(
+                        recipe: recipe,
+                        servings: state.servings,
+                      ),
+                    child: const CookingModeView(),
+                  ),
+                ),
               );
+
+              if (finished == true && context.mounted) {
+                cubit.loadRecipe(recipe, preserveServings: true);
+              }
             },
           ),
         );

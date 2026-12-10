@@ -291,6 +291,7 @@ class KitchenRepoImpl implements KitchenRepo {
       quantity: item.quantity,
       unit: item.unit,
       storageLocation: item.storageLocation,
+      expiryDate: Value(item.expiryDate),
       ingredientNameAr: Value(item.ingredient?.nameAr),
       ingredientCategory: Value(item.ingredient?.category),
       ingredientAvgPricePerUnit: Value(item.ingredient?.avgPricePerUnit ?? 0),
@@ -306,6 +307,7 @@ class KitchenRepoImpl implements KitchenRepo {
       quantity: row.quantity,
       unit: row.unit,
       storageLocation: row.storageLocation,
+      expiryDate: row.expiryDate,
       ingredient: row.ingredientId.isNotEmpty
           ? IngredientModel(
               id: row.ingredientId,

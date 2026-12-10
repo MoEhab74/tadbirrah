@@ -129,6 +129,7 @@ class FavoritesRepoImpl implements FavoritesRepo {
   Future<Either<ErrorModel, void>> toggleFavorite({
     required String recipeId,
     required bool isCurrentlyFavorite,
+    RecipeModel? recipe,
   }) async {
     final userId = _userId;
     if (userId == null) {
@@ -138,6 +139,13 @@ class FavoritesRepoImpl implements FavoritesRepo {
     // 1) Local-first update in Drift + notify listeners immediately
     if (isCurrentlyFavorite) {
       await appDatabase.deleteCachedFavorite(recipeId);
+    } else if (recipe != null) {
+      await appDatabase.upsertCachedFavorite(
+        CachedFavoritesCompanion.insert(
+          recipeId: recipeId,
+          recipeJson: jsonEncode(recipe.toJson()),
+        ),
+      );
     }
     _changesController.add((
       recipeId: recipeId,

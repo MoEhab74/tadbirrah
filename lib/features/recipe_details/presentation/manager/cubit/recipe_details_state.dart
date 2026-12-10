@@ -3,7 +3,7 @@ part of 'recipe_details_cubit.dart';
 class RecipeDetailsState {
   final RecipeModel? recipe;
   final int servings;
-  final Map<String, double> pantryQuantities;
+  final Map<String, List<PantryItemModel>> pantryByIngredient;
   final Set<String> shoppingItemIds;
   final bool isFavorite;
   final bool isCookedToday;
@@ -17,7 +17,7 @@ class RecipeDetailsState {
   const RecipeDetailsState({
     this.recipe,
     this.servings = 4,
-    this.pantryQuantities = const {},
+    this.pantryByIngredient = const {},
     this.shoppingItemIds = const {},
     this.isFavorite = false,
     this.isCookedToday = false,
@@ -35,9 +35,14 @@ class RecipeDetailsState {
     return servings / (base > 0 ? base : 4);
   }
 
-  /// Total quantity of this ingredient currently available in the user's pantry.
+  /// Total quantity of this ingredient currently available in the user's pantry,
+  /// converted into the recipe ingredient's unit.
   double pantryQuantity(RecipeIngredientModel ing) {
-    return pantryQuantities[ing.ingredientId] ?? 0;
+    return availablePantryQuantity(
+      pantryByIngredient: pantryByIngredient,
+      ingredientId: ing.ingredientId,
+      targetUnit: ing.unit,
+    );
   }
 
   /// Required quantity for this recipe after scaling by [servings].
@@ -111,7 +116,7 @@ class RecipeDetailsState {
   RecipeDetailsState copyWith({
     RecipeModel? recipe,
     int? servings,
-    Map<String, double>? pantryQuantities,
+    Map<String, List<PantryItemModel>>? pantryByIngredient,
     Set<String>? shoppingItemIds,
     bool? isFavorite,
     bool? isCookedToday,
@@ -127,7 +132,7 @@ class RecipeDetailsState {
     return RecipeDetailsState(
       recipe: recipe ?? this.recipe,
       servings: servings ?? this.servings,
-      pantryQuantities: pantryQuantities ?? this.pantryQuantities,
+      pantryByIngredient: pantryByIngredient ?? this.pantryByIngredient,
       shoppingItemIds: shoppingItemIds ?? this.shoppingItemIds,
       isFavorite: isFavorite ?? this.isFavorite,
       isCookedToday: isCookedToday ?? this.isCookedToday,

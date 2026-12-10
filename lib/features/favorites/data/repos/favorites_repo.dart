@@ -14,5 +14,6 @@ abstract class FavoritesRepo {
   Future<Either<ErrorModel, void>> toggleFavorite({
     required String recipeId,
     required bool isCurrentlyFavorite,
+    RecipeModel? recipe,
   });
 }

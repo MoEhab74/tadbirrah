@@ -10,6 +10,7 @@ import 'package:tadbirrah/features/home/data/repos/home_repo.dart';
 import 'package:tadbirrah/features/home/data/services/recipe_recommendation_engine.dart';
 import 'package:tadbirrah/features/kitchen/data/models/pantry_item_model.dart';
 import 'package:tadbirrah/features/kitchen/data/repos/kitchen_repo.dart';
+import 'package:tadbirrah/features/recipe_details/data/repos/recipe_details_repo.dart';
 
 part 'home_state.dart';
 
@@ -18,19 +19,77 @@ class HomeCubit extends Cubit<HomeState> {
   final KitchenRepo kitchenRepo;
   final HouseholdRepo householdRepo;
   final FavoritesRepo favoritesRepo;
+  final RecipeDetailsRepo recipeDetailsRepo;
   final RecipeRecommendationEngine recommendationEngine;
   late final StreamSubscription<FavoriteChangeEvent> _favoritesSub;
   late final StreamSubscription<void> _pantrySub;
+  late final StreamSubscription<HouseholdModel> _householdSub;
+  late final StreamSubscription<String> _mealLoggedSub;
 
   HomeCubit({
     required this.homeRepo,
     required this.kitchenRepo,
     required this.householdRepo,
     required this.favoritesRepo,
+    required this.recipeDetailsRepo,
     required this.recommendationEngine,
   }) : super(const HomeState()) {
     _favoritesSub = favoritesRepo.onFavoritesChanged.listen(_onFavoriteChanged);
     _pantrySub = kitchenRepo.onPantryChanged.listen((_) => _refreshPantry());
+    _householdSub =
+        householdRepo.onHouseholdChanged.listen(_onHouseholdChanged);
+    _mealLoggedSub = recipeDetailsRepo.onMealLogged.listen(_onMealLogged);
+  }
+
+  void _onHouseholdChanged(HouseholdModel updatedHousehold) {
+    if (isClosed) return;
+    if (state.allRecipes.isEmpty) {
+      emit(state.copyWith(
+        household: updatedHousehold,
+        activeBudget: updatedHousehold.dailyBudget,
+      ));
+      return;
+    }
+
+    final recommendations = recommendationEngine.recommend(
+      allRecipes: state.allRecipes,
+      household: updatedHousehold,
+      pantryItems: state.pantryItems,
+      recentMealLogRecipeIds: state.recentMealLogIds,
+      budgetOverride: updatedHousehold.dailyBudget,
+    );
+
+    emit(state.copyWith(
+      household: updatedHousehold,
+      activeBudget: updatedHousehold.dailyBudget,
+      recommendedRecipes: recommendations,
+      currentOffset: 0,
+    ));
+  }
+
+  void _onMealLogged(String recipeId) {
+    if (isClosed) return;
+    final updatedMealIds = Set<String>.of(state.recentMealLogIds)
+      ..add(recipeId);
+    if (state.allRecipes.isEmpty) {
+      emit(state.copyWith(recentMealLogIds: updatedMealIds));
+      return;
+    }
+
+    final household = state.household ?? const HouseholdModel(id: '');
+    final recommendations = recommendationEngine.recommend(
+      allRecipes: state.allRecipes,
+      household: household,
+      pantryItems: state.pantryItems,
+      recentMealLogRecipeIds: updatedMealIds,
+      budgetOverride: state.activeBudget,
+    );
+
+    emit(state.copyWith(
+      recentMealLogIds: updatedMealIds,
+      recommendedRecipes: recommendations,
+      currentOffset: 0,
+    ));
   }
 
   Future<void> _refreshPantry() async {
@@ -87,6 +146,7 @@ class HomeCubit extends Cubit<HomeState> {
     final recipesResult = await recipesFuture;
     final mealLogsResult = await mealLogsFuture;
     final favoritesResult = await favoritesFuture;
+    if (isClosed) return;
 
     recipesResult.fold(
       (error) => emit(
@@ -150,10 +210,17 @@ class HomeCubit extends Cubit<HomeState> {
 
     emit(state.copyWith(favoriteRecipeIds: updatedFavs));
 
+    final recipe = state.allRecipes
+        .where((r) => r.id == recipeId)
+        .cast<RecipeModel?>()
+        .firstOrNull;
+
     final result = await favoritesRepo.toggleFavorite(
       recipeId: recipeId,
       isCurrentlyFavorite: isCurrentlyFav,
+      recipe: recipe,
     );
+    if (isClosed) return;
 
     result.fold(
       (error) {
@@ -198,6 +265,8 @@ class HomeCubit extends Cubit<HomeState> {
   Future<void> close() {
     _favoritesSub.cancel();
     _pantrySub.cancel();
+    _householdSub.cancel();
+    _mealLoggedSub.cancel();
     return super.close();
   }
 }
