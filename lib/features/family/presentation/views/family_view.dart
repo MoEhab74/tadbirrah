@@ -23,8 +23,15 @@ import 'package:tadbirrah/features/family/presentation/widgets/family_voting_emp
 import 'package:tadbirrah/features/family/presentation/widgets/family_voting_section.dart';
 import 'package:tadbirrah/features/family/presentation/widgets/family_voting_winner_dialog.dart';
 
-class FamilyView extends StatelessWidget {
-  const FamilyView({super.key});
+class FamilyView extends StatefulWidget {
+  const FamilyView({
+    super.key,
+    this.openVotingTab = false,
+    this.votingRequestId,
+  });
+
+  final bool openVotingTab;
+  final String? votingRequestId;
 
   static const List<String> _allCategories = [
     'اقتصادي',
@@ -34,6 +41,33 @@ class FamilyView extends StatelessWidget {
     'لحوم',
     'شعبي',
   ];
+
+  @override
+  State<FamilyView> createState() => _FamilyViewState();
+}
+
+class _FamilyViewState extends State<FamilyView> {
+  @override
+  void initState() {
+    super.initState();
+    if (widget.openVotingTab) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) {
+          context.read<FamilyCubit>().selectTab(true);
+        }
+      });
+    }
+  }
+
+  @override
+  void didUpdateWidget(covariant FamilyView oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.openVotingTab &&
+        (widget.votingRequestId != oldWidget.votingRequestId ||
+            !oldWidget.openVotingTab)) {
+      context.read<FamilyCubit>().selectTab(true);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -120,6 +154,8 @@ class FamilyView extends StatelessWidget {
                         prev.status != curr.status ||
                         prev.isVotingTab != curr.isVotingTab ||
                         prev.candidates != curr.candidates ||
+                        prev.canShuffleCandidates !=
+                            curr.canShuffleCandidates ||
                         prev.allIngredients != curr.allIngredients ||
                         prev.isArabic != curr.isArabic ||
                         prev.isLightTheme != curr.isLightTheme,
@@ -177,12 +213,16 @@ class FamilyView extends StatelessWidget {
                                         onConfirmWinnerTap:
                                             familyCubit.confirmWinner,
                                         onResetTap: familyCubit.resetVotes,
+                                        canShuffle:
+                                            familyState.canShuffleCandidates,
+                                        onShuffleTap:
+                                            familyCubit.shuffleCandidates,
                                       ))
                                 : FamilyProfileSection(
                                     key: const ValueKey('family_profile_tab'),
                                     familySize: household.familySize,
                                     dailyBudget: household.dailyBudget.round(),
-                                    allCategories: _allCategories,
+                                    allCategories: FamilyView._allCategories,
                                     selectedCategories:
                                         household.preferredCategories.toSet(),
                                     dislikedSummary:

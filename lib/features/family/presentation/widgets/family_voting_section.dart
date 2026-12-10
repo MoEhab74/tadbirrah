@@ -44,6 +44,8 @@ class FamilyVotingSection extends StatelessWidget {
     required this.onVoteTap,
     required this.onConfirmWinnerTap,
     required this.onResetTap,
+    this.canShuffle = false,
+    this.onShuffleTap,
   });
 
   final List<FamilyVotingCandidateUi> candidates;
@@ -51,6 +53,8 @@ class FamilyVotingSection extends StatelessWidget {
   final ValueChanged<String> onVoteTap;
   final VoidCallback onConfirmWinnerTap;
   final VoidCallback onResetTap;
+  final bool canShuffle;
+  final VoidCallback? onShuffleTap;
 
   @override
   Widget build(BuildContext context) {
@@ -103,18 +107,45 @@ class FamilyVotingSection extends StatelessWidget {
           onPressed: onConfirmWinnerTap,
         ),
         const AppSizedBox(height: 6),
-        TextButton(
-          onPressed: onResetTap,
-          style: TextButton.styleFrom(
-            foregroundColor: AppColors.outline,
-            padding: EdgeInsets.symmetric(vertical: 8.h),
-          ),
-          child: Text(
-            LocaleKeys.familyResetVoting.tr(),
-            style: AppTextStyles.semiBold12.copyWith(
-              color: AppColors.outline,
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            if (canShuffle && onShuffleTap != null) ...[
+              TextButton.icon(
+                onPressed: onShuffleTap,
+                style: TextButton.styleFrom(
+                  foregroundColor: AppColors.primary,
+                  padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 8.h),
+                ),
+                icon: Icon(Icons.shuffle_rounded, size: 16.sp),
+                label: Text(
+                  LocaleKeys.familyShuffleCandidates.tr(),
+                  style: AppTextStyles.semiBold12.copyWith(
+                    color: AppColors.primary,
+                  ),
+                ),
+              ),
+              Text(
+                '•',
+                style: AppTextStyles.regular12.copyWith(
+                  color: AppColors.outline.withValues(alpha: 0.5),
+                ),
+              ),
+            ],
+            TextButton(
+              onPressed: onResetTap,
+              style: TextButton.styleFrom(
+                foregroundColor: AppColors.outline,
+                padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 8.h),
+              ),
+              child: Text(
+                LocaleKeys.familyResetVoting.tr(),
+                style: AppTextStyles.semiBold12.copyWith(
+                  color: AppColors.outline,
+                ),
+              ),
             ),
-          ),
+          ],
         ),
       ],
     );

@@ -59,6 +59,7 @@
     "votes_count": "{count} votes",
     "confirm_winner": "Confirm Winning Meal",
     "reset_voting": "Start a new voting round",
+    "shuffle_candidates": "Shuffle Options",
     "empty_voting_title": "No meals to vote on yet",
     "empty_voting_subtitle": "Refresh suggestions or review your budget and pantry so we can recommend meals.",
     "refresh_suggestions": "Refresh Suggestions",

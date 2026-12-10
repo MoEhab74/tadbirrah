@@ -59,6 +59,7 @@
     "votes_count": "{count} صوت",
     "confirm_winner": "اعتماد الأكلة الفائزة",
     "reset_voting": "بدء جولة تصويت جديدة",
+    "shuffle_candidates": "تبديل الاختيارات",
     "empty_voting_title": "مفيش وصفات للتصويت حالياً",
     "empty_voting_subtitle": "حدّثي الاقتراحات أو راجعي الميزانية ومكونات مطبخك عشان نرشحلكم أكلات تصوّتوا عليها.",
     "refresh_suggestions": "تحديث الاقتراحات",

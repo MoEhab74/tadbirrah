@@ -47,6 +47,8 @@ class FamilyCubit extends Cubit<FamilyState> {
   List<RecipeModel> _cachedRecipes = const [];
   List<PantryItemModel> _cachedPantry = const [];
   Set<String> _cachedRecentMealIds = const {};
+  int _candidatesOffset = 0;
+  int _totalEligibleCount = 0;
 
   Future<void> _refreshPantry() async {
     if (isClosed || _cachedRecipes.isEmpty) return;
@@ -139,6 +141,7 @@ class FamilyCubit extends Cubit<FamilyState> {
     emit(state.copyWith(
       status: FamilyStatus.loaded,
       candidates: candidates,
+      canShuffleCandidates: _totalEligibleCount > 3,
       allIngredients: ingredients,
       clearError: true,
     ));
@@ -157,11 +160,21 @@ class FamilyCubit extends Cubit<FamilyState> {
       recentMealLogRecipeIds: _cachedRecentMealIds,
     );
 
+    _totalEligibleCount = recommended.length;
+    if (recommended.isEmpty) return const [];
+
+    final start = _candidatesOffset % recommended.length;
+    final count = recommended.length < 3 ? recommended.length : 3;
+    final slice = List.generate(
+      count,
+      (i) => recommended[(start + i) % recommended.length],
+    );
+
     final existingVotes = preserveVotes
         ? {for (final c in state.candidates) c.id: c.votes}
         : const <String, int>{};
 
-    return recommended.take(3).map((item) {
+    return slice.map((item) {
       final costLabel = item.missingCostEgp == 0
           ? LocaleKeys.familyVotingNoExtraCost.tr()
           : LocaleKeys.familyEgpAmount.tr(
@@ -217,6 +230,21 @@ class FamilyCubit extends Cubit<FamilyState> {
       candidates: reset,
       clearError: true,
       clearFeedback: true,
+    ));
+  }
+
+  /// Cycles to the next 3 eligible meal candidates and starts a fresh vote.
+  void shuffleCandidates() {
+    if (_totalEligibleCount <= 3 || _cachedRecipes.isEmpty) return;
+    _candidatesOffset = (_candidatesOffset + 3) % _totalEligibleCount;
+    final household = _cachedHousehold ?? const HouseholdModel(id: '');
+    final nextCandidates = _buildCandidates(household, preserveVotes: false);
+    emit(state.copyWith(
+      candidates: nextCandidates,
+      canShuffleCandidates: _totalEligibleCount > 3,
+      clearError: true,
+      clearFeedback: true,
+      clearWinnerResult: true,
     ));
   }
   

@@ -64,6 +64,7 @@ abstract class LocaleKeys {
   static const familyVotesCount = 'family.votes_count';
   static const familyConfirmWinner = 'family.confirm_winner';
   static const familyResetVoting = 'family.reset_voting';
+  static const familyShuffleCandidates = 'family.shuffle_candidates';
   static const familyEmptyVotingTitle = 'family.empty_voting_title';
   static const familyEmptyVotingSubtitle = 'family.empty_voting_subtitle';
   static const familyRefreshSuggestions = 'family.refresh_suggestions';

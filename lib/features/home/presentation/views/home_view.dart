@@ -189,8 +189,9 @@ class HomeView extends StatelessWidget {
                             HomeQuickActionsRow(
                               onMealHistoryTap: () =>
                                   context.push(AppRoutes.mealHistory),
-                              onFamilyVotingTap: () =>
-                                  context.go(AppRoutes.family),
+                              onFamilyVotingTap: () => context.go(
+                                '${AppRoutes.family}?tab=voting&t=${DateTime.now().millisecondsSinceEpoch}',
+                              ),
                             ),
                           ],
                         ),

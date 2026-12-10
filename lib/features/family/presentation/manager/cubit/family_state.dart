@@ -24,6 +24,7 @@ class FamilyState {
     this.isLightTheme = true,
     this.isUpdatingHousehold = false,
     this.isLoggedOut = false,
+    this.canShuffleCandidates = false,
     this.winnerResult,
     this.errorMessage,
     this.feedbackMessage,
@@ -37,6 +38,7 @@ class FamilyState {
   final bool isLightTheme;
   final bool isUpdatingHousehold;
   final bool isLoggedOut;
+  final bool canShuffleCandidates;
   final VotingWinnerResult? winnerResult;
   final String? errorMessage;
   final String? feedbackMessage;
@@ -75,6 +77,7 @@ class FamilyState {
     bool? isLightTheme,
     bool? isUpdatingHousehold,
     bool? isLoggedOut,
+    bool? canShuffleCandidates,
     VotingWinnerResult? winnerResult,
     bool clearWinnerResult = false,
     String? errorMessage,
@@ -91,6 +94,7 @@ class FamilyState {
       isLightTheme: isLightTheme ?? this.isLightTheme,
       isUpdatingHousehold: isUpdatingHousehold ?? this.isUpdatingHousehold,
       isLoggedOut: isLoggedOut ?? this.isLoggedOut,
+      canShuffleCandidates: canShuffleCandidates ?? this.canShuffleCandidates,
       winnerResult:
           clearWinnerResult ? null : (winnerResult ?? this.winnerResult),
       errorMessage: clearError ? null : (errorMessage ?? this.errorMessage),

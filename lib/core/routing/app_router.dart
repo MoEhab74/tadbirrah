@@ -147,11 +147,19 @@ class AppRouter {
               routes: [
                 GoRoute(
                   path: AppRoutes.family,
-                  builder: (context, state) => BlocProvider(
-                    create: (context) =>
-                        getIt<FamilyCubit>()..loadFamilyData(),
-                    child: const FamilyView(),
-                  ),
+                  builder: (context, state) {
+                    final openVotingTab =
+                        state.uri.queryParameters['tab'] == 'voting';
+                    final votingRequestId = state.uri.queryParameters['t'];
+                    return BlocProvider(
+                      create: (context) =>
+                          getIt<FamilyCubit>()..loadFamilyData(),
+                      child: FamilyView(
+                        openVotingTab: openVotingTab,
+                        votingRequestId: votingRequestId,
+                      ),
+                    );
+                  },
                 ),
               ],
             ),
