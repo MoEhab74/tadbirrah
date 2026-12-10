@@ -251,5 +251,23 @@
     "added_from_recipe": "Added {count} missing items to Shopping List ✓",
     "empty_title": "Your shopping list is empty",
     "empty_subtitle": "Tap \"Add missing to list\" on any recipe and all missing ingredients will appear here."
+  },
+  "meal_history": {
+    "title": "Meal History",
+    "subtitle": "Your family's meals & weekly spend",
+    "last_7_days": "Last 7 days",
+    "weekly_spent": "Weekly spend: {amount} EGP",
+    "avg_within_budget": "Avg meal {avg} EGP • Right on budget!",
+    "avg_over_budget": "Avg meal {avg} EGP • Slightly above budget",
+    "budget_label": "Budget",
+    "smart_insight": "Meals cooked in the last 7 days are automatically deprioritized so your suggestions stay fresh.",
+    "logged_meals_header": "Logged Meals",
+    "today_badge": "Today",
+    "yesterday_badge": "Yesterday",
+    "card_meta": "{servings} servings • ~{cost} EGP • {category}",
+    "view_btn": "View",
+    "offline_subtitle": "Connect to the internet to load your meal history and weekly spending.",
+    "empty_title": "No meals logged yet",
+    "empty_subtitle": "Tap \"Cooked Today\" on any recipe to track your weekly spending and keep suggestions varied."
   }
 }

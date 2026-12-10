@@ -258,6 +258,24 @@ abstract class LocaleKeys {
   static const shoppingEmptyTitle = 'shopping.empty_title';
   static const shoppingEmptySubtitle = 'shopping.empty_subtitle';
 
+  // Meal History keys
+  static const mealHistoryTitle = 'meal_history.title';
+  static const mealHistorySubtitle = 'meal_history.subtitle';
+  static const mealHistoryLast7Days = 'meal_history.last_7_days';
+  static const mealHistoryWeeklySpent = 'meal_history.weekly_spent';
+  static const mealHistoryAvgWithinBudget = 'meal_history.avg_within_budget';
+  static const mealHistoryAvgOverBudget = 'meal_history.avg_over_budget';
+  static const mealHistoryBudgetLabel = 'meal_history.budget_label';
+  static const mealHistorySmartInsight = 'meal_history.smart_insight';
+  static const mealHistoryLoggedMealsHeader = 'meal_history.logged_meals_header';
+  static const mealHistoryTodayBadge = 'meal_history.today_badge';
+  static const mealHistoryYesterdayBadge = 'meal_history.yesterday_badge';
+  static const mealHistoryCardMeta = 'meal_history.card_meta';
+  static const mealHistoryViewBtn = 'meal_history.view_btn';
+  static const mealHistoryOfflineSubtitle = 'meal_history.offline_subtitle';
+  static const mealHistoryEmptyTitle = 'meal_history.empty_title';
+  static const mealHistoryEmptySubtitle = 'meal_history.empty_subtitle';
+
   /// Translates DB Arabic category values (`اقتصادي`, `فراخ`, ...) to the active locale.
   static String translateCategory(String dbCategory) {
     switch (dbCategory) {

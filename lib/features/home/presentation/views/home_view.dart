@@ -187,9 +187,10 @@ class HomeView extends StatelessWidget {
                             ),
                             const AppSizedBox(height: 16),
                             HomeQuickActionsRow(
-                              totalRecipesCount: state.allRecipes.length,
-                              onAllRecipesTap: () {},
-                              onFamilyVotingTap: () {},
+                              onMealHistoryTap: () =>
+                                  context.push(AppRoutes.mealHistory),
+                              onFamilyVotingTap: () =>
+                                  context.go(AppRoutes.family),
                             ),
                           ],
                         ),

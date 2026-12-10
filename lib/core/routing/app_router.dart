@@ -18,6 +18,8 @@ import 'package:tadbirrah/features/home/data/models/recipe_model.dart';
 import 'package:tadbirrah/features/onboarding/presentation/views/on_boarding_view.dart';
 import 'package:tadbirrah/features/recipe_details/presentation/manager/cubit/recipe_details_cubit.dart';
 import 'package:tadbirrah/features/recipe_details/presentation/views/recipe_details_view.dart';
+import 'package:tadbirrah/features/meal_history/presentation/manager/cubit/meal_history_cubit.dart';
+import 'package:tadbirrah/features/meal_history/presentation/views/meal_history_view.dart';
 import 'package:tadbirrah/features/shopping_list/presentation/manager/cubit/shopping_cubit.dart';
 import 'package:tadbirrah/features/shopping_list/presentation/views/shopping_list_view.dart';
 import '../../features/home/presentation/manager/cubit/home_cubit.dart';
@@ -79,6 +81,14 @@ class AppRouter {
           builder: (context, state) => BlocProvider(
             create: (context) => getIt<ShoppingCubit>()..loadItems(),
             child: const ShoppingListView(),
+          ),
+        ),
+        GoRoute(
+          path: AppRoutes.mealHistory,
+          parentNavigatorKey: rootNavigatorKey,
+          builder: (context, state) => BlocProvider(
+            create: (context) => getIt<MealHistoryCubit>()..loadMealHistory(),
+            child: const MealHistoryView(),
           ),
         ),
         StatefulShellRoute.indexedStack(

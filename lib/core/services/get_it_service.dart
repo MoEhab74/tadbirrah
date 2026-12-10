@@ -30,6 +30,9 @@ import 'package:tadbirrah/features/kitchen/presentation/manager/cubit/kitchen_cu
 import 'package:tadbirrah/features/recipe_details/data/repos/recipe_details_repo.dart';
 import 'package:tadbirrah/features/recipe_details/data/repos/recipe_details_repo_impl.dart';
 import 'package:tadbirrah/features/recipe_details/presentation/manager/cubit/recipe_details_cubit.dart';
+import 'package:tadbirrah/features/meal_history/data/repos/meal_history_repo.dart';
+import 'package:tadbirrah/features/meal_history/data/repos/meal_history_repo_impl.dart';
+import 'package:tadbirrah/features/meal_history/presentation/manager/cubit/meal_history_cubit.dart';
 import 'package:tadbirrah/features/shopping_list/data/repos/shopping_repo.dart';
 import 'package:tadbirrah/features/shopping_list/data/repos/shopping_repo_impl.dart';
 import 'package:tadbirrah/features/shopping_list/presentation/manager/cubit/shopping_cubit.dart';
@@ -251,6 +254,18 @@ Future<void> setupGetIt() async {
     () => ShoppingCubit(
       shoppingRepo: getIt<ShoppingRepo>(),
       kitchenRepo: getIt<KitchenRepo>(),
+    ),
+  );
+
+  // Meal History
+  getIt.registerLazySingleton<MealHistoryRepo>(
+    () => MealHistoryRepoImpl(supabaseClient: getIt<SupabaseClient>()),
+  );
+
+  getIt.registerFactory<MealHistoryCubit>(
+    () => MealHistoryCubit(
+      mealHistoryRepo: getIt<MealHistoryRepo>(),
+      householdRepo: getIt<HouseholdRepo>(),
     ),
   );
 }

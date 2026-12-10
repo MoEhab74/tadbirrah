@@ -11,13 +11,11 @@ import 'package:tadbirrah/core/widgets/app_sized_box.dart';
 class HomeQuickActionsRow extends StatelessWidget {
   const HomeQuickActionsRow({
     super.key,
-    required this.totalRecipesCount,
-    this.onAllRecipesTap,
+    this.onMealHistoryTap,
     this.onFamilyVotingTap,
   });
 
-  final int totalRecipesCount;
-  final VoidCallback? onAllRecipesTap;
+  final VoidCallback? onMealHistoryTap;
   final VoidCallback? onFamilyVotingTap;
 
   @override
@@ -29,14 +27,12 @@ class HomeQuickActionsRow extends StatelessWidget {
         children: [
           Expanded(
             child: _QuickActionCard(
-              icon: HugeIcons.strokeRoundedCookingPot,
+              icon: HugeIcons.strokeRoundedCalendar03,
               iconBgColor: context.highSurface,
               iconColor: context.accentPrimary,
-              title: LocaleKeys.homeAllRecipes.tr(),
-              subtitle: LocaleKeys.homeEgyptianRecipesCount.tr(
-                namedArgs: {'count': '$totalRecipesCount'},
-              ),
-              onTap: onAllRecipesTap,
+              title: LocaleKeys.mealHistoryTitle.tr(),
+              subtitle: LocaleKeys.mealHistorySubtitle.tr(),
+              onTap: onMealHistoryTap,
             ),
           ),
           const AppSizedBox(width: 12),
