@@ -21,10 +21,9 @@ class HomeQuickActionsRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final _ = context.locale;
-    return IntrinsicHeight(
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
           Expanded(
             child: _QuickActionCard(
               icon: HugeIcons.strokeRoundedCalendar03,
@@ -47,8 +46,7 @@ class HomeQuickActionsRow extends StatelessWidget {
             ),
           ),
         ],
-      ),
-    );
+      );
   }
 }
 
@@ -114,6 +112,8 @@ class _QuickActionCard extends StatelessWidget {
             const AppSizedBox(height: 12),
             Text(
               title,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               style: AppTextStyles.semiBold16.copyWith(
                 color: context.textPrimary,
                 fontWeight: FontWeight.w700,
@@ -122,6 +122,8 @@ class _QuickActionCard extends StatelessWidget {
             const AppSizedBox(height: 4),
             Text(
               subtitle,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               style: AppTextStyles.regular12.copyWith(
                 color: context.textSecondary,
                 height: 1.35,
