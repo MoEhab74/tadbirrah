@@ -3,6 +3,9 @@ import 'dart:async';
 import 'package:bloc/bloc.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:tadbirrah/core/localization/locale_keys.dart';
+import 'package:tadbirrah/core/services/get_it_service.dart';
+import 'package:tadbirrah/core/services/local_notification_service.dart';
+import 'package:tadbirrah/core/services/notification_scheduler_service.dart';
 import 'package:tadbirrah/core/shared/household/cubit/household_cubit.dart';
 import 'package:tadbirrah/core/shared/household/data/models/household_model.dart';
 import 'package:tadbirrah/core/shared/household/data/models/ingredient_model.dart';
@@ -395,29 +398,38 @@ class FamilyCubit extends Cubit<FamilyState> {
   ) async {
     final current = householdCubit.state.household;
     if (current == null || current.notificationsEnabled == enabled) return;
+    if (enabled) {
+      await getIt<LocalNotificationService>().requestPermissions();
+    }
     await _persistHouseholdUpdate(
       current.copyWith(notificationsEnabled: enabled),
       householdCubit,
     );
   }
 
-  
-
   Future<void> logout() async {
     final result = await _authRepo.logout();
     if (isClosed) return;
-    result.fold(
-      (error) => emit(state.copyWith(errorMessage: error.errorMessage)),
-      (_) => emit(state.copyWith(isLoggedOut: true, clearError: true)),
+    await result.fold(
+      (error) async => emit(state.copyWith(errorMessage: error.errorMessage)),
+      (_) async {
+        await getIt<NotificationSchedulerService>().clearAll();
+        if (isClosed) return;
+        emit(state.copyWith(isLoggedOut: true, clearError: true));
+      },
     );
   }
 
   Future<void> deleteAccount() async {
     final result = await _authRepo.deleteAccount();
     if (isClosed) return;
-    result.fold(
-      (error) => emit(state.copyWith(errorMessage: error.errorMessage)),
-      (_) => emit(state.copyWith(isLoggedOut: true, clearError: true)),
+    await result.fold(
+      (error) async => emit(state.copyWith(errorMessage: error.errorMessage)),
+      (_) async {
+        await getIt<NotificationSchedulerService>().clearAll();
+        if (isClosed) return;
+        emit(state.copyWith(isLoggedOut: true, clearError: true));
+      },
     );
   }
 

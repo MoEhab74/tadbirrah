@@ -1,6 +1,8 @@
 import 'dart:async';
 
 import 'package:bloc/bloc.dart';
+import 'package:tadbirrah/core/services/local_notification_service.dart';
+import 'package:tadbirrah/core/services/notification_scheduler_service.dart';
 import 'package:tadbirrah/core/shared/household/data/models/household_model.dart';
 import 'package:tadbirrah/core/shared/household/data/repos/household_repo.dart';
 import 'package:tadbirrah/features/favorites/data/repos/favorites_repo.dart';
@@ -25,6 +27,8 @@ class HomeCubit extends Cubit<HomeState> {
   late final StreamSubscription<void> _pantrySub;
   late final StreamSubscription<HouseholdModel> _householdSub;
   late final StreamSubscription<String> _mealLoggedSub;
+  final NotificationSchedulerService notificationScheduler;
+  final LocalNotificationService localNotifications;
 
   HomeCubit({
     required this.homeRepo,
@@ -33,6 +37,8 @@ class HomeCubit extends Cubit<HomeState> {
     required this.favoritesRepo,
     required this.recipeDetailsRepo,
     required this.recommendationEngine,
+    required this.notificationScheduler,
+    required this.localNotifications,
   }) : super(const HomeState()) {
     _favoritesSub = favoritesRepo.onFavoritesChanged.listen(_onFavoriteChanged);
     _pantrySub = kitchenRepo.onPantryChanged.listen((_) => _refreshPantry());
@@ -65,6 +71,12 @@ class HomeCubit extends Cubit<HomeState> {
       recommendedRecipes: recommendations,
       currentOffset: 0,
     ));
+    _syncNotifications(
+      household: updatedHousehold,
+      allRecipes: state.allRecipes,
+      pantryItems: state.pantryItems,
+      recentMealLogRecipeIds: state.recentMealLogIds,
+    );
   }
 
   void _onMealLogged(String recipeId) {
@@ -90,6 +102,13 @@ class HomeCubit extends Cubit<HomeState> {
       recommendedRecipes: recommendations,
       currentOffset: 0,
     ));
+
+    _syncNotifications(
+      household: household,
+      allRecipes: state.allRecipes,
+      pantryItems: state.pantryItems,
+      recentMealLogRecipeIds: updatedMealIds,
+    );
   }
 
   Future<void> _refreshPantry() async {
@@ -115,6 +134,13 @@ class HomeCubit extends Cubit<HomeState> {
             recommendedRecipes: recommendations,
             currentOffset: 0,
           ),
+        );
+
+        _syncNotifications(
+          household: household,
+          allRecipes: state.allRecipes,
+          pantryItems: pantryItems,
+          recentMealLogRecipeIds: state.recentMealLogIds,
         );
       },
     );
@@ -183,6 +209,14 @@ class HomeCubit extends Cubit<HomeState> {
             currentOffset: 0,
             activeBudget: household.dailyBudget,
           ),
+        );
+
+        _syncNotifications(
+          household: household,
+          allRecipes: allRecipes,
+          pantryItems: pantryItems,
+          recentMealLogRecipeIds: recentMealLogs,
+          requestPermissionIfEnabled: true,
         );
       },
     );
@@ -259,6 +293,29 @@ class HomeCubit extends Cubit<HomeState> {
     );
 
     await householdRepo.updateHousehold(updatedHousehold);
+  }
+
+  /// بتعيد جدولة الإشعارات في الخلفية بدون ما تعطل الـ UI
+  void _syncNotifications({
+    required HouseholdModel household,
+    required List<RecipeModel> allRecipes,
+    required List<PantryItemModel> pantryItems,
+    required Set<String> recentMealLogRecipeIds,
+    bool requestPermissionIfEnabled = false,
+  }) {
+    if (allRecipes.isEmpty) return;
+    // Run in a separate microtask to avoid blocking the UI so that we use unawaited()
+    unawaited(() async {
+      if (requestPermissionIfEnabled && household.notificationsEnabled) {
+        await localNotifications.requestPermissions();
+      }
+      await notificationScheduler.syncAll(
+        household: household,
+        allRecipes: allRecipes,
+        pantryItems: pantryItems,
+        recentMealLogRecipeIds: recentMealLogRecipeIds,
+      );
+    }());
   }
 
   @override

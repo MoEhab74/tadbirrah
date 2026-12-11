@@ -5,6 +5,7 @@ import 'package:tadbirrah/core/database/app_database.dart';
 import 'package:tadbirrah/core/services/connectivity_service.dart';
 import 'package:tadbirrah/core/services/household_setup_service.dart';
 import 'package:tadbirrah/core/services/local_notification_service.dart';
+import 'package:tadbirrah/core/services/notification_scheduler_service.dart';
 import 'package:tadbirrah/core/services/sync_service.dart';
 import 'package:tadbirrah/core/theme/theme_cubit.dart';
 import 'package:tadbirrah/features/auth/data/repos/auth_repo.dart';
@@ -66,8 +67,14 @@ Future<void> setupGetIt() async {
 
   // Notifications
   getIt.registerLazySingleton<LocalNotificationService>(
-  () => LocalNotificationService(),
-);
+    () => LocalNotificationService(),
+  );
+  getIt.registerLazySingleton<NotificationSchedulerService>(
+    () => NotificationSchedulerService(
+      localNotificationService: getIt<LocalNotificationService>(),
+      recipeRecommendationEngine: getIt<RecipeRecommendationEngine>(),
+    ),
+  );
 
   // Database & Offline Sync
   getIt.registerLazySingleton<AppDatabase>(() => AppDatabase());
@@ -181,6 +188,8 @@ Future<void> setupGetIt() async {
       favoritesRepo: getIt<FavoritesRepo>(),
       recipeDetailsRepo: getIt<RecipeDetailsRepo>(),
       recommendationEngine: getIt<RecipeRecommendationEngine>(),
+      notificationScheduler: getIt<NotificationSchedulerService>(),
+      localNotifications: getIt<LocalNotificationService>(),
     ),
   );
 
