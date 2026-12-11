@@ -10,6 +10,7 @@ import 'package:tadbirrah/features/meal_history/data/models/meal_log_model.dart'
 class MealHistoryCard extends StatelessWidget {
   final MealLogModel log;
   final int familySize;
+  final bool hasNote;
   final VoidCallback onViewTap;
   final VoidCallback onDeleteTap;
 
@@ -17,6 +18,7 @@ class MealHistoryCard extends StatelessWidget {
     super.key,
     required this.log,
     required this.familySize,
+    this.hasNote = false,
     required this.onViewTap,
     required this.onDeleteTap,
   });
@@ -74,6 +76,38 @@ class MealHistoryCard extends StatelessWidget {
                         ),
                       ),
                     ),
+                    if (hasNote)
+                      Container(
+                        padding: EdgeInsetsDirectional.symmetric(
+                          horizontal: 7.w,
+                          vertical: 2.h,
+                        ),
+                        decoration: BoxDecoration(
+                          color: context.softSurface,
+                          borderRadius: BorderRadius.circular(100.r),
+                          border: Border.all(
+                            color: context.accentPrimary.withValues(alpha: 0.3),
+                          ),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              Icons.sticky_note_2_outlined,
+                              size: 11.sp,
+                              color: context.accentPrimary,
+                            ),
+                            const AppSizedBox(width: 3),
+                            Text(
+                              LocaleKeys.recipeHasNoteBadge.tr(),
+                              style: AppTextStyles.semiBold12.copyWith(
+                                fontSize: 10.sp,
+                                color: context.accentPrimary,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
                   ],
                 ),
                 const AppSizedBox(height: 5),

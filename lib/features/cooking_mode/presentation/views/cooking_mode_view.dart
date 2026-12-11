@@ -14,6 +14,7 @@ import 'package:tadbirrah/features/cooking_mode/presentation/manager/cubit/cooki
 import 'package:tadbirrah/features/cooking_mode/presentation/widgets/cooking_ingredients_strip.dart';
 import 'package:tadbirrah/features/cooking_mode/presentation/widgets/cooking_step_card.dart';
 import 'package:tadbirrah/features/cooking_mode/presentation/widgets/cooking_timer_card.dart';
+import 'package:tadbirrah/features/recipe_details/presentation/widgets/post_cooking_quick_note_sheet.dart';
 
 class CookingModeView extends StatelessWidget {
   const CookingModeView({super.key});
@@ -55,6 +56,20 @@ class CookingModeView extends StatelessWidget {
                     message: LocaleKeys.recipeDeductPantrySuccess.tr(
                       namedArgs: {'count': '$count'},
                     ),
+                  );
+                }
+              }
+            }
+            if (context.mounted) {
+              final quickNote = await PostCookingQuickNoteSheet.show(context);
+              if (quickNote != null &&
+                  quickNote.isNotEmpty &&
+                  context.mounted) {
+                final saved = await cubit.saveQuickNote(quickNote);
+                if (saved && context.mounted) {
+                  AppSnackBar.showSuccess(
+                    context,
+                    message: LocaleKeys.recipeQuickNoteSavedSuccess.tr(),
                   );
                 }
               }
@@ -229,6 +244,59 @@ class CookingModeView extends StatelessWidget {
                     }),
                   ),
                   const AppSizedBox(height: 16),
+
+                  // 3.5. Personal Note Banner from Last Time (if any)
+                  if (state.latestNote != null &&
+                      state.latestNote!.trim().isNotEmpty) ...[
+                    Container(
+                      padding: EdgeInsetsDirectional.symmetric(
+                        horizontal: 14.w,
+                        vertical: 11.h,
+                      ),
+                      decoration: BoxDecoration(
+                        color: context.softSurface,
+                        borderRadius: BorderRadius.circular(16.r),
+                        border: Border.all(
+                          color: context.accentPrimary.withValues(alpha: 0.32),
+                        ),
+                      ),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Icon(
+                            Icons.lightbulb_outline_rounded,
+                            size: 18.sp,
+                            color: context.accentPrimary,
+                          ),
+                          const AppSizedBox(width: 8),
+                          Expanded(
+                            child: Text.rich(
+                              TextSpan(
+                                children: [
+                                  TextSpan(
+                                    text:
+                                        '${LocaleKeys.cookingModeLastNotePrefix.tr()} ',
+                                    style: AppTextStyles.semiBold12.copyWith(
+                                      color: context.accentPrimary,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                  TextSpan(
+                                    text: state.latestNote!,
+                                    style: AppTextStyles.regular12.copyWith(
+                                      color: context.textPrimary,
+                                      height: 1.45,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const AppSizedBox(height: 14),
+                  ],
 
                   // 4. Active Step Hero Card
                   CookingStepCard(

@@ -5,6 +5,7 @@ enum MealHistoryStatus { initial, loading, loaded, failure }
 class MealHistoryState {
   final MealHistoryStatus status;
   final List<MealLogModel> logs;
+  final Set<String> recipeIdsWithNotes;
   final int familySize;
   final double dailyBudget;
   final String? errorMessage;
@@ -12,6 +13,7 @@ class MealHistoryState {
   const MealHistoryState({
     this.status = MealHistoryStatus.initial,
     this.logs = const [],
+    this.recipeIdsWithNotes = const {},
     this.familySize = 4,
     this.dailyBudget = 150,
     this.errorMessage,
@@ -47,6 +49,7 @@ class MealHistoryState {
   MealHistoryState copyWith({
     MealHistoryStatus? status,
     List<MealLogModel>? logs,
+    Set<String>? recipeIdsWithNotes,
     int? familySize,
     double? dailyBudget,
     String? errorMessage,
@@ -55,6 +58,7 @@ class MealHistoryState {
     return MealHistoryState(
       status: status ?? this.status,
       logs: logs ?? this.logs,
+      recipeIdsWithNotes: recipeIdsWithNotes ?? this.recipeIdsWithNotes,
       familySize: familySize ?? this.familySize,
       dailyBudget: dailyBudget ?? this.dailyBudget,
       errorMessage: clearError ? null : (errorMessage ?? this.errorMessage),

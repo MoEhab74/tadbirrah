@@ -21,9 +21,9 @@
 - [ ] Upload compressed **WebP** images for every recipe to a public **Supabase Storage** bucket (e.g. `recipe-images`) and update `recipes.image_url` in `seed.sql`.
 
 ### 3. Cooking Notes UX Upgrade
-- [ ] **In-Cooking Banner:** Show the latest personal note inside `CookingModeView` (e.g., *"💡 ملاحظتك المرة اللي فاتت: ..."*).
-- [ ] **Post-Cooking Quick Note Prompt:** After finishing `CookingMode` or tapping *"طبختها النهارده"*, offer a lightweight prompt *"تسيب ملاحظة للمرة الجاية؟"* with 1-tap quick chips (e.g., *"الأولاد حبوها"*, *"محتاجة ملح أقل"*, *"وقت أطول في الفرن"*).
-- [ ] **Note Indicator Badge:** Show a small note icon on `FavoriteRecipeCard` / `MealHistoryCard` when a recipe has saved notes.
+- [x] **In-Cooking Banner:** Show the latest personal note inside `CookingModeView` (e.g., *"💡 ملاحظتك المرة اللي فاتت: ..."*).
+- [x] **Post-Cooking Quick Note Prompt:** After finishing `CookingMode` or tapping *"طبختها النهارده"*, offer a lightweight prompt *"تسيب ملاحظة للمرة الجاية؟"* with 1-tap quick chips (e.g., *"الأولاد حبوها"*, *"محتاجة ملح أقل"*, *"وقت أطول في الفرن"*).
+- [x] **Note Indicator Badge:** Show a small note icon on `FavoriteRecipeCard` / `MealHistoryCard` when a recipe has saved notes.
 
 ### 4. Local Notifications & Notification Center (App Soul)
 - [ ] Integrate `flutter_local_notifications` + `timezone` for daily lunch reminders using `households.notifications_enabled` and `households.reminder_time` with rotating warm Egyptian Arabic copy.

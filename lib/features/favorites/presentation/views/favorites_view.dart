@@ -110,6 +110,8 @@ class FavoritesView extends StatelessWidget {
                             closedBuilder: (openContainer) =>
                                 FavoriteRecipeCard(
                               item: item,
+                              hasNote: state.recipeIdsWithNotes
+                                  .contains(item.recipe.id),
                               onRemoveFavorite: () {
                                 cubit.removeFavorite(item.recipe.id);
                                 AppSnackBar.showUndo(

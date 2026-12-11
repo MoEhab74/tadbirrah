@@ -6,9 +6,15 @@ abstract class RecipeDetailsRepo {
   /// Emits the `recipeId` whenever a meal is logged as cooked today.
   Stream<String> get onMealLogged;
 
+  /// Emits whenever a cooking note is added or deleted so badges stay in sync.
+  Stream<void> get onNotesChanged;
+
   Future<Either<ErrorModel, List<CookingNoteModel>>> getCookingNotes(
     String recipeId,
   );
+
+  /// Returns the set of `recipeId`s that have at least one saved cooking note.
+  Future<Either<ErrorModel, Set<String>>> getRecipeIdsWithNotes();
 
   Future<Either<ErrorModel, CookingNoteModel>> addCookingNote({
     required String recipeId,

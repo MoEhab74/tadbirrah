@@ -205,6 +205,8 @@ class MealHistoryView extends StatelessWidget {
                           return MealHistoryCard(
                             log: log,
                             familySize: state.familySize,
+                            hasNote: state.recipeIdsWithNotes
+                                .contains(log.recipe.id),
                             onViewTap: () => context.push(
                               AppRoutes.recipeDetails,
                               extra: log.recipe,

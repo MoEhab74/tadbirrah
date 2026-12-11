@@ -9,6 +9,7 @@ class CookingModeState {
   final bool isTimerRunning;
   final bool isCompleting;
   final bool isCompleted;
+  final String? latestNote;
   final String? feedbackMessage;
   final String? errorMessage;
 
@@ -21,6 +22,7 @@ class CookingModeState {
     this.isTimerRunning = false,
     this.isCompleting = false,
     this.isCompleted = false,
+    this.latestNote,
     this.feedbackMessage,
     this.errorMessage,
   });
@@ -64,6 +66,7 @@ class CookingModeState {
     bool? isTimerRunning,
     bool? isCompleting,
     bool? isCompleted,
+    String? latestNote,
     String? feedbackMessage,
     bool clearFeedback = false,
     String? errorMessage,
@@ -78,6 +81,7 @@ class CookingModeState {
       isTimerRunning: isTimerRunning ?? this.isTimerRunning,
       isCompleting: isCompleting ?? this.isCompleting,
       isCompleted: isCompleted ?? this.isCompleted,
+      latestNote: latestNote ?? this.latestNote,
       feedbackMessage:
           clearFeedback ? null : (feedbackMessage ?? this.feedbackMessage),
       errorMessage: clearError ? null : (errorMessage ?? this.errorMessage),

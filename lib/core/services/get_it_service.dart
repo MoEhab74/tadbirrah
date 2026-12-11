@@ -153,6 +153,7 @@ Future<void> setupGetIt() async {
       favoritesRepo: getIt<FavoritesRepo>(),
       kitchenRepo: getIt<KitchenRepo>(),
       householdRepo: getIt<HouseholdRepo>(),
+      recipeDetailsRepo: getIt<RecipeDetailsRepo>(),
       recommendationEngine: getIt<RecipeRecommendationEngine>(),
     ),
   );
@@ -222,6 +223,7 @@ Future<void> setupGetIt() async {
     () => MealHistoryCubit(
       mealHistoryRepo: getIt<MealHistoryRepo>(),
       householdRepo: getIt<HouseholdRepo>(),
+      recipeDetailsRepo: getIt<RecipeDetailsRepo>(),
     ),
   );
 

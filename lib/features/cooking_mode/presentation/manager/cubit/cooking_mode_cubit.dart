@@ -30,6 +30,20 @@ class CookingModeCubit extends Cubit<CookingModeState> {
       stepTotalSeconds: firstSeconds,
       remainingSeconds: firstSeconds,
     ));
+    unawaited(_loadLatestNote(recipe.id));
+  }
+
+  Future<void> _loadLatestNote(String recipeId) async {
+    final res = await recipeDetailsRepo.getCookingNotes(recipeId);
+    if (isClosed) return;
+    res.fold(
+      (_) {},
+      (notes) {
+        if (notes.isNotEmpty) {
+          emit(state.copyWith(latestNote: notes.first.content));
+        }
+      },
+    );
   }
 
   void goToStep(int index) {
@@ -168,6 +182,18 @@ class CookingModeCubit extends Cubit<CookingModeState> {
       servings: state.servings,
     );
     return res.fold((_) => 0, (count) => count);
+  }
+
+  /// Saves a quick personal note for this recipe after finishing cooking.
+  Future<bool> saveQuickNote(String content) async {
+    final recipe = state.recipe;
+    final trimmed = content.trim();
+    if (recipe == null || trimmed.isEmpty) return false;
+    final res = await recipeDetailsRepo.addCookingNote(
+      recipeId: recipe.id,
+      content: trimmed,
+    );
+    return res.fold((_) => false, (_) => true);
   }
 
   void _stopTimer() {

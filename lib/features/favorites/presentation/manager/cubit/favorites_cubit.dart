@@ -7,6 +7,7 @@ import 'package:tadbirrah/features/favorites/data/repos/favorites_repo.dart';
 import 'package:tadbirrah/features/home/data/models/recommended_recipe_model.dart';
 import 'package:tadbirrah/features/home/data/services/recipe_recommendation_engine.dart';
 import 'package:tadbirrah/features/kitchen/data/repos/kitchen_repo.dart';
+import 'package:tadbirrah/features/recipe_details/data/repos/recipe_details_repo.dart';
 
 part 'favorites_state.dart';
 
@@ -14,21 +15,35 @@ class FavoritesCubit extends Cubit<FavoritesState> {
   final FavoritesRepo favoritesRepo;
   final KitchenRepo kitchenRepo;
   final HouseholdRepo householdRepo;
+  final RecipeDetailsRepo recipeDetailsRepo;
   final RecipeRecommendationEngine recommendationEngine;
   late final StreamSubscription<FavoriteChangeEvent> _favoritesSub;
   late final StreamSubscription<void> _pantrySub;
   late final StreamSubscription<HouseholdModel> _householdSub;
+  late final StreamSubscription<void> _notesSub;
 
   FavoritesCubit({
     required this.favoritesRepo,
     required this.kitchenRepo,
     required this.householdRepo,
+    required this.recipeDetailsRepo,
     required this.recommendationEngine,
   }) : super(const FavoritesState()) {
     _favoritesSub = favoritesRepo.onFavoritesChanged.listen(_onFavoriteChanged);
     _pantrySub = kitchenRepo.onPantryChanged.listen((_) => _refreshPantry());
     _householdSub =
         householdRepo.onHouseholdChanged.listen(_onHouseholdChanged);
+    _notesSub = recipeDetailsRepo.onNotesChanged.listen((_) => _refreshNotes());
+  }
+
+  Future<void> _refreshNotes() async {
+    if (isClosed) return;
+    final res = await recipeDetailsRepo.getRecipeIdsWithNotes();
+    if (isClosed) return;
+    res.fold(
+      (_) {},
+      (ids) => emit(state.copyWith(recipeIdsWithNotes: ids)),
+    );
   }
 
   Future<void> _onHouseholdChanged(HouseholdModel updatedHousehold) async {
@@ -96,11 +111,15 @@ class FavoritesCubit extends Cubit<FavoritesState> {
     final householdFuture = householdRepo.getHousehold();
     final pantryFuture = kitchenRepo.getPantryItems();
     final favoritesFuture = favoritesRepo.getFavoriteRecipes();
+    final notesFuture = recipeDetailsRepo.getRecipeIdsWithNotes();
 
     final householdResult = await householdFuture;
     final pantryResult = await pantryFuture;
     final favoritesResult = await favoritesFuture;
+    final notesResult = await notesFuture;
     if (isClosed) return;
+
+    final noteIds = notesResult.getOrElse(() => state.recipeIdsWithNotes);
 
     favoritesResult.fold(
       (error) => emit(
@@ -130,6 +149,7 @@ class FavoritesCubit extends Cubit<FavoritesState> {
             status: FavoritesStatus.success,
             household: household,
             favorites: evaluated,
+            recipeIdsWithNotes: noteIds,
             selectedCategory:
                 hasSelectedCategory ? state.selectedCategory : 'الكل',
           ),
@@ -198,6 +218,7 @@ class FavoritesCubit extends Cubit<FavoritesState> {
     _favoritesSub.cancel();
     _pantrySub.cancel();
     _householdSub.cancel();
+    _notesSub.cancel();
     return super.close();
   }
 }

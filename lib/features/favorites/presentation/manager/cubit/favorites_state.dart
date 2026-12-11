@@ -6,6 +6,7 @@ class FavoritesState {
   final FavoritesStatus status;
   final HouseholdModel? household;
   final List<RecommendedRecipeModel> favorites;
+  final Set<String> recipeIdsWithNotes;
   final String selectedCategory;
   final String? errorMessage;
 
@@ -13,6 +14,7 @@ class FavoritesState {
     this.status = FavoritesStatus.initial,
     this.household,
     this.favorites = const [],
+    this.recipeIdsWithNotes = const {},
     this.selectedCategory = 'الكل',
     this.errorMessage,
   });
@@ -55,6 +57,7 @@ class FavoritesState {
     FavoritesStatus? status,
     HouseholdModel? household,
     List<RecommendedRecipeModel>? favorites,
+    Set<String>? recipeIdsWithNotes,
     String? selectedCategory,
     String? errorMessage,
   }) {
@@ -62,6 +65,7 @@ class FavoritesState {
       status: status ?? this.status,
       household: household ?? this.household,
       favorites: favorites ?? this.favorites,
+      recipeIdsWithNotes: recipeIdsWithNotes ?? this.recipeIdsWithNotes,
       selectedCategory: selectedCategory ?? this.selectedCategory,
       errorMessage: errorMessage,
     );

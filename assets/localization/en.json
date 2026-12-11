@@ -293,7 +293,16 @@
     "deduct_pantry_message": "Deduct the ingredients you used for \"{name}\" from your kitchen?",
     "deduct_pantry_confirm": "Yes, deduct",
     "deduct_pantry_skip": "No, thanks",
-    "deduct_pantry_success": "Updated {count} items in your kitchen ✓"
+    "deduct_pantry_success": "Updated {count} items in your kitchen ✓",
+    "quick_note_title": "Leave a note for next time?",
+    "quick_note_subtitle": "Tap a quick chip or jot down a tip to remember next time",
+    "quick_note_skip": "Skip",
+    "quick_note_saved_success": "Saved your cooking note ✓",
+    "quick_note_chip_loved": "Kids loved it",
+    "quick_note_chip_less_salt": "Needs less salt",
+    "quick_note_chip_more_oven": "Longer in the oven",
+    "quick_note_chip_perfect": "Turned out great as-is",
+    "has_note_badge": "Note"
   },
   "shopping": {
     "title": "Shopping List",
@@ -341,6 +350,7 @@
     "prev_btn": "Previous",
     "next_btn": "Next Step",
     "finish_btn": "Finished Cooking — Bon Appétit!",
-    "finish_success": "Well done! Logged \"{name}\" in today's meal history ✓"
+    "finish_success": "Well done! Logged \"{name}\" in today's meal history ✓",
+    "last_note_prefix": "Your note from last time:"
   }
 }

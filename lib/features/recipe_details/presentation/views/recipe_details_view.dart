@@ -12,6 +12,7 @@ import 'package:tadbirrah/core/widgets/app_sized_box.dart';
 import 'package:tadbirrah/features/cooking_mode/presentation/manager/cubit/cooking_mode_cubit.dart';
 import 'package:tadbirrah/features/cooking_mode/presentation/views/cooking_mode_view.dart';
 import 'package:tadbirrah/features/recipe_details/presentation/manager/cubit/recipe_details_cubit.dart';
+import 'package:tadbirrah/features/recipe_details/presentation/widgets/post_cooking_quick_note_sheet.dart';
 import 'package:tadbirrah/features/recipe_details/presentation/widgets/recipe_bottom_action_bar.dart';
 import 'package:tadbirrah/features/recipe_details/presentation/widgets/recipe_cost_servings_card.dart';
 import 'package:tadbirrah/features/recipe_details/presentation/widgets/recipe_details_hero.dart';
@@ -193,26 +194,41 @@ class RecipeDetailsView extends StatelessWidget {
                 successMessage: LocaleKeys.recipeCookedTodaySuccess.tr(),
               );
               if (!logged || !context.mounted) return;
-              if (!cubit.hasPantryIngredientsForRecipe) return;
 
-              final shouldDeduct = await showAppWarningDialog(
-                context,
-                title: LocaleKeys.recipeDeductPantryTitle.tr(),
-                message: LocaleKeys.recipeDeductPantryMessage.tr(
-                  namedArgs: {'name': recipe.nameAr},
-                ),
-                confirmText: LocaleKeys.recipeDeductPantryConfirm.tr(),
-                cancelText: LocaleKeys.recipeDeductPantrySkip.tr(),
-              );
+              if (cubit.hasPantryIngredientsForRecipe) {
+                final shouldDeduct = await showAppWarningDialog(
+                  context,
+                  title: LocaleKeys.recipeDeductPantryTitle.tr(),
+                  message: LocaleKeys.recipeDeductPantryMessage.tr(
+                    namedArgs: {'name': recipe.nameAr},
+                  ),
+                  confirmText: LocaleKeys.recipeDeductPantryConfirm.tr(),
+                  cancelText: LocaleKeys.recipeDeductPantrySkip.tr(),
+                );
 
-              if (shouldDeduct == true && context.mounted) {
-                final count = await cubit.deductUsedIngredientsFromPantry();
-                if (count > 0 && context.mounted) {
+                if (shouldDeduct == true && context.mounted) {
+                  final count = await cubit.deductUsedIngredientsFromPantry();
+                  if (count > 0 && context.mounted) {
+                    AppSnackBar.showSuccess(
+                      context,
+                      message: LocaleKeys.recipeDeductPantrySuccess.tr(
+                        namedArgs: {'count': '$count'},
+                      ),
+                    );
+                  }
+                }
+              }
+
+              if (!context.mounted) return;
+              final quickNote = await PostCookingQuickNoteSheet.show(context);
+              if (quickNote != null &&
+                  quickNote.isNotEmpty &&
+                  context.mounted) {
+                await cubit.addNote(quickNote);
+                if (context.mounted) {
                   AppSnackBar.showSuccess(
                     context,
-                    message: LocaleKeys.recipeDeductPantrySuccess.tr(
-                      namedArgs: {'count': '$count'},
-                    ),
+                    message: LocaleKeys.recipeQuickNoteSavedSuccess.tr(),
                   );
                 }
               }

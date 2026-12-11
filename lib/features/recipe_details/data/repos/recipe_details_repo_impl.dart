@@ -9,11 +9,15 @@ import 'package:tadbirrah/features/recipe_details/data/repos/recipe_details_repo
 class RecipeDetailsRepoImpl implements RecipeDetailsRepo {
   final SupabaseClient supabaseClient;
   final _mealLoggedController = StreamController<String>.broadcast();
+  final _notesChangedController = StreamController<void>.broadcast();
 
   RecipeDetailsRepoImpl({required this.supabaseClient});
 
   @override
   Stream<String> get onMealLogged => _mealLoggedController.stream;
+
+  @override
+  Stream<void> get onNotesChanged => _notesChangedController.stream;
 
   String? get _userId => supabaseClient.auth.currentUser?.id;
 
@@ -49,6 +53,28 @@ class RecipeDetailsRepoImpl implements RecipeDetailsRepo {
   }
 
   @override
+  Future<Either<ErrorModel, Set<String>>> getRecipeIdsWithNotes() async {
+    try {
+      final userId = _userId;
+      if (userId == null) return const Right({});
+
+      final response = await supabaseClient
+          .from('cooking_notes')
+          .select('recipe_id')
+          .eq('household_id', userId);
+
+      final ids = (response as List<dynamic>)
+          .map((e) => (e as Map<String, dynamic>)['recipe_id'] as String?)
+          .whereType<String>()
+          .toSet();
+
+      return Right(ids);
+    } catch (_) {
+      return const Right({});
+    }
+  }
+
+  @override
   Future<Either<ErrorModel, CookingNoteModel>> addCookingNote({
     required String recipeId,
     required String content,
@@ -69,7 +95,9 @@ class RecipeDetailsRepoImpl implements RecipeDetailsRepo {
           .select()
           .single();
 
-      return Right(CookingNoteModel.fromJson(response));
+      final saved = CookingNoteModel.fromJson(response);
+      _notesChangedController.add(null);
+      return Right(saved);
     } on PostgrestException catch (e) {
       return Left(ErrorModel(errorMessage: e.message));
     } catch (_) {
@@ -91,6 +119,7 @@ class RecipeDetailsRepoImpl implements RecipeDetailsRepo {
           .eq('id', noteId)
           .eq('household_id', userId);
 
+      _notesChangedController.add(null);
       return const Right(null);
     } on PostgrestException catch (e) {
       return Left(ErrorModel(errorMessage: e.message));

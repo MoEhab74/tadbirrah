@@ -306,6 +306,19 @@ abstract class LocaleKeys {
   static const recipeDeductPantrySkip = 'recipe_details.deduct_pantry_skip';
   static const recipeDeductPantrySuccess =
       'recipe_details.deduct_pantry_success';
+  static const recipeQuickNoteTitle = 'recipe_details.quick_note_title';
+  static const recipeQuickNoteSubtitle = 'recipe_details.quick_note_subtitle';
+  static const recipeQuickNoteSkip = 'recipe_details.quick_note_skip';
+  static const recipeQuickNoteSavedSuccess =
+      'recipe_details.quick_note_saved_success';
+  static const recipeQuickNoteChipLoved = 'recipe_details.quick_note_chip_loved';
+  static const recipeQuickNoteChipLessSalt =
+      'recipe_details.quick_note_chip_less_salt';
+  static const recipeQuickNoteChipMoreOven =
+      'recipe_details.quick_note_chip_more_oven';
+  static const recipeQuickNoteChipPerfect =
+      'recipe_details.quick_note_chip_perfect';
+  static const recipeHasNoteBadge = 'recipe_details.has_note_badge';
 
   // Shopping List keys
   static const shoppingTitle = 'shopping.title';
@@ -354,6 +367,7 @@ abstract class LocaleKeys {
   static const cookingModeNextBtn = 'cooking_mode.next_btn';
   static const cookingModeFinishBtn = 'cooking_mode.finish_btn';
   static const cookingModeFinishSuccess = 'cooking_mode.finish_success';
+  static const cookingModeLastNotePrefix = 'cooking_mode.last_note_prefix';
 
   /// Translates DB Arabic category values (`اقتصادي`, `فراخ`, ...) to the active locale.
   static String translateCategory(String dbCategory) {

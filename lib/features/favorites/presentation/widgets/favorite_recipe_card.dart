@@ -15,11 +15,13 @@ class FavoriteRecipeCard extends StatelessWidget {
   const FavoriteRecipeCard({
     super.key,
     required this.item,
+    this.hasNote = false,
     this.onRemoveFavorite,
     this.onViewRecipeTap,
   });
 
   final RecommendedRecipeModel item;
+  final bool hasNote;
   final VoidCallback? onRemoveFavorite;
   final VoidCallback? onViewRecipeTap;
 
@@ -163,14 +165,55 @@ class FavoriteRecipeCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    recipe.nameAr,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTextStyles.semiBold16.copyWith(
-                      color: context.textPrimary,
-                      fontWeight: FontWeight.w700,
-                    ),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          recipe.nameAr,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppTextStyles.semiBold16.copyWith(
+                            color: context.textPrimary,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                      if (hasNote) ...[
+                        const AppSizedBox(width: 8),
+                        Container(
+                          padding: EdgeInsetsDirectional.symmetric(
+                            horizontal: 8.w,
+                            vertical: 3.h,
+                          ),
+                          decoration: BoxDecoration(
+                            color: context.softSurface,
+                            borderRadius: BorderRadius.circular(100.r),
+                            border: Border.all(
+                              color:
+                                  context.accentPrimary.withValues(alpha: 0.3),
+                            ),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(
+                                Icons.sticky_note_2_outlined,
+                                size: 12.sp,
+                                color: context.accentPrimary,
+                              ),
+                              const AppSizedBox(width: 4),
+                              Text(
+                                LocaleKeys.recipeHasNoteBadge.tr(),
+                                style: AppTextStyles.semiBold12.copyWith(
+                                  fontSize: 10.sp,
+                                  color: context.accentPrimary,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ],
                   ),
                   const AppSizedBox(height: 6),
                   Row(
