@@ -288,7 +288,12 @@
     "missing_cook_cancel": "Back",
     "cooking_mode_soon": "Interactive Cooking Mode will open here soon!",
     "shopping_list_soon": "Shopping List will open here with {count} missing items soon!",
-    "no_missing_items": "All recipe ingredients are already in your kitchen!"
+    "no_missing_items": "All recipe ingredients are already in your kitchen!",
+    "deduct_pantry_title": "Update Your Kitchen",
+    "deduct_pantry_message": "Deduct the ingredients you used for \"{name}\" from your kitchen?",
+    "deduct_pantry_confirm": "Yes, deduct",
+    "deduct_pantry_skip": "No, thanks",
+    "deduct_pantry_success": "Updated {count} items in your kitchen ✓"
   },
   "shopping": {
     "title": "Shopping List",

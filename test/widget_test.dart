@@ -203,5 +203,70 @@ void main() {
       expect(ranked.length, 2);
       expect(ranked.first.recipe.id, 'rec-cheap');
     });
+
+    test('computePantryDeductions scales quantities, converts units, and marks depleted items for deletion', () {
+      const pantry = [
+        PantryItemModel(
+          id: 'p-rice',
+          householdId: 'hh-1',
+          ingredientId: 'ing-rice',
+          quantity: 2.0,
+          unit: 'كيلو',
+          storageLocation: 'دولاب الخزين',
+        ),
+        PantryItemModel(
+          id: 'p-onion',
+          householdId: 'hh-1',
+          ingredientId: 'ing-onion',
+          quantity: 250,
+          unit: 'جم',
+          storageLocation: 'درج الثلاجة',
+        ),
+      ];
+
+      // Base servings = 4, cooked for 8 servings (2x scale):
+      // - Rice: 250g * 2 = 500g = 0.5kg -> 2.0 - 0.5 = 1.5kg remaining
+      // - Onion: 0.15kg * 2 = 0.30kg = 300g >= 250g -> depleted (shouldDelete)
+      // - Garlic: not in pantry -> ignored
+      const ingredients = [
+        RecipeIngredientModel(
+          id: 'ri-1',
+          recipeId: 'rec-1',
+          ingredientId: 'ing-rice',
+          quantity: 250,
+          unit: 'جم',
+        ),
+        RecipeIngredientModel(
+          id: 'ri-2',
+          recipeId: 'rec-1',
+          ingredientId: 'ing-onion',
+          quantity: 0.15,
+          unit: 'كيلو',
+        ),
+        RecipeIngredientModel(
+          id: 'ri-3',
+          recipeId: 'rec-1',
+          ingredientId: 'ing-garlic',
+          quantity: 50,
+          unit: 'جم',
+        ),
+      ];
+
+      final plan = computePantryDeductions(
+        pantryItems: pantry,
+        recipeIngredients: ingredients,
+        baseServings: 4,
+        servings: 8,
+      );
+
+      expect(plan.length, 2);
+      expect(plan[0].pantryItemId, 'p-rice');
+      expect(plan[0].shouldDelete, isFalse);
+      expect(plan[0].newQuantity, closeTo(1.5, 0.001));
+
+      expect(plan[1].pantryItemId, 'p-onion');
+      expect(plan[1].shouldDelete, isTrue);
+      expect(plan[1].newQuantity, isNull);
+    });
   });
 }

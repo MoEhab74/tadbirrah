@@ -31,8 +31,12 @@
 - [ ] Wire the **Top Bar Notification Bell** (`FamilyTopBar.onNotificationsTap`) to open a smart Notification Center sheet (daily reminder status, expiring pantry alerts, today's top pick).
 
 ### 5. Smart Pantry Enhancements
-- [ ] **Optional Auto-Deduct After Cooking:** When finishing `CookingMode` or logging *"طبختها النهارده"*, ask *"نخصم المكونات اللي استخدمتها من مطبخك؟"* and deduct scaled quantities from `pantry_items`.
-- [ ] **Expiry Date UI + Rescue Boost:** Expose `expiry_date` picker in `AddKitchenIngredientBottomSheet` and expiring-soon badge on `KitchenIngredientCard`; trigger expiry notifications and boost recipes using expiring ingredients in `RecipeRecommendationEngine`.
+- [x] **Optional Auto-Deduct After Cooking:** When finishing `CookingMode` or logging *"طبختها النهارده"*, ask *"نخصم المكونات اللي استخدمتها من مطبخك؟"* and deduct scaled quantities from `pantry_items`.
+- [ ] **Expiry Date UI + Rescue Boost (تاريخ الصلاحية وإنقاذ الأكل قبل ما يبوظ):**
+  - **Add/Edit Picker:** Expose an optional `expiry_date` picker in `AddKitchenIngredientBottomSheet` (calendar date picker + quick-select chips like *"بعد ٣ أيام"* / *"بعد أسبوع"*).
+  - **Expiring Badge in My Kitchen:** Show a clear warning badge on `KitchenIngredientCard` when an item is expiring within ≤ 3 days (e.g. *"قرب ينتهي • باقي يومين"*) or expired (*"منتهي الصلاحية"*), and surface expiring items prominently.
+  - **Rescue Boost in Recommendations:** Boost recipes that use expiring pantry ingredients in `RecipeRecommendationEngine` so Today's Suggestions prioritize rescuing food before it spoils.
+  - **Expiry Alerts:** Wire expiring-soon items into the Notification Center / local notifications (Section 4).
 
 ### 6. Household Offline Cache & Name Editing
 - [x] Cache `HouseholdModel` in Drift (`AppDatabase`) so the app loads the real household profile (name, budget, family size, preferences) completely offline.

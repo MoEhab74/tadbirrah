@@ -205,9 +205,20 @@ class RecipeDetailsCubit extends Cubit<RecipeDetailsState> {
     );
   }
 
-  Future<void> markCookedToday({required String successMessage}) async {
+  bool get hasPantryIngredientsForRecipe {
     final recipe = state.recipe;
-    if (recipe == null || state.isLoggingMeal || state.isCookedToday) return;
+    if (recipe == null) return false;
+    return recipe.ingredients.any(
+      (ing) =>
+          (state.pantryByIngredient[ing.ingredientId] ?? const []).isNotEmpty,
+    );
+  }
+
+  Future<bool> markCookedToday({required String successMessage}) async {
+    final recipe = state.recipe;
+    if (recipe == null || state.isLoggingMeal || state.isCookedToday) {
+      return false;
+    }
 
     emit(state.copyWith(
       isLoggingMeal: true,
@@ -216,18 +227,50 @@ class RecipeDetailsCubit extends Cubit<RecipeDetailsState> {
     ));
 
     final result = await recipeDetailsRepo.logMealCookedToday(recipe.id);
-    if (isClosed) return;
+    if (isClosed) return false;
 
-    result.fold(
-      (err) => emit(state.copyWith(
-        isLoggingMeal: false,
-        errorMessage: err.errorMessage,
-      )),
-      (_) => emit(state.copyWith(
-        isLoggingMeal: false,
-        isCookedToday: true,
-        feedbackMessage: successMessage,
-      )),
+    return result.fold(
+      (err) {
+        emit(state.copyWith(
+          isLoggingMeal: false,
+          errorMessage: err.errorMessage,
+        ));
+        return false;
+      },
+      (_) {
+        emit(state.copyWith(
+          isLoggingMeal: false,
+          isCookedToday: true,
+          feedbackMessage: successMessage,
+        ));
+        return true;
+      },
     );
+  }
+
+  /// Deducts scaled recipe ingredients from the pantry and refreshes the
+  /// displayed availability state on the details screen.
+  Future<int> deductUsedIngredientsFromPantry() async {
+    final recipe = state.recipe;
+    if (recipe == null) return 0;
+
+    final deductRes = await kitchenRepo.deductRecipeIngredients(
+      recipe: recipe,
+      servings: state.servings,
+    );
+    if (isClosed) return 0;
+
+    final deductedCount = deductRes.fold((_) => 0, (count) => count);
+    if (deductedCount > 0) {
+      final pantryRes = await kitchenRepo.getPantryItems();
+      if (isClosed) return deductedCount;
+      pantryRes.fold(
+        (_) {},
+        (items) => emit(state.copyWith(
+          pantryByIngredient: groupPantryByIngredientId(items),
+        )),
+      );
+    }
+    return deductedCount;
   }
 }

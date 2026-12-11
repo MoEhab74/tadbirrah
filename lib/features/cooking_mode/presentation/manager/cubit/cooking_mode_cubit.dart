@@ -1,16 +1,21 @@
 import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:tadbirrah/core/functions/pantry_unit_converter.dart';
 import 'package:tadbirrah/features/home/data/models/recipe_model.dart';
+import 'package:tadbirrah/features/kitchen/data/repos/kitchen_repo.dart';
 import 'package:tadbirrah/features/recipe_details/data/repos/recipe_details_repo.dart';
 
 part 'cooking_mode_state.dart';
 
 class CookingModeCubit extends Cubit<CookingModeState> {
   final RecipeDetailsRepo recipeDetailsRepo;
+  final KitchenRepo kitchenRepo;
   Timer? _timer;
 
-  CookingModeCubit({required this.recipeDetailsRepo})
-      : super(const CookingModeState());
+  CookingModeCubit({
+    required this.recipeDetailsRepo,
+    required this.kitchenRepo,
+  }) : super(const CookingModeState());
 
   void startCooking({
     required RecipeModel recipe,
@@ -136,6 +141,33 @@ class CookingModeCubit extends Cubit<CookingModeState> {
         feedbackMessage: successMessage,
       )),
     );
+  }
+
+  /// Checks whether any ingredient of the current recipe exists in the pantry.
+  Future<bool> hasPantryIngredientsForRecipe() async {
+    final recipe = state.recipe;
+    if (recipe == null) return false;
+    final pantryRes = await kitchenRepo.getPantryItems();
+    return pantryRes.fold(
+      (_) => false,
+      (items) => computePantryDeductions(
+        pantryItems: items,
+        recipeIngredients: recipe.ingredients,
+        baseServings: recipe.baseServings,
+        servings: state.servings,
+      ).isNotEmpty,
+    );
+  }
+
+  /// Deducts scaled recipe ingredients from the user's pantry.
+  Future<int> deductUsedIngredientsFromPantry() async {
+    final recipe = state.recipe;
+    if (recipe == null) return 0;
+    final res = await kitchenRepo.deductRecipeIngredients(
+      recipe: recipe,
+      servings: state.servings,
+    );
+    return res.fold((_) => 0, (count) => count);
   }
 
   void _stopTimer() {

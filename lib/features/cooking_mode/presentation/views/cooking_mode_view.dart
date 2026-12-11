@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:tadbirrah/core/functions/animated_snack_bar.dart';
+import 'package:tadbirrah/core/functions/app_warning_dialog.dart';
 import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
@@ -28,13 +29,39 @@ class CookingModeView extends StatelessWidget {
               prev.errorMessage != curr.errorMessage) ||
           (curr.feedbackMessage != null &&
               prev.feedbackMessage != curr.feedbackMessage),
-      listener: (context, state) {
+      listener: (context, state) async {
         if (state.errorMessage != null) {
           AppSnackBar.showError(context, message: state.errorMessage!);
         } else if (state.feedbackMessage != null) {
           AppSnackBar.showSuccess(context, message: state.feedbackMessage!);
           if (state.isCompleted) {
-            Navigator.of(context).maybePop(true);
+            final recipeName = state.recipe?.nameAr ?? '';
+            final hasPantryItems = await cubit.hasPantryIngredientsForRecipe();
+            if (hasPantryItems && context.mounted) {
+              final shouldDeduct = await showAppWarningDialog(
+                context,
+                title: LocaleKeys.recipeDeductPantryTitle.tr(),
+                message: LocaleKeys.recipeDeductPantryMessage.tr(
+                  namedArgs: {'name': recipeName},
+                ),
+                confirmText: LocaleKeys.recipeDeductPantryConfirm.tr(),
+                cancelText: LocaleKeys.recipeDeductPantrySkip.tr(),
+              );
+              if (shouldDeduct == true && context.mounted) {
+                final count = await cubit.deductUsedIngredientsFromPantry();
+                if (count > 0 && context.mounted) {
+                  AppSnackBar.showSuccess(
+                    context,
+                    message: LocaleKeys.recipeDeductPantrySuccess.tr(
+                      namedArgs: {'count': '$count'},
+                    ),
+                  );
+                }
+              }
+            }
+            if (context.mounted) {
+              Navigator.of(context).maybePop(true);
+            }
           }
         }
       },

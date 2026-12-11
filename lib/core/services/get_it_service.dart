@@ -227,6 +227,9 @@ Future<void> setupGetIt() async {
 
   // Cooking Mode
   getIt.registerFactory<CookingModeCubit>(
-    () => CookingModeCubit(recipeDetailsRepo: getIt<RecipeDetailsRepo>()),
+    () => CookingModeCubit(
+      recipeDetailsRepo: getIt<RecipeDetailsRepo>(),
+      kitchenRepo: getIt<KitchenRepo>(),
+    ),
   );
 }

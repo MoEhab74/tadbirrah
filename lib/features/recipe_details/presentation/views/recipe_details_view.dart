@@ -188,9 +188,35 @@ class RecipeDetailsView extends StatelessWidget {
           bottomNavigationBar: RecipeBottomActionBar(
             isCookedToday: state.isCookedToday,
             isLoggingMeal: state.isLoggingMeal,
-            onCookedTodayTap: () => cubit.markCookedToday(
-              successMessage: LocaleKeys.recipeCookedTodaySuccess.tr(),
-            ),
+            onCookedTodayTap: () async {
+              final logged = await cubit.markCookedToday(
+                successMessage: LocaleKeys.recipeCookedTodaySuccess.tr(),
+              );
+              if (!logged || !context.mounted) return;
+              if (!cubit.hasPantryIngredientsForRecipe) return;
+
+              final shouldDeduct = await showAppWarningDialog(
+                context,
+                title: LocaleKeys.recipeDeductPantryTitle.tr(),
+                message: LocaleKeys.recipeDeductPantryMessage.tr(
+                  namedArgs: {'name': recipe.nameAr},
+                ),
+                confirmText: LocaleKeys.recipeDeductPantryConfirm.tr(),
+                cancelText: LocaleKeys.recipeDeductPantrySkip.tr(),
+              );
+
+              if (shouldDeduct == true && context.mounted) {
+                final count = await cubit.deductUsedIngredientsFromPantry();
+                if (count > 0 && context.mounted) {
+                  AppSnackBar.showSuccess(
+                    context,
+                    message: LocaleKeys.recipeDeductPantrySuccess.tr(
+                      namedArgs: {'count': '$count'},
+                    ),
+                  );
+                }
+              }
+            },
             onStartCookingTap: () async {
               if (state.missingCount > 0) {
                 final missingNames = state.requiredIngredients

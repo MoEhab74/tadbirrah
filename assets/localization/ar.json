@@ -288,7 +288,12 @@
     "missing_cook_cancel": "رجوع",
     "cooking_mode_soon": "وضع الطبخ التفاعلي هيتفتح هنا قريباً!",
     "shopping_list_soon": "قائمة المشتريات هتتفتح هنا وتنقل {count} نواقص قريباً!",
-    "no_missing_items": "كل مكونات الوصفة متوفرة في مطبخك فعلاً!"
+    "no_missing_items": "كل مكونات الوصفة متوفرة في مطبخك فعلاً!",
+    "deduct_pantry_title": "تحديث مطبخك تلقائياً",
+    "deduct_pantry_message": "نخصم المكونات اللي استخدمتها في \"{name}\" من مطبخك؟",
+    "deduct_pantry_confirm": "نعم، اخصمها",
+    "deduct_pantry_skip": "لا، شكراً",
+    "deduct_pantry_success": "تم تحديث {count} مكونات في مطبخك بنجاح ✓"
   },
   "shopping": {
     "title": "قائمة المشتريات",

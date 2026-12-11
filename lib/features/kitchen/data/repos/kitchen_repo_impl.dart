@@ -6,9 +6,11 @@ import 'package:drift/drift.dart' show Value;
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:tadbirrah/core/database/app_database.dart';
 import 'package:tadbirrah/core/errors/errors/error_model.dart';
+import 'package:tadbirrah/core/functions/pantry_unit_converter.dart';
 import 'package:tadbirrah/core/services/connectivity_service.dart';
 import 'package:tadbirrah/core/services/sync_service.dart';
 import 'package:tadbirrah/core/shared/household/data/models/ingredient_model.dart';
+import 'package:tadbirrah/features/home/data/models/recipe_model.dart';
 import 'package:tadbirrah/features/kitchen/data/models/pantry_item_model.dart';
 import 'package:tadbirrah/features/kitchen/data/repos/kitchen_repo.dart';
 import 'package:uuid/uuid.dart';
@@ -280,6 +282,42 @@ class KitchenRepoImpl implements KitchenRepo {
       );
       return const Right(null);
     }
+  }
+
+  @override
+  Future<Either<ErrorModel, int>> deductRecipeIngredients({
+    required RecipeModel recipe,
+    required int servings,
+  }) async {
+    final pantryRes = await getPantryItems();
+    return pantryRes.fold(
+      Left.new,
+      (pantryItems) async {
+        final plan = computePantryDeductions(
+          pantryItems: pantryItems,
+          recipeIngredients: recipe.ingredients,
+          baseServings: recipe.baseServings,
+          servings: servings,
+        );
+
+        if (plan.isEmpty) {
+          return const Right(0);
+        }
+
+        for (final entry in plan) {
+          if (entry.shouldDelete) {
+            await deletePantryItem(entry.pantryItemId);
+          } else {
+            await updatePantryItem(
+              id: entry.pantryItemId,
+              quantity: entry.newQuantity!,
+            );
+          }
+        }
+
+        return Right(plan.length);
+      },
+    );
   }
 
   CachedPantryItemsCompanion _toCompanion(PantryItemModel item) {

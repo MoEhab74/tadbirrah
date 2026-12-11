@@ -1,5 +1,6 @@
 import 'package:dartz/dartz.dart';
 import 'package:tadbirrah/core/errors/errors/error_model.dart';
+import 'package:tadbirrah/features/home/data/models/recipe_model.dart';
 import 'package:tadbirrah/features/kitchen/data/models/pantry_item_model.dart';
 
 abstract class KitchenRepo {
@@ -24,4 +25,11 @@ abstract class KitchenRepo {
   });
 
   Future<Either<ErrorModel, void>> deletePantryItem(String id);
+
+  /// Deducts scaled ingredients of [recipe] from the user's pantry.
+  /// Returns the number of pantry items updated or removed.
+  Future<Either<ErrorModel, int>> deductRecipeIngredients({
+    required RecipeModel recipe,
+    required int servings,
+  });
 }

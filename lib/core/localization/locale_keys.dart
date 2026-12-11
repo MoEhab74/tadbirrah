@@ -298,6 +298,14 @@ abstract class LocaleKeys {
   static const recipeCookingModeSoon = 'recipe_details.cooking_mode_soon';
   static const recipeShoppingListSoon = 'recipe_details.shopping_list_soon';
   static const recipeNoMissingItems = 'recipe_details.no_missing_items';
+  static const recipeDeductPantryTitle = 'recipe_details.deduct_pantry_title';
+  static const recipeDeductPantryMessage =
+      'recipe_details.deduct_pantry_message';
+  static const recipeDeductPantryConfirm =
+      'recipe_details.deduct_pantry_confirm';
+  static const recipeDeductPantrySkip = 'recipe_details.deduct_pantry_skip';
+  static const recipeDeductPantrySuccess =
+      'recipe_details.deduct_pantry_success';
 
   // Shopping List keys
   static const shoppingTitle = 'shopping.title';
