@@ -14,6 +14,7 @@ import 'package:tadbirrah/features/family/presentation/widgets/family_food_prefe
 class FamilyProfileSection extends StatelessWidget {
   const FamilyProfileSection({
     super.key,
+    required this.householdName,
     required this.familySize,
     required this.dailyBudget,
     required this.allCategories,
@@ -22,6 +23,7 @@ class FamilyProfileSection extends StatelessWidget {
     required this.notificationsEnabled,
     required this.isArabic,
     required this.isLightTheme,
+    required this.onHouseholdNameChanged,
     required this.onFamilySizeChanged,
     required this.onBudgetChanged,
     required this.onToggleCategory,
@@ -33,6 +35,7 @@ class FamilyProfileSection extends StatelessWidget {
     required this.onDeleteAccountTap,
   });
 
+  final String householdName;
   final int familySize;
   final int dailyBudget;
   final List<String> allCategories;
@@ -41,6 +44,7 @@ class FamilyProfileSection extends StatelessWidget {
   final bool notificationsEnabled;
   final bool isArabic;
   final bool isLightTheme;
+  final ValueChanged<String> onHouseholdNameChanged;
   final ValueChanged<int> onFamilySizeChanged;
   final ValueChanged<int> onBudgetChanged;
   final ValueChanged<String> onToggleCategory;
@@ -58,8 +62,10 @@ class FamilyProfileSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         FamilyBasicsCard(
+          householdName: householdName,
           familySize: familySize,
           dailyBudget: dailyBudget,
+          onHouseholdNameChanged: onHouseholdNameChanged,
           onFamilySizeChanged: onFamilySizeChanged,
           onBudgetChanged: onBudgetChanged,
         ),

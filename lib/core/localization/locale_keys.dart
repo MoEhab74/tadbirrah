@@ -27,6 +27,11 @@ abstract class LocaleKeys {
   static const familyVotedProgress = 'family.voted_progress';
   static const familyBasicsTitle = 'family.basics_title';
   static const familyQuickEdit = 'family.quick_edit';
+  static const familyHouseholdName = 'family.household_name';
+  static const familyEditNameTitle = 'family.edit_name_title';
+  static const familyEditNameHint = 'family.edit_name_hint';
+  static const familyEditNameEmptyError = 'family.edit_name_empty_error';
+  static const familyEditNameSuccess = 'family.edit_name_success';
   static const familySize = 'family.family_size';
   static const familySizeHint = 'family.family_size_hint';
   static const familyMembersCount = 'family.members_count';

@@ -35,8 +35,8 @@
 - [ ] **Expiry Date UI + Rescue Boost:** Expose `expiry_date` picker in `AddKitchenIngredientBottomSheet` and expiring-soon badge on `KitchenIngredientCard`; trigger expiry notifications and boost recipes using expiring ingredients in `RecipeRecommendationEngine`.
 
 ### 6. Household Offline Cache & Name Editing
-- [ ] Cache `HouseholdModel` in Drift (`AppDatabase`) so the app loads the real household profile (name, budget, family size, preferences) completely offline.
-- [ ] Allow editing the **Household Name** in `FamilyBasicsCard`.
+- [x] Cache `HouseholdModel` in Drift (`AppDatabase`) so the app loads the real household profile (name, budget, family size, preferences) completely offline.
+- [x] Allow editing the **Household Name** in `FamilyBasicsCard`.
 
 ### 7. Forgot Password SMTP Activation (Final Wrap-Up)
 - [ ] Finish Brevo Transactional SMTP activation / fresh `xsmtpsib-...` SMTP key in Supabase → **Emails → SMTP Settings** and end-to-end test the OTP email delivery.

@@ -102,8 +102,11 @@ Future<void> setupGetIt() async {
   // Shared Household
   getIt.registerLazySingleton<HouseholdRepo>(
     () => HouseholdRepoImpl(
-        supabaseClient: getIt<SupabaseClient>(),
-        appDatabase: getIt<AppDatabase>()),
+      supabaseClient: getIt<SupabaseClient>(),
+      appDatabase: getIt<AppDatabase>(),
+      connectivityService: getIt<ConnectivityService>(),
+      syncService: getIt<SyncService>(),
+    ),
   );
 
   getIt.registerFactory<HouseholdCubit>(

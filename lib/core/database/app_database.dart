@@ -61,15 +61,32 @@ class CachedFavorites extends Table {
   Set<Column> get primaryKey => {recipeId};
 }
 
+// Cached household profile for offline-first access (name, budget, family size, preferences).
+class CachedHouseholds extends Table {
+  TextColumn get id => text()();
+  TextColumn get householdJson => text()();
+  DateTimeColumn get updatedAt => dateTime().withDefault(currentDateAndTime)();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
 // DAO (Data Access Object) for the local database,
 // providing methods to interact with cached ingredients, pantry items, and sync queue.
 @DriftDatabase(
-    tables: [CachedIngredients, CachedPantryItems, SyncQueue, CachedFavorites])
+  tables: [
+    CachedIngredients,
+    CachedPantryItems,
+    SyncQueue,
+    CachedFavorites,
+    CachedHouseholds,
+  ],
+)
 class AppDatabase extends _$AppDatabase {
   AppDatabase() : super(_openConnection());
 
   @override
-  int get schemaVersion => 5;
+  int get schemaVersion => 6;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -85,6 +102,9 @@ class AppDatabase extends _$AppDatabase {
           }
           if (from < 5) {
             await m.addColumn(cachedPantryItems, cachedPantryItems.expiryDate);
+          }
+          if (from < 6) {
+            await m.createTable(cachedHouseholds);
           }
         },
       );
@@ -217,12 +237,36 @@ class AppDatabase extends _$AppDatabase {
         .go();
   }
 
+  // ==========================================
+  // CachedHouseholds operations
+  // ==========================================
+
+  Future<CachedHousehold?> getCachedHousehold(String id) {
+    return (select(cachedHouseholds)..where((t) => t.id.equals(id)))
+        .getSingleOrNull();
+  }
+
+  Future<void> upsertCachedHousehold(CachedHouseholdsCompanion item) async {
+    await into(cachedHouseholds).insertOnConflictUpdate(item);
+  }
+
+  Future<void> deletePendingSyncForRecord({
+    required String tableName,
+    required String recordId,
+  }) async {
+    await (delete(syncQueue)
+          ..where((t) =>
+              t.targetTable.equals(tableName) & t.recordId.equals(recordId)))
+        .go();
+  }
+
   /// Clears all user-specific cached tables on logout while keeping the shared
   /// `cachedIngredients` catalog intact.
   Future<void> clearUserCache() async {
     await transaction(() async {
       await delete(cachedPantryItems).go();
       await delete(cachedFavorites).go();
+      await delete(cachedHouseholds).go();
       await delete(syncQueue).go();
     });
   }

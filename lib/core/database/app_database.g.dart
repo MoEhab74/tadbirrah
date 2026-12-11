@@ -1533,6 +1533,239 @@ class CachedFavoritesCompanion extends UpdateCompanion<CachedFavorite> {
   }
 }
 
+class $CachedHouseholdsTable extends CachedHouseholds
+    with TableInfo<$CachedHouseholdsTable, CachedHousehold> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $CachedHouseholdsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+      'id', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _householdJsonMeta =
+      const VerificationMeta('householdJson');
+  @override
+  late final GeneratedColumn<String> householdJson = GeneratedColumn<String>(
+      'household_json', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _updatedAtMeta =
+      const VerificationMeta('updatedAt');
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+      'updated_at', aliasedName, false,
+      type: DriftSqlType.dateTime,
+      requiredDuringInsert: false,
+      defaultValue: currentDateAndTime);
+  @override
+  List<GeneratedColumn> get $columns => [id, householdJson, updatedAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'cached_households';
+  @override
+  VerificationContext validateIntegrity(Insertable<CachedHousehold> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('household_json')) {
+      context.handle(
+          _householdJsonMeta,
+          householdJson.isAcceptableOrUnknown(
+              data['household_json']!, _householdJsonMeta));
+    } else if (isInserting) {
+      context.missing(_householdJsonMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(_updatedAtMeta,
+          updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  CachedHousehold map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return CachedHousehold(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      householdJson: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}household_json'])!,
+      updatedAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}updated_at'])!,
+    );
+  }
+
+  @override
+  $CachedHouseholdsTable createAlias(String alias) {
+    return $CachedHouseholdsTable(attachedDatabase, alias);
+  }
+}
+
+class CachedHousehold extends DataClass implements Insertable<CachedHousehold> {
+  final String id;
+  final String householdJson;
+  final DateTime updatedAt;
+  const CachedHousehold(
+      {required this.id, required this.householdJson, required this.updatedAt});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['household_json'] = Variable<String>(householdJson);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  CachedHouseholdsCompanion toCompanion(bool nullToAbsent) {
+    return CachedHouseholdsCompanion(
+      id: Value(id),
+      householdJson: Value(householdJson),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory CachedHousehold.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return CachedHousehold(
+      id: serializer.fromJson<String>(json['id']),
+      householdJson: serializer.fromJson<String>(json['householdJson']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'householdJson': serializer.toJson<String>(householdJson),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  CachedHousehold copyWith(
+          {String? id, String? householdJson, DateTime? updatedAt}) =>
+      CachedHousehold(
+        id: id ?? this.id,
+        householdJson: householdJson ?? this.householdJson,
+        updatedAt: updatedAt ?? this.updatedAt,
+      );
+  CachedHousehold copyWithCompanion(CachedHouseholdsCompanion data) {
+    return CachedHousehold(
+      id: data.id.present ? data.id.value : this.id,
+      householdJson: data.householdJson.present
+          ? data.householdJson.value
+          : this.householdJson,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CachedHousehold(')
+          ..write('id: $id, ')
+          ..write('householdJson: $householdJson, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, householdJson, updatedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is CachedHousehold &&
+          other.id == this.id &&
+          other.householdJson == this.householdJson &&
+          other.updatedAt == this.updatedAt);
+}
+
+class CachedHouseholdsCompanion extends UpdateCompanion<CachedHousehold> {
+  final Value<String> id;
+  final Value<String> householdJson;
+  final Value<DateTime> updatedAt;
+  final Value<int> rowid;
+  const CachedHouseholdsCompanion({
+    this.id = const Value.absent(),
+    this.householdJson = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  CachedHouseholdsCompanion.insert({
+    required String id,
+    required String householdJson,
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  })  : id = Value(id),
+        householdJson = Value(householdJson);
+  static Insertable<CachedHousehold> custom({
+    Expression<String>? id,
+    Expression<String>? householdJson,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (householdJson != null) 'household_json': householdJson,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  CachedHouseholdsCompanion copyWith(
+      {Value<String>? id,
+      Value<String>? householdJson,
+      Value<DateTime>? updatedAt,
+      Value<int>? rowid}) {
+    return CachedHouseholdsCompanion(
+      id: id ?? this.id,
+      householdJson: householdJson ?? this.householdJson,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (householdJson.present) {
+      map['household_json'] = Variable<String>(householdJson.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CachedHouseholdsCompanion(')
+          ..write('id: $id, ')
+          ..write('householdJson: $householdJson, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -1543,12 +1776,19 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $SyncQueueTable syncQueue = $SyncQueueTable(this);
   late final $CachedFavoritesTable cachedFavorites =
       $CachedFavoritesTable(this);
+  late final $CachedHouseholdsTable cachedHouseholds =
+      $CachedHouseholdsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
   @override
-  List<DatabaseSchemaEntity> get allSchemaEntities =>
-      [cachedIngredients, cachedPantryItems, syncQueue, cachedFavorites];
+  List<DatabaseSchemaEntity> get allSchemaEntities => [
+        cachedIngredients,
+        cachedPantryItems,
+        syncQueue,
+        cachedFavorites,
+        cachedHouseholds
+      ];
 }
 
 typedef $$CachedIngredientsTableCreateCompanionBuilder
@@ -2341,6 +2581,151 @@ typedef $$CachedFavoritesTableProcessedTableManager = ProcessedTableManager<
     ),
     CachedFavorite,
     PrefetchHooks Function()>;
+typedef $$CachedHouseholdsTableCreateCompanionBuilder
+    = CachedHouseholdsCompanion Function({
+  required String id,
+  required String householdJson,
+  Value<DateTime> updatedAt,
+  Value<int> rowid,
+});
+typedef $$CachedHouseholdsTableUpdateCompanionBuilder
+    = CachedHouseholdsCompanion Function({
+  Value<String> id,
+  Value<String> householdJson,
+  Value<DateTime> updatedAt,
+  Value<int> rowid,
+});
+
+class $$CachedHouseholdsTableFilterComposer
+    extends Composer<_$AppDatabase, $CachedHouseholdsTable> {
+  $$CachedHouseholdsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get householdJson => $composableBuilder(
+      column: $table.householdJson, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+      column: $table.updatedAt, builder: (column) => ColumnFilters(column));
+}
+
+class $$CachedHouseholdsTableOrderingComposer
+    extends Composer<_$AppDatabase, $CachedHouseholdsTable> {
+  $$CachedHouseholdsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get householdJson => $composableBuilder(
+      column: $table.householdJson,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+      column: $table.updatedAt, builder: (column) => ColumnOrderings(column));
+}
+
+class $$CachedHouseholdsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $CachedHouseholdsTable> {
+  $$CachedHouseholdsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get householdJson => $composableBuilder(
+      column: $table.householdJson, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+}
+
+class $$CachedHouseholdsTableTableManager extends RootTableManager<
+    _$AppDatabase,
+    $CachedHouseholdsTable,
+    CachedHousehold,
+    $$CachedHouseholdsTableFilterComposer,
+    $$CachedHouseholdsTableOrderingComposer,
+    $$CachedHouseholdsTableAnnotationComposer,
+    $$CachedHouseholdsTableCreateCompanionBuilder,
+    $$CachedHouseholdsTableUpdateCompanionBuilder,
+    (
+      CachedHousehold,
+      BaseReferences<_$AppDatabase, $CachedHouseholdsTable, CachedHousehold>
+    ),
+    CachedHousehold,
+    PrefetchHooks Function()> {
+  $$CachedHouseholdsTableTableManager(
+      _$AppDatabase db, $CachedHouseholdsTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$CachedHouseholdsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$CachedHouseholdsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$CachedHouseholdsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<String> id = const Value.absent(),
+            Value<String> householdJson = const Value.absent(),
+            Value<DateTime> updatedAt = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              CachedHouseholdsCompanion(
+            id: id,
+            householdJson: householdJson,
+            updatedAt: updatedAt,
+            rowid: rowid,
+          ),
+          createCompanionCallback: ({
+            required String id,
+            required String householdJson,
+            Value<DateTime> updatedAt = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              CachedHouseholdsCompanion.insert(
+            id: id,
+            householdJson: householdJson,
+            updatedAt: updatedAt,
+            rowid: rowid,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ));
+}
+
+typedef $$CachedHouseholdsTableProcessedTableManager = ProcessedTableManager<
+    _$AppDatabase,
+    $CachedHouseholdsTable,
+    CachedHousehold,
+    $$CachedHouseholdsTableFilterComposer,
+    $$CachedHouseholdsTableOrderingComposer,
+    $$CachedHouseholdsTableAnnotationComposer,
+    $$CachedHouseholdsTableCreateCompanionBuilder,
+    $$CachedHouseholdsTableUpdateCompanionBuilder,
+    (
+      CachedHousehold,
+      BaseReferences<_$AppDatabase, $CachedHouseholdsTable, CachedHousehold>
+    ),
+    CachedHousehold,
+    PrefetchHooks Function()>;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -2353,4 +2738,6 @@ class $AppDatabaseManager {
       $$SyncQueueTableTableManager(_db, _db.syncQueue);
   $$CachedFavoritesTableTableManager get cachedFavorites =>
       $$CachedFavoritesTableTableManager(_db, _db.cachedFavorites);
+  $$CachedHouseholdsTableTableManager get cachedHouseholds =>
+      $$CachedHouseholdsTableTableManager(_db, _db.cachedHouseholds);
 }

@@ -220,6 +220,7 @@ class _FamilyViewState extends State<FamilyView> {
                                       ))
                                 : FamilyProfileSection(
                                     key: const ValueKey('family_profile_tab'),
+                                    householdName: household.name,
                                     familySize: household.familySize,
                                     dailyBudget: household.dailyBudget.round(),
                                     allCategories: FamilyView._allCategories,
@@ -236,6 +237,11 @@ class _FamilyViewState extends State<FamilyView> {
                                     isLightTheme:
                                         context.watch<ThemeCubit>().state !=
                                             ThemeMode.dark,
+                                    onHouseholdNameChanged: (value) =>
+                                        familyCubit.updateHouseholdName(
+                                      value,
+                                      householdCubit,
+                                    ),
                                     onFamilySizeChanged: (value) =>
                                         familyCubit.updateFamilySize(
                                       value,

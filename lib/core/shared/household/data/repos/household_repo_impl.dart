@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:dartz/dartz.dart';
 import 'package:drift/drift.dart';
@@ -6,6 +7,8 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:tadbirrah/core/cache/cache_helper.dart';
 import 'package:tadbirrah/core/database/app_database.dart';
 import 'package:tadbirrah/core/errors/errors/error_model.dart';
+import 'package:tadbirrah/core/services/connectivity_service.dart';
+import 'package:tadbirrah/core/services/sync_service.dart';
 import 'package:tadbirrah/core/shared/household/data/models/household_model.dart';
 import 'package:tadbirrah/core/shared/household/data/models/ingredient_model.dart';
 import 'package:tadbirrah/core/shared/household/data/repos/household_repo.dart';
@@ -13,32 +16,100 @@ import 'package:tadbirrah/core/shared/household/data/repos/household_repo.dart';
 class HouseholdRepoImpl implements HouseholdRepo {
   final SupabaseClient supabaseClient;
   final AppDatabase appDatabase;
+  final ConnectivityService connectivityService;
+  final SyncService syncService;
   final _householdChangesController =
       StreamController<HouseholdModel>.broadcast();
 
-  HouseholdRepoImpl({required this.supabaseClient, required this.appDatabase});
+  HouseholdRepoImpl({
+    required this.supabaseClient,
+    required this.appDatabase,
+    required this.connectivityService,
+    required this.syncService,
+  });
 
   @override
   Stream<HouseholdModel> get onHouseholdChanged =>
       _householdChangesController.stream;
 
+  Future<HouseholdModel?> _readCachedHousehold(String userId) async {
+    final row = await appDatabase.getCachedHousehold(userId);
+    if (row == null) return null;
+    try {
+      final map = jsonDecode(row.householdJson) as Map<String, dynamic>;
+      return HouseholdModel.fromJson(map);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  Future<void> _cacheHousehold(HouseholdModel household) async {
+    await appDatabase.upsertCachedHousehold(
+      CachedHouseholdsCompanion.insert(
+        id: household.id,
+        householdJson: jsonEncode(household.toJson()),
+        updatedAt: Value(household.updatedAt ?? DateTime.now().toUtc()),
+      ),
+    );
+  }
+
+  Future<void> _enqueueHouseholdSync(
+    String userId,
+    HouseholdModel household,
+  ) async {
+    await appDatabase.deletePendingSyncForRecord(
+      tableName: 'households',
+      recordId: userId,
+    );
+    final payload = {
+      ...household.toUpdateJson(),
+      'id': userId,
+    };
+    await appDatabase.enqueueSync(
+      tableName: 'households',
+      operation: 'upsert',
+      recordId: userId,
+      payload: jsonEncode(payload),
+    );
+  }
+
   @override
   Future<Either<ErrorModel, HouseholdModel>> getHousehold() async {
-    try {
-      final userId = supabaseClient.auth.currentUser?.id;
-      if (userId == null) {
-        return const Left(
-          ErrorModel(errorMessage: 'يرجى تسجيل الدخول أولاً.'),
-        );
-      }
+    final userId = supabaseClient.auth.currentUser?.id;
+    if (userId == null) {
+      return const Left(
+        ErrorModel(errorMessage: 'يرجى تسجيل الدخول أولاً.'),
+      );
+    }
 
+    // 1) If offline, return cached household immediately (0ms).
+    if (!await connectivityService.isConnected) {
+      final cached = await _readCachedHousehold(userId);
+      if (cached != null) {
+        return Right(cached);
+      }
+      return const Left(
+        ErrorModel(
+          errorMessage: 'تعذر تحميل بيانات البيت، تأكد من الاتصال بالإنترنت.',
+        ),
+      );
+    }
+
+    // 2) Push any pending offline household edits before pulling fresh data.
+    if (await appDatabase.hasPendingSyncForTable('households')) {
+      await syncService.syncPendingChanges();
+    }
+
+    try {
       final response = await supabaseClient
           .from('households')
           .select()
           .eq('id', userId)
           .single();
 
-      return Right(HouseholdModel.fromJson(response));
+      final household = HouseholdModel.fromJson(response);
+      await _cacheHousehold(household);
+      return Right(household);
     } on PostgrestException catch (e) {
       return Left(
         ErrorModel(
@@ -46,7 +117,11 @@ class HouseholdRepoImpl implements HouseholdRepo {
           errorMessage: e.message,
         ),
       );
-    } catch (e) {
+    } catch (_) {
+      final cached = await _readCachedHousehold(userId);
+      if (cached != null) {
+        return Right(cached);
+      }
       return const Left(
         ErrorModel(
           errorMessage: 'تعذر تحميل بيانات البيت، تأكد من الاتصال بالإنترنت.',
@@ -172,22 +247,43 @@ class HouseholdRepoImpl implements HouseholdRepo {
   Future<Either<ErrorModel, HouseholdModel>> updateHousehold(
     HouseholdModel household,
   ) async {
-    try {
-      final userId = supabaseClient.auth.currentUser?.id;
-      if (userId == null) {
-        return const Left(
-          ErrorModel(errorMessage: 'يرجى تسجيل الدخول أولاً.'),
-        );
-      }
+    final userId = supabaseClient.auth.currentUser?.id;
+    if (userId == null) {
+      return const Left(
+        ErrorModel(errorMessage: 'يرجى تسجيل الدخول أولاً.'),
+      );
+    }
 
+    final localUpdated = household.copyWith(
+      id: userId,
+      name: household.name.trim(),
+      updatedAt: DateTime.now().toUtc(),
+    );
+
+    // 1) Update local Drift cache and notify listeners immediately (offline-first).
+    await _cacheHousehold(localUpdated);
+    _householdChangesController.add(localUpdated);
+
+    // 2) If offline, enqueue for background sync and succeed locally.
+    if (!await connectivityService.isConnected) {
+      await _enqueueHouseholdSync(userId, localUpdated);
+      return Right(localUpdated);
+    }
+
+    try {
       final response = await supabaseClient
           .from('households')
-          .update(household.toUpdateJson())
+          .update(localUpdated.toUpdateJson())
           .eq('id', userId)
           .select()
           .single();
 
       final updated = HouseholdModel.fromJson(response);
+      await _cacheHousehold(updated);
+      await appDatabase.deletePendingSyncForRecord(
+        tableName: 'households',
+        recordId: userId,
+      );
       _householdChangesController.add(updated);
       return Right(updated);
     } on PostgrestException catch (e) {
@@ -197,12 +293,10 @@ class HouseholdRepoImpl implements HouseholdRepo {
           errorMessage: e.message,
         ),
       );
-    } catch (e) {
-      return const Left(
-        ErrorModel(
-          errorMessage: 'تعذر حفظ إعدادات البيت، تأكد من الاتصال بالإنترنت.',
-        ),
-      );
+    } catch (_) {
+      // Network dropped mid-request: queue the update to sync once online.
+      await _enqueueHouseholdSync(userId, localUpdated);
+      return Right(localUpdated);
     }
   }
 }

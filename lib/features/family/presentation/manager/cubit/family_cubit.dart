@@ -284,6 +284,7 @@ class FamilyCubit extends Cubit<FamilyState> {
     HouseholdModel updated,
     HouseholdCubit householdCubit, {
     bool recomputeCandidates = false,
+    String? successMessage,
   }) async {
     emit(state.copyWith(
       isUpdatingHousehold: true,
@@ -306,6 +307,7 @@ class FamilyCubit extends Cubit<FamilyState> {
     final refreshedHousehold = householdCubit.state.household ?? updated;
     emit(state.copyWith(
       isUpdatingHousehold: false,
+      feedbackMessage: successMessage,
       candidates: recomputeCandidates
           ? _buildCandidates(refreshedHousehold, preserveVotes: true)
           : state.candidates,
@@ -314,6 +316,21 @@ class FamilyCubit extends Cubit<FamilyState> {
   
 
   // All the following methods are confirmed through the household cubit and then update the state accordingly.
+  Future<void> updateHouseholdName(
+    String newName,
+    HouseholdCubit householdCubit,
+  ) async {
+    final trimmed = newName.trim();
+    final current = householdCubit.state.household;
+    if (current == null || trimmed.isEmpty || current.name == trimmed) return;
+    await _persistHouseholdUpdate(
+      current.copyWith(name: trimmed),
+      householdCubit,
+      recomputeCandidates: false,
+      successMessage: LocaleKeys.familyEditNameSuccess.tr(),
+    );
+  }
+
   Future<void> updateFamilySize(
     int newSize,
     HouseholdCubit householdCubit,
