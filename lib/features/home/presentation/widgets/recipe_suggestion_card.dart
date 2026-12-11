@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -216,18 +217,25 @@ class RecipeSuggestionCard extends StatelessWidget {
   }
 
   Widget _buildRecipeImage() {
-    return imageUrl != null && imageUrl!.isNotEmpty
-        ? Image.network(
-            imageUrl!,
-            fit: BoxFit.cover,
-            errorBuilder: (_, __, ___) => Image.asset(
-              'assets/images/meal.png',
-              fit: BoxFit.cover,
-            ),
-          )
-        : Image.asset(
-            'assets/images/meal.png',
-            fit: BoxFit.cover,
-          );
+    final url = imageUrl?.trim();
+    if (url != null && url.isNotEmpty) {
+      return CachedNetworkImage(
+        imageUrl: url,
+        fit: BoxFit.cover,
+        fadeInDuration: const Duration(milliseconds: 220),
+        placeholder: (_, __) => Image.asset(
+          'assets/images/meal.png',
+          fit: BoxFit.cover,
+        ),
+        errorWidget: (_, __, ___) => Image.asset(
+          'assets/images/meal.png',
+          fit: BoxFit.cover,
+        ),
+      );
+    }
+    return Image.asset(
+      'assets/images/meal.png',
+      fit: BoxFit.cover,
+    );
   }
 }

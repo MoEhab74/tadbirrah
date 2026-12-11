@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -68,11 +69,16 @@ class FavoriteRecipeCard extends StatelessWidget {
               child: Stack(
                 fit: StackFit.expand,
                 children: [
-                  recipe.imageUrl != null && recipe.imageUrl!.isNotEmpty
-                      ? Image.network(
-                          recipe.imageUrl!,
+                  recipe.imageUrl != null && recipe.imageUrl!.trim().isNotEmpty
+                      ? CachedNetworkImage(
+                          imageUrl: recipe.imageUrl!.trim(),
                           fit: BoxFit.cover,
-                          errorBuilder: (_, __, ___) => Image.asset(
+                          fadeInDuration: const Duration(milliseconds: 220),
+                          placeholder: (_, __) => Image.asset(
+                            'assets/images/meal.png',
+                            fit: BoxFit.cover,
+                          ),
+                          errorWidget: (_, __, ___) => Image.asset(
                             'assets/images/meal.png',
                             fit: BoxFit.cover,
                           ),

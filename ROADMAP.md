@@ -15,10 +15,10 @@
 ## Next Up (Prioritized)
 
 ### 1. Expand Egyptian Recipes & Ingredients (`supabase/seed.sql`)
-- [ ] Grow catalog from 36 recipes / 86 ingredients to **60–80+ authentic Egyptian home-cooked recipes** across all 6 categories (`اقتصادي`, `فراخ`, `لحوم`, `شعبي`, `طواجن`, `سريع`) + add any missing ingredients with realistic EGP prices and `default_unit`s.
+- [x] Grow catalog from 36 recipes / 86 ingredients to **80 authentic Egyptian & everyday home-cooked recipes** and **115 ingredients** across all 6 categories (`اقتصادي`, `فراخ`, `لحوم`, `شعبي`, `طواجن`, `سريع`) with realistic EGP prices and `default_unit`s.
 
 ### 2. Real Food Images for Every Recipe
-- [ ] Upload compressed **WebP** images for every recipe to a public **Supabase Storage** bucket (e.g. `recipe-images`) and update `recipes.image_url` in `seed.sql`.
+- [x] Prepared 80 compressed 800×600 images in `supabase/recipe_images/` (13 AI-generated + 67 studio food photos from Unsplash), upgraded Home & Favorites cards to `CachedNetworkImage`, and wired all 80 `recipes.image_url` links to public Supabase Storage bucket `recipe-images` in `seed.sql`.
 
 ### 3. Cooking Notes UX Upgrade
 - [x] **In-Cooking Banner:** Show the latest personal note inside `CookingModeView` (e.g., *"💡 ملاحظتك المرة اللي فاتت: ..."*).
