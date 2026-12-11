@@ -8,6 +8,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:tadbirrah/core/api/api_endpoints.dart';
 import 'package:tadbirrah/core/routing/app_routes.dart';
 import 'package:tadbirrah/core/services/household_setup_service.dart';
+import 'package:tadbirrah/core/services/local_notification_service.dart';
 import 'package:tadbirrah/core/services/logged_in_service.dart';
 import 'package:tadbirrah/core/services/onboarding_service.dart';
 import 'package:tadbirrah/core/services/sync_service.dart';
@@ -28,6 +29,9 @@ void main() async {
 
   // Setup Dependency Injection (GetIt)
   await setupGetIt();
+
+  // Initialize Local Notification Service
+  await getIt<LocalNotificationService>().init();
 
   // Initialize .env
   await dotenv.load(fileName: ".env");
