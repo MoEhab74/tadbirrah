@@ -1,4 +1,3 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -8,6 +7,7 @@ import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
 import 'package:tadbirrah/core/theme/styles/theme_extensions.dart';
 import 'package:tadbirrah/core/widgets/app_buttom.dart';
+import 'package:tadbirrah/core/widgets/app_recipe_image.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
 import 'package:tadbirrah/core/widgets/glass_badge.dart';
 
@@ -217,25 +217,6 @@ class RecipeSuggestionCard extends StatelessWidget {
   }
 
   Widget _buildRecipeImage() {
-    final url = imageUrl?.trim();
-    if (url != null && url.isNotEmpty) {
-      return CachedNetworkImage(
-        imageUrl: url,
-        fit: BoxFit.cover,
-        fadeInDuration: const Duration(milliseconds: 220),
-        placeholder: (_, __) => Image.asset(
-          'assets/images/meal.png',
-          fit: BoxFit.cover,
-        ),
-        errorWidget: (_, __, ___) => Image.asset(
-          'assets/images/meal.png',
-          fit: BoxFit.cover,
-        ),
-      );
-    }
-    return Image.asset(
-      'assets/images/meal.png',
-      fit: BoxFit.cover,
-    );
+    return AppRecipeImage(imageUrl: imageUrl);
   }
 }

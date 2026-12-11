@@ -1,4 +1,3 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:confetti/confetti.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -9,6 +8,7 @@ import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
 import 'package:tadbirrah/core/theme/styles/theme_extensions.dart';
 import 'package:tadbirrah/core/widgets/app_buttom.dart';
+import 'package:tadbirrah/core/widgets/app_recipe_image.dart';
 import 'package:tadbirrah/core/widgets/app_sized_box.dart';
 import 'package:tadbirrah/features/family/presentation/manager/cubit/family_cubit.dart';
 
@@ -90,7 +90,6 @@ class _FamilyVotingWinnerDialogState extends State<FamilyVotingWinnerDialog> {
     final _ = context.locale;
     final winner = widget.result.winner;
     final recipe = winner.recipe;
-    final hasImage = recipe.imageUrl != null && recipe.imageUrl!.trim().isNotEmpty;
 
     return Dialog(
       backgroundColor: Colors.transparent,
@@ -127,14 +126,10 @@ class _FamilyVotingWinnerDialogState extends State<FamilyVotingWinnerDialog> {
                       child: SizedBox(
                         height: 150.h,
                         width: double.infinity,
-                        child: hasImage
-                            ? CachedNetworkImage(
-                                imageUrl: recipe.imageUrl!,
-                                fit: BoxFit.cover,
-                                errorWidget: (_, __, ___) =>
-                                    _buildFallbackBanner(context),
-                              )
-                            : _buildFallbackBanner(context),
+                        child: AppRecipeImage(
+                          imageUrl: recipe.imageUrl,
+                          fallback: _buildFallbackBanner(context),
+                        ),
                       ),
                     ),
                     Positioned(
