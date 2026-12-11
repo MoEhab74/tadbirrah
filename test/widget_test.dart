@@ -268,5 +268,110 @@ void main() {
       expect(plan[1].shouldDelete, isTrue);
       expect(plan[1].newQuantity, isNull);
     });
+
+    test('Rescue Boost prioritizes recipes using expiring pantry items and finds best rescue meal', () {
+      const chicken = IngredientModel(
+        id: 'ing-chicken',
+        nameAr: 'فراخ',
+        category: 'دواجن',
+        defaultUnit: 'كيلو',
+        avgPricePerUnit: 110,
+      );
+      const pasta = IngredientModel(
+        id: 'ing-pasta',
+        nameAr: 'مكرونة',
+        category: 'أساسيات وبقوليات',
+        defaultUnit: 'كيلو',
+        avgPricePerUnit: 32,
+      );
+
+      const pastaRecipe = RecipeModel(
+        id: 'rec-pasta',
+        nameAr: 'مكرونة بالصلصة',
+        category: 'اقتصادي',
+        baseServings: 4,
+        ingredients: [
+          RecipeIngredientModel(
+            id: 'ri-p1',
+            recipeId: 'rec-pasta',
+            ingredientId: 'ing-pasta',
+            quantity: 0.5,
+            unit: 'كيلو',
+            ingredient: pasta,
+          ),
+        ],
+      );
+
+      const chickenRecipe = RecipeModel(
+        id: 'rec-chicken',
+        nameAr: 'صينية فراخ',
+        category: 'فراخ',
+        baseServings: 4,
+        ingredients: [
+          RecipeIngredientModel(
+            id: 'ri-c1',
+            recipeId: 'rec-chicken',
+            ingredientId: 'ing-chicken',
+            quantity: 1.0,
+            unit: 'كيلو',
+            ingredient: chicken,
+          ),
+        ],
+      );
+
+      final tomorrow = DateTime.now().add(const Duration(days: 1));
+      final nextMonth = DateTime.now().add(const Duration(days: 30));
+
+      final pantry = [
+        PantryItemModel(
+          id: 'p-chicken',
+          householdId: 'hh-1',
+          ingredientId: 'ing-chicken',
+          quantity: 1.0,
+          unit: 'كيلو',
+          expiryDate: tomorrow,
+          ingredient: chicken,
+        ),
+        PantryItemModel(
+          id: 'p-pasta',
+          householdId: 'hh-1',
+          ingredientId: 'ing-pasta',
+          quantity: 1.0,
+          unit: 'كيلو',
+          expiryDate: nextMonth,
+          ingredient: pasta,
+        ),
+      ];
+
+      expect(pantry[0].isExpiringSoon(), isTrue);
+      expect(pantry[1].isExpiringSoon(), isFalse);
+
+      // Even though 'اقتصادي' is preferred, chicken is expiring tomorrow so Rescue Boost (+25) wins!
+      const household = HouseholdModel(
+        id: 'hh-1',
+        familySize: 4,
+        dailyBudget: 200,
+        preferredCategories: ['اقتصادي'],
+      );
+
+      final engine = RecipeRecommendationEngine();
+      final ranked = engine.recommend(
+        allRecipes: const [pastaRecipe, chickenRecipe],
+        household: household,
+        pantryItems: pantry,
+        recentMealLogRecipeIds: const {},
+      );
+
+      expect(ranked.first.recipe.id, 'rec-chicken');
+      expect(ranked.first.rescuedIngredientNames, contains('فراخ'));
+
+      final bestRescue = engine.findBestRescueRecipeForIngredient(
+        ingredientId: 'ing-chicken',
+        allRecipes: const [pastaRecipe, chickenRecipe],
+        household: household,
+        pantryItems: pantry,
+      );
+      expect(bestRescue?.recipe.id, 'rec-chicken');
+    });
   });
 }

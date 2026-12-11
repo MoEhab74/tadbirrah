@@ -263,10 +263,17 @@ class _RecipesCarouselState extends State<_RecipesCarousel> {
 
   @override
   Widget build(BuildContext context) {
+    final hasRescueBadge = widget.suggestions.any(
+      (item) => item.rescuedIngredientNames.isNotEmpty,
+    );
+    final textScale = MediaQuery.textScalerOf(context).scale(1.0);
+    final extraTextHeight = ((textScale - 1.0).clamp(0.0, 1.0)) * 68.h;
+    final carouselHeight = (hasRescueBadge ? 346.h : 314.h) + extraTextHeight;
+
     return Column(
       children: [
         SizedBox(
-          height: 312.h,
+          height: carouselHeight,
           child: PageView.builder(
             controller: _pageController,
             itemCount: widget.suggestions.length,
@@ -288,6 +295,7 @@ class _RecipesCarouselState extends State<_RecipesCarousel> {
                     totalIngredientsCount: item.totalRequiredCount,
                     missingCostEgp: item.missingCostEgp,
                     imageUrl: recipe.imageUrl,
+                    rescuedIngredientNames: item.rescuedIngredientNames,
                     isFavorite: isFav,
                     onFavoriteTap: () => widget.onFavoriteTap(recipe.id),
                     onViewRecipeTap: openContainer,

@@ -150,6 +150,7 @@ class KitchenView extends StatelessWidget {
                               storageLocation: item.storageLocation,
                               quantityText: item.formattedQuantity,
                               icon: _iconForCategory(item.category),
+                              expiryDate: item.expiryDate,
                               onIncrement: () => cubit.incrementQuantity(item),
                               onDecrement: () => cubit.decrementQuantity(item),
                               onDelete: () {

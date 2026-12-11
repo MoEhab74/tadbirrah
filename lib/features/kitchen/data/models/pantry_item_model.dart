@@ -26,6 +26,32 @@ class PantryItemModel {
   String get displayName => ingredient?.nameAr ?? customName ?? '';
   String get category => ingredient?.category ?? 'أخرى';
 
+  /// Whole-day difference from today (0 = today, 1 = tomorrow, <0 = expired).
+  int? daysUntilExpiry([DateTime? reference]) {
+    if (expiryDate == null) return null;
+    final now = reference ?? DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final exp = DateTime(expiryDate!.year, expiryDate!.month, expiryDate!.day);
+    return exp.difference(today).inDays;
+  }
+
+  bool get isExpired {
+    final days = daysUntilExpiry();
+    return days != null && days < 0;
+  }
+
+  bool get isExpiringToday {
+    final days = daysUntilExpiry();
+    return days != null && days == 0;
+  }
+
+  /// True when the item expires today or within the next [thresholdDays] days
+  /// (and is not already expired).
+  bool isExpiringSoon({int thresholdDays = 3, DateTime? reference}) {
+    final days = daysUntilExpiry(reference);
+    return days != null && days >= 0 && days <= thresholdDays;
+  }
+
   String get formattedQuantity {
     final isWhole = quantity == quantity.roundToDouble();
     final numStr = isWhole

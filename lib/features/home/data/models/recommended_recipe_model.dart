@@ -7,6 +7,7 @@ class RecommendedRecipeModel {
   final int matchPercent;
   final int missingCostEgp;
   final List<String> missingIngredientNames;
+  final List<String> rescuedIngredientNames;
   final double score;
 
   const RecommendedRecipeModel({
@@ -16,9 +17,12 @@ class RecommendedRecipeModel {
     required this.matchPercent,
     required this.missingCostEgp,
     this.missingIngredientNames = const [],
+    this.rescuedIngredientNames = const [],
     this.score = 0,
   });
 
   bool get isReadyFromPantry =>
       totalRequiredCount > 0 && availableCount == totalRequiredCount;
+
+  bool get rescuesExpiringIngredients => rescuedIngredientNames.isNotEmpty;
 }

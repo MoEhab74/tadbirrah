@@ -13,6 +13,7 @@ class RecipeRecommendationEngine {
     required List<PantryItemModel> pantryItems,
   }) {
     final pantryByIngredient = groupPantryByIngredientId(pantryItems);
+    final expiringMap = _expiringIngredientNames(pantryItems);
 
     return recipes
         .map(
@@ -20,6 +21,7 @@ class RecipeRecommendationEngine {
             recipe: recipe,
             familySize: household.familySize,
             pantryByIngredient: pantryByIngredient,
+            expiringIngredientNames: expiringMap,
           ),
         )
         .toList();
@@ -36,6 +38,7 @@ class RecipeRecommendationEngine {
     final dislikedIds = household.dislikedIngredientIds.toSet();
     final preferredCategories = household.preferredCategories.toSet();
     final pantryByIngredient = groupPantryByIngredientId(pantryItems);
+    final expiringMap = _expiringIngredientNames(pantryItems);
 
     final List<RecommendedRecipeModel> evaluated = [];
 
@@ -52,6 +55,7 @@ class RecipeRecommendationEngine {
         recipe: recipe,
         familySize: household.familySize,
         pantryByIngredient: pantryByIngredient,
+        expiringIngredientNames: expiringMap,
       );
 
       // Stage 4 (pre-compute): Scoring
@@ -60,6 +64,10 @@ class RecipeRecommendationEngine {
       final isFullyReady = baseEvaluation.totalRequiredCount > 0 &&
           baseEvaluation.availableCount == baseEvaluation.totalRequiredCount;
       if (isFullyReady && baseEvaluation.missingCostEgp == 0) score += 15;
+      // Rescue Boost: prioritize recipes that use pantry items expiring soon
+      final rescueBoost =
+          (baseEvaluation.rescuedIngredientNames.length * 25.0).clamp(0.0, 45.0);
+      score += rescueBoost;
       if (recentMealLogRecipeIds.contains(recipe.id)) score -= 40;
 
       evaluated.add(
@@ -70,6 +78,7 @@ class RecipeRecommendationEngine {
           matchPercent: baseEvaluation.matchPercent,
           missingCostEgp: baseEvaluation.missingCostEgp,
           missingIngredientNames: baseEvaluation.missingIngredientNames,
+          rescuedIngredientNames: baseEvaluation.rescuedIngredientNames,
           score: score,
         ),
       );
@@ -100,10 +109,60 @@ class RecipeRecommendationEngine {
     return evaluated;
   }
 
+  /// Finds the best recipe that uses a specific expiring [ingredientId]
+  /// (prefers recipes where it is a required ingredient, highest match & lowest cost).
+  /// Ready for expiry notifications & Notification Center.
+  RecommendedRecipeModel? findBestRescueRecipeForIngredient({
+    required String ingredientId,
+    required List<RecipeModel> allRecipes,
+    required HouseholdModel household,
+    required List<PantryItemModel> pantryItems,
+    Set<String> recentMealLogRecipeIds = const {},
+  }) {
+    final matchingRequired = allRecipes
+        .where((r) => r.ingredients
+            .any((ing) => !ing.isOptional && ing.ingredientId == ingredientId))
+        .toList();
+
+    final pool = matchingRequired.isNotEmpty
+        ? matchingRequired
+        : allRecipes
+            .where((r) =>
+                r.ingredients.any((ing) => ing.ingredientId == ingredientId))
+            .toList();
+
+    if (pool.isEmpty) return null;
+
+    final ranked = recommend(
+      allRecipes: pool,
+      household: household,
+      pantryItems: pantryItems,
+      recentMealLogRecipeIds: recentMealLogRecipeIds,
+    );
+    return ranked.isNotEmpty ? ranked.first : null;
+  }
+
+  Map<String, String> _expiringIngredientNames(
+    List<PantryItemModel> pantryItems,
+  ) {
+    final map = <String, String>{};
+    for (final item in pantryItems) {
+      final id = item.ingredientId;
+      if (id != null &&
+          id.isNotEmpty &&
+          item.quantity > 0 &&
+          item.isExpiringSoon()) {
+        map[id] = item.displayName;
+      }
+    }
+    return map;
+  }
+
   RecommendedRecipeModel _evaluateRecipe({
     required RecipeModel recipe,
     required int familySize,
     required Map<String, List<PantryItemModel>> pantryByIngredient,
+    Map<String, String> expiringIngredientNames = const {},
   }) {
     final safeFamilySize = familySize > 0 ? familySize : 4;
     final scaleFactor =
@@ -115,6 +174,16 @@ class RecipeRecommendationEngine {
     int availableCount = 0;
     double missingCost = 0;
     final List<String> missingNames = [];
+    final List<String> rescuedNames = [];
+
+    for (final ing in recipe.ingredients) {
+      final rescuedName = expiringIngredientNames[ing.ingredientId];
+      if (rescuedName != null &&
+          rescuedName.isNotEmpty &&
+          !rescuedNames.contains(rescuedName)) {
+        rescuedNames.add(rescuedName);
+      }
+    }
 
     for (final ing in requiredIngredients) {
       final needed = ing.quantity * scaleFactor;
@@ -148,6 +217,7 @@ class RecipeRecommendationEngine {
       matchPercent: matchPercent,
       missingCostEgp: missingCost.round(),
       missingIngredientNames: missingNames,
+      rescuedIngredientNames: rescuedNames,
     );
   }
 }

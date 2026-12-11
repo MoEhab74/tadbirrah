@@ -21,10 +21,11 @@ class KitchenState {
     this.errorMessage,
   });
 
-  /// 1) Filtered list based on selected category & search query
+  /// 1) Filtered list based on selected category & search query,
+  ///    with expired and expiring-soon items surfaced at the top.
   List<PantryItemModel> get filteredItems {
     final query = normalizeArabic(searchQuery);
-    return pantryItems.where((item) {
+    final filtered = pantryItems.where((item) {
       final matchesCategory =
           selectedCategory == 'الكل' || item.category == selectedCategory;
       final matchesSearch = query.isEmpty ||
@@ -33,6 +34,15 @@ class KitchenState {
           normalizeArabic(item.storageLocation).contains(query);
       return matchesCategory && matchesSearch;
     }).toList();
+
+    int urgencyRank(PantryItemModel item) {
+      final days = item.daysUntilExpiry();
+      if (days == null || days > 3) return 1000;
+      return days; // expired (<0) first, then today (0), 1, 2, 3
+    }
+
+    filtered.sort((a, b) => urgencyRank(a).compareTo(urgencyRank(b)));
+    return filtered;
   }
 
   /// 2) Counts for category filter chips

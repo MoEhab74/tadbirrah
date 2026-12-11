@@ -114,7 +114,8 @@
     "view_recipe_cta": "View Recipe & Steps",
     "dont_like_suggestions": "Not feeling these picks?",
     "get_alternatives": "Get fresh ideas within your budget",
-    "shuffle_cta": "Shuffle"
+    "shuffle_cta": "Shuffle",
+    "rescue_badge": "Rescues: {items}"
   },
   "common": {
     "all": "All",
@@ -168,7 +169,15 @@
     "cat_staples": "Staples & Legumes",
     "cat_bakery": "Bakery",
     "cat_oils": "Oils & Sauces",
-    "cat_spices": "Spices"
+    "cat_spices": "Spices",
+    "expiry_quick_tomorrow": "Tomorrow",
+    "expiry_quick_3_days": "In 3 days",
+    "expiry_quick_1_week": "In 1 week",
+    "expiry_quick_2_weeks": "In 2 weeks",
+    "expiry_expired": "Expired",
+    "expiry_today": "Expires today",
+    "expiry_tomorrow": "Expiring • Tomorrow",
+    "expiry_in_days": "Expiring • {days} days left"
   },
   "auth": {
     "welcome_title": "Welcome to Tadbirrah",

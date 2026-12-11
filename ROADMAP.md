@@ -18,7 +18,7 @@
 - [x] Grow catalog from 36 recipes / 86 ingredients to **80 authentic Egyptian & everyday home-cooked recipes** and **115 ingredients** across all 6 categories (`اقتصادي`, `فراخ`, `لحوم`, `شعبي`, `طواجن`, `سريع`) with realistic EGP prices and `default_unit`s.
 
 ### 2. Real Food Images for Every Recipe
-- [x] Prepared 80 compressed 800×600 images in `supabase/recipe_images/` (13 AI-generated + 67 studio food photos from Unsplash), upgraded Home & Favorites cards to `CachedNetworkImage`, and wired all 80 `recipes.image_url` links to public Supabase Storage bucket `recipe-images` in `seed.sql`.
+- [x] Generated and compressed **80/80 custom AI Egyptian food photos** (`800×600`, ~110 KB each) in `supabase/recipe_images/`, built unified `AppRecipeImage` with `AppShimmer` loading + default fallback across all screens, and wired all 80 `recipes.image_url` links to public Supabase Storage bucket `recipe-images` in `seed.sql`.
 
 ### 3. Cooking Notes UX Upgrade
 - [x] **In-Cooking Banner:** Show the latest personal note inside `CookingModeView` (e.g., *"💡 ملاحظتك المرة اللي فاتت: ..."*).
@@ -32,11 +32,11 @@
 
 ### 5. Smart Pantry Enhancements
 - [x] **Optional Auto-Deduct After Cooking:** When finishing `CookingMode` or logging *"طبختها النهارده"*, ask *"نخصم المكونات اللي استخدمتها من مطبخك؟"* and deduct scaled quantities from `pantry_items`.
-- [ ] **Expiry Date UI + Rescue Boost (تاريخ الصلاحية وإنقاذ الأكل قبل ما يبوظ):**
-  - **Add/Edit Picker:** Expose an optional `expiry_date` picker in `AddKitchenIngredientBottomSheet` (calendar date picker + quick-select chips like *"بعد ٣ أيام"* / *"بعد أسبوع"*).
-  - **Expiring Badge in My Kitchen:** Show a clear warning badge on `KitchenIngredientCard` when an item is expiring within ≤ 3 days (e.g. *"قرب ينتهي • باقي يومين"*) or expired (*"منتهي الصلاحية"*), and surface expiring items prominently.
-  - **Rescue Boost in Recommendations:** Boost recipes that use expiring pantry ingredients in `RecipeRecommendationEngine` so Today's Suggestions prioritize rescuing food before it spoils.
-  - **Expiry Alerts:** Wire expiring-soon items into the Notification Center / local notifications (Section 4).
+- [x] **Expiry Date UI + Rescue Boost (تاريخ الصلاحية وإنقاذ الأكل قبل ما يبوظ):**
+  - **Add/Edit Picker:** Quick-select expiry chips (*"بكرة"*, *"بعد ٣ أيام"*, *"بعد أسبوع"*, *"بعد أسبوعين"*) + calendar date picker + clear button in `AddKitchenIngredientBottomSheet`.
+  - **Expiring Badge in My Kitchen:** Warning badges on `KitchenIngredientCard` for expired (*"منتهي الصلاحية"*) and expiring-soon ≤ 3 days (*"ينتهي النهارده"*, *"قرب ينتهي • باقي يومين"*) + expiring-first sorting in `KitchenState`.
+  - **Rescue Boost in Recommendations:** Boost recipes using expiring pantry ingredients in `RecipeRecommendationEngine` (+ rescue badge *"بتنقذ: ..."* on `RecipeSuggestionCard`) + `findBestRescueRecipeForIngredient()` ready for Section 4 notifications.
+  - *(Note: Expiry Push Notifications will be wired in Section 4 — Local Notifications & Notification Center.)*
 
 ### 6. Household Offline Cache & Name Editing
 - [x] Cache `HouseholdModel` in Drift (`AppDatabase`) so the app loads the real household profile (name, budget, family size, preferences) completely offline.

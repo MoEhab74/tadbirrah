@@ -1,11 +1,13 @@
 import 'dart:async';
 
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:tadbirrah/core/functions/animated_snack_bar.dart';
 import 'package:tadbirrah/core/functions/normalize_arabic.dart';
+import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/shared/household/data/models/ingredient_model.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
@@ -351,6 +353,18 @@ class _AddKitchenIngredientBottomSheetState
                                         color: context.accentPrimary,
                                       ),
                                     ),
+                                    if (_expiryDate != null) ...[
+                                      const AppSizedBox(width: 6),
+                                      GestureDetector(
+                                        onTap: () =>
+                                            setState(() => _expiryDate = null),
+                                        child: Icon(
+                                          Icons.close_rounded,
+                                          size: 16.sp,
+                                          color: context.textSecondary,
+                                        ),
+                                      ),
+                                    ],
                                     const AppSizedBox(width: 6),
                                     HugeIcon(
                                       icon: HugeIcons.strokeRoundedCalendarPlus01,
@@ -362,6 +376,59 @@ class _AddKitchenIngredientBottomSheetState
                               ],
                             ),
                           ),
+                        ),
+                        const AppSizedBox(height: 10),
+                        Wrap(
+                          spacing: 8.w,
+                          runSpacing: 8.h,
+                          children: [
+                            (1, LocaleKeys.kitchenExpiryQuickTomorrow.tr()),
+                            (3, LocaleKeys.kitchenExpiryQuick3Days.tr()),
+                            (7, LocaleKeys.kitchenExpiryQuick1Week.tr()),
+                            (14, LocaleKeys.kitchenExpiryQuick2Weeks.tr()),
+                          ].map((preset) {
+                            final now = DateTime.now();
+                            final target = DateTime(
+                              now.year,
+                              now.month,
+                              now.day,
+                            ).add(Duration(days: preset.$1));
+                            final isSelected = _expiryDate != null &&
+                                _expiryDate!.year == target.year &&
+                                _expiryDate!.month == target.month &&
+                                _expiryDate!.day == target.day;
+                            return GestureDetector(
+                              onTap: () => setState(() {
+                                _expiryDate = isSelected ? null : target;
+                              }),
+                              child: Container(
+                                padding: EdgeInsetsDirectional.symmetric(
+                                  horizontal: 11.w,
+                                  vertical: 6.h,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: isSelected
+                                      ? AppColors.primary
+                                      : context.softSurface,
+                                  borderRadius: BorderRadius.circular(100.r),
+                                  border: Border.all(
+                                    color: isSelected
+                                        ? AppColors.primary
+                                        : context.cardBorder,
+                                  ),
+                                ),
+                                child: Text(
+                                  preset.$2,
+                                  style: AppTextStyles.semiBold12.copyWith(
+                                    fontSize: 11.sp,
+                                    color: isSelected
+                                        ? AppColors.onPrimary
+                                        : context.textSecondary,
+                                  ),
+                                ),
+                              ),
+                            );
+                          }).toList(),
                         ),
                       ],
                     ),

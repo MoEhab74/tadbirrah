@@ -121,6 +121,7 @@ abstract class LocaleKeys {
   static const homeDontLikeSuggestions = 'home.dont_like_suggestions';
   static const homeGetAlternatives = 'home.get_alternatives';
   static const homeShuffleCta = 'home.shuffle_cta';
+  static const homeRescueBadge = 'home.rescue_badge';
 
   // Common keys
   static const commonAll = 'common.all';
@@ -175,6 +176,14 @@ abstract class LocaleKeys {
   static const kitchenCatBakery = 'kitchen.cat_bakery';
   static const kitchenCatOils = 'kitchen.cat_oils';
   static const kitchenCatSpices = 'kitchen.cat_spices';
+  static const kitchenExpiryQuickTomorrow = 'kitchen.expiry_quick_tomorrow';
+  static const kitchenExpiryQuick3Days = 'kitchen.expiry_quick_3_days';
+  static const kitchenExpiryQuick1Week = 'kitchen.expiry_quick_1_week';
+  static const kitchenExpiryQuick2Weeks = 'kitchen.expiry_quick_2_weeks';
+  static const kitchenExpiryExpired = 'kitchen.expiry_expired';
+  static const kitchenExpiryToday = 'kitchen.expiry_today';
+  static const kitchenExpiryTomorrow = 'kitchen.expiry_tomorrow';
+  static const kitchenExpiryInDays = 'kitchen.expiry_in_days';
 
   // Auth feature keys
   static const authWelcomeTitle = 'auth.welcome_title';

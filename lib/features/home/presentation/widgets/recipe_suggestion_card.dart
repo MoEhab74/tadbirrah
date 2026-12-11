@@ -21,6 +21,7 @@ class RecipeSuggestionCard extends StatelessWidget {
     required this.totalIngredientsCount,
     required this.missingCostEgp,
     this.imageUrl,
+    this.rescuedIngredientNames = const [],
     this.isFavorite = false,
     this.onFavoriteTap,
     this.onViewRecipeTap,
@@ -33,6 +34,7 @@ class RecipeSuggestionCard extends StatelessWidget {
   final int totalIngredientsCount;
   final int missingCostEgp;
   final String? imageUrl;
+  final List<String> rescuedIngredientNames;
   final bool isFavorite;
   final VoidCallback? onFavoriteTap;
   final VoidCallback? onViewRecipeTap;
@@ -53,102 +55,13 @@ class RecipeSuggestionCard extends StatelessWidget {
           ),
         ),
         clipBehavior: Clip.hardEdge,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            // Recipe Image + Overlay Badges
-            SizedBox(
-              height: 150.h,
-              child: Stack(
-                fit: StackFit.expand,
-                children: [
-                  _buildRecipeImage(),
-
-                  // Match Percentage Badge (Top Start)
-                  PositionedDirectional(
-                    top: 10.h,
-                    start: 10.w,
-                    child: GlassBadge(
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Container(
-                            width: 7.w,
-                            height: 7.w,
-                            decoration: const BoxDecoration(
-                              color: AppColors.tertiaryFixed,
-                              shape: BoxShape.circle,
-                            ),
-                          ),
-                          const AppSizedBox(width: 6),
-                          Text(
-                            LocaleKeys.homeMatchFromKitchen.tr(
-                              namedArgs: {'percent': '$matchPercent'},
-                            ),
-                            style: AppTextStyles.semiBold12.copyWith(
-                              color: AppColors.onPrimary,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-
-                  // Time Badge + Favorite Button (Top End)
-                  PositionedDirectional(
-                    top: 10.h,
-                    end: 10.w,
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        GlassBadge(
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              HugeIcon(
-                                icon: HugeIcons.strokeRoundedStopWatch,
-                                size: 13.sp,
-                                color: AppColors.onPrimary,
-                              ),
-                              const AppSizedBox(width: 4),
-                              Text(
-                                LocaleKeys.homeMinutesShort.tr(
-                                  namedArgs: {'minutes': '$totalMinutes'},
-                                ),
-                                style: AppTextStyles.semiBold12.copyWith(
-                                  color: AppColors.onPrimary,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        const AppSizedBox(width: 6),
-                        GlassCircleButton(
-                          size: 34.w,
-                          onTap: onFavoriteTap,
-                          child: isFavorite
-                              ? Icon(
-                                  Icons.favorite_rounded,
-                                  size: 18.sp,
-                                  color: AppColors.favoriteHeart,
-                                )
-                              : HugeIcon(
-                                  icon: HugeIcons.strokeRoundedFavourite,
-                                  size: 17.sp,
-                                  color: AppColors.onPrimary,
-                                ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-
-            // Details & Primary CTA
-            Padding(
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final isBounded = constraints.hasBoundedHeight;
+            final details = Padding(
               padding: EdgeInsetsDirectional.all(14.r),
               child: Column(
+                mainAxisSize: isBounded ? MainAxisSize.max : MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
@@ -200,6 +113,47 @@ class RecipeSuggestionCard extends StatelessWidget {
                       ),
                     ],
                   ),
+                  if (rescuedIngredientNames.isNotEmpty) ...[
+                    const AppSizedBox(height: 8),
+                    Container(
+                      padding: EdgeInsetsDirectional.symmetric(
+                        horizontal: 10.w,
+                        vertical: 4.h,
+                      ),
+                      decoration: BoxDecoration(
+                        color: context.oliveBadgeBg,
+                        borderRadius: BorderRadius.circular(100.r),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            Icons.eco_rounded,
+                            size: 13.sp,
+                            color: context.oliveBadgeText,
+                          ),
+                          const AppSizedBox(width: 5),
+                          Flexible(
+                            child: Text(
+                              LocaleKeys.homeRescueBadge.tr(
+                                namedArgs: {
+                                  'items':
+                                      rescuedIngredientNames.take(2).join('، '),
+                                },
+                              ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: AppTextStyles.semiBold12.copyWith(
+                                fontSize: 11.sp,
+                                color: context.oliveBadgeText,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                  if (isBounded) const Spacer(),
                   const AppSizedBox(height: 12),
                   AppButton(
                     text: LocaleKeys.homeViewRecipeCta.tr(),
@@ -209,8 +163,106 @@ class RecipeSuggestionCard extends StatelessWidget {
                   ),
                 ],
               ),
-            ),
-          ],
+            );
+
+            return Column(
+              mainAxisSize: isBounded ? MainAxisSize.max : MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                // Recipe Image + Overlay Badges
+                SizedBox(
+                  height: 150.h,
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      _buildRecipeImage(),
+
+                      // Match Percentage Badge (Top Start)
+                      PositionedDirectional(
+                        top: 10.h,
+                        start: 10.w,
+                        child: GlassBadge(
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Container(
+                                width: 7.w,
+                                height: 7.w,
+                                decoration: const BoxDecoration(
+                                  color: AppColors.tertiaryFixed,
+                                  shape: BoxShape.circle,
+                                ),
+                              ),
+                              const AppSizedBox(width: 6),
+                              Text(
+                                LocaleKeys.homeMatchFromKitchen.tr(
+                                  namedArgs: {'percent': '$matchPercent'},
+                                ),
+                                style: AppTextStyles.semiBold12.copyWith(
+                                  color: AppColors.onPrimary,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+
+                      // Time Badge + Favorite Button (Top End)
+                      PositionedDirectional(
+                        top: 10.h,
+                        end: 10.w,
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            GlassBadge(
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  HugeIcon(
+                                    icon: HugeIcons.strokeRoundedStopWatch,
+                                    size: 13.sp,
+                                    color: AppColors.onPrimary,
+                                  ),
+                                  const AppSizedBox(width: 4),
+                                  Text(
+                                    LocaleKeys.homeMinutesShort.tr(
+                                      namedArgs: {'minutes': '$totalMinutes'},
+                                    ),
+                                    style: AppTextStyles.semiBold12.copyWith(
+                                      color: AppColors.onPrimary,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const AppSizedBox(width: 6),
+                            GlassCircleButton(
+                              size: 34.w,
+                              onTap: onFavoriteTap,
+                              child: isFavorite
+                                  ? Icon(
+                                      Icons.favorite_rounded,
+                                      size: 18.sp,
+                                      color: AppColors.favoriteHeart,
+                                    )
+                                  : HugeIcon(
+                                      icon: HugeIcons.strokeRoundedFavourite,
+                                      size: 17.sp,
+                                      color: AppColors.onPrimary,
+                                    ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+
+                // Details & Primary CTA
+                if (isBounded) Expanded(child: details) else details,
+              ],
+            );
+          },
         ),
       ),
     );

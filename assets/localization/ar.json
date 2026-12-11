@@ -114,7 +114,8 @@
     "view_recipe_cta": "شوفي الطريقة والمقادير",
     "dont_like_suggestions": "مش عاجبك الاقتراحات؟",
     "get_alternatives": "هاتي بدائل تانية على قد ميزانيتك",
-    "shuffle_cta": "غيّريهم"
+    "shuffle_cta": "غيّريهم",
+    "rescue_badge": "بتنقذ: {items}"
   },
   "common": {
     "all": "الكل",
@@ -168,7 +169,15 @@
     "cat_staples": "أساسيات وبقوليات",
     "cat_bakery": "مخبوزات",
     "cat_oils": "زيوت وصلصات",
-    "cat_spices": "توابل"
+    "cat_spices": "توابل",
+    "expiry_quick_tomorrow": "بكرة",
+    "expiry_quick_3_days": "بعد ٣ أيام",
+    "expiry_quick_1_week": "بعد أسبوع",
+    "expiry_quick_2_weeks": "بعد أسبوعين",
+    "expiry_expired": "منتهي الصلاحية",
+    "expiry_today": "ينتهي النهارده",
+    "expiry_tomorrow": "قرب ينتهي • بكرة",
+    "expiry_in_days": "قرب ينتهي • باقي {days} أيام"
   },
   "auth": {
     "welcome_title": "أهلاً بيكم في تدبيرة",
