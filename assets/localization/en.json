@@ -383,6 +383,8 @@
     "dismiss_all": "Clear all",
     "cooked_today_title": "Bon Appétit!",
     "cooked_today_subtitle": "You cooked \"{recipe}\" for today's lunch — we'll bring a fresh pick tomorrow.",
-    "leftover_expiring_hint": "Still left in your kitchen: {item} ({quantity}) • {status}"
+    "leftover_expiring_hint": "Still left in your kitchen: {item} ({quantity}) • {status}",
+    "rescue_for_tomorrow": "Idea for tomorrow's lunch: \"{recipe}\"",
+    "rescue_dinner_or_freeze": "Use it for dinner or freeze it to stay fresh"
   }
 }

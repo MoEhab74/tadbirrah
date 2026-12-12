@@ -15,11 +15,13 @@ class ExpiryAlertTile extends StatelessWidget {
     required this.alert,
     required this.onTap,
     required this.onDismiss,
+    this.cookedToday = false,
   });
 
   final ExpiryRescueAlert alert;
   final VoidCallback onTap;
   final VoidCallback onDismiss;
+  final bool cookedToday;
 
   @override
   Widget build(BuildContext context) {
@@ -42,6 +44,25 @@ class ExpiryAlertTile extends StatelessWidget {
                   );
 
     final rescue = alert.rescueRecipe;
+    final bool isPostLunchToday = cookedToday && !isExpired && days == 0;
+    final bool hasActionableRecipe = !isExpired && !isPostLunchToday && rescue != null;
+
+    final String subtitleText;
+    if (isExpired) {
+      subtitleText = LocaleKeys.notificationsCheckInKitchen.tr();
+    } else if (isPostLunchToday) {
+      subtitleText = LocaleKeys.notificationsRescueDinnerOrFreeze.tr();
+    } else if (rescue != null) {
+      subtitleText = cookedToday
+          ? LocaleKeys.notificationsRescueForTomorrow.tr(
+              namedArgs: {'recipe': rescue.recipe.nameAr},
+            )
+          : LocaleKeys.notificationsRescueWithRecipe.tr(
+              namedArgs: {'recipe': rescue.recipe.nameAr},
+            );
+    } else {
+      subtitleText = LocaleKeys.notificationsCheckInKitchen.tr();
+    }
 
     return InkWell(
       onTap: onTap,
@@ -109,19 +130,16 @@ class ExpiryAlertTile extends StatelessWidget {
                   ),
                   const AppSizedBox(height: 4),
                   Text(
-                    rescue != null
-                        ? LocaleKeys.notificationsRescueWithRecipe.tr(
-                            namedArgs: {'recipe': rescue.recipe.nameAr},
-                          )
-                        : LocaleKeys.notificationsCheckInKitchen.tr(),
+                    subtitleText,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: AppTextStyles.regular12.copyWith(
-                      color: rescue != null
+                      color: hasActionableRecipe
                           ? context.accentPrimary
                           : context.textSecondary,
-                      fontWeight:
-                          rescue != null ? FontWeight.w600 : FontWeight.w400,
+                      fontWeight: hasActionableRecipe
+                          ? FontWeight.w600
+                          : FontWeight.w400,
                     ),
                   ),
                 ],

@@ -383,6 +383,8 @@
     "dismiss_all": "مسح الكل",
     "cooked_today_title": "بالهنا والشفا!",
     "cooked_today_subtitle": "سجّلت «{recipe}» لغداء النهارده — هنقترحلك أكلة جديدة بكرة.",
-    "leftover_expiring_hint": "لسه باقي عندك: {item} ({quantity}) • {status}"
+    "leftover_expiring_hint": "لسه باقي عندك: {item} ({quantity}) • {status}",
+    "rescue_for_tomorrow": "فكرة لغدا بكرة: «{recipe}»",
+    "rescue_dinner_or_freeze": "تقدر تستغلها للعشا أو تحفظها في الفريزر"
   }
 }

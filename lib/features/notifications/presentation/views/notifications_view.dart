@@ -164,11 +164,17 @@ class NotificationsView extends StatelessWidget {
                           ),
                           child: ExpiryAlertTile(
                             alert: alert,
+                            cookedToday: snapshot.cookedTodayRecipeName != null,
                             onDismiss: () =>
                                 scheduler.dismissExpiryAlert(alert.item),
                             onTap: () {
+                              final cookedToday =
+                                  snapshot.cookedTodayRecipeName != null;
+                              final isPostLunchToday = cookedToday &&
+                                  !alert.item.isExpired &&
+                                  alert.item.isExpiringToday;
                               final rescue = alert.rescueRecipe;
-                              if (rescue != null) {
+                              if (!isPostLunchToday && rescue != null) {
                                 context.push(
                                   AppRoutes.recipeDetails,
                                   extra: rescue.recipe,

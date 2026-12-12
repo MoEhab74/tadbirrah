@@ -407,6 +407,10 @@ abstract class LocaleKeys {
       'notifications.cooked_today_subtitle';
   static const notificationsLeftoverExpiringHint =
       'notifications.leftover_expiring_hint';
+  static const notificationsRescueForTomorrow =
+      'notifications.rescue_for_tomorrow';
+  static const notificationsRescueDinnerOrFreeze =
+      'notifications.rescue_dinner_or_freeze';
 
   /// Translates DB Arabic category values (`اقتصادي`, `فراخ`, ...) to the active locale.
   static String translateCategory(String dbCategory) {
