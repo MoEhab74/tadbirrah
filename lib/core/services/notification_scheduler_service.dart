@@ -88,7 +88,7 @@ class NotificationSchedulerService {
   static const int _expiryBaseId = 2000;
   static const int _daysToSchedule = 7;
 
-  static const String _dismissedKeysPref = 'notif_dismissed_expiry_keys_v1';
+  static const String _dismissedKeysPref = 'notif_dismissed_expiry_keys_v2';
   static const String _snoozedTodayDatePref = 'notif_snoozed_today_date_v1';
   static const String _snoozedTodayIdsPref = 'notif_snoozed_today_ids_v1';
   static const String _cookedTodayDatePref = 'notif_cooked_today_date_v1';
@@ -178,11 +178,19 @@ class NotificationSchedulerService {
     final remainingAlerts = snapshotNotifier.value.expiryAlerts
         .where((a) => !snoozedToday.contains(a.item.id))
         .toList();
+    final leftoverItems = _lastPantryItems
+        .where((item) =>
+            snoozedToday.contains(item.id) &&
+            item.expiryDate != null &&
+            item.quantity > 0 &&
+            item.isExpiringSoon(thresholdDays: 3))
+        .toList();
 
     snapshotNotifier.value = snapshotNotifier.value.copyWith(
       expiryAlerts: remainingAlerts,
       clearTodayTopPick: true,
       cookedTodayRecipeName: recipe.nameAr,
+      leftoverExpiringTodayItems: leftoverItems,
     );
     alertsCountNotifier.value = remainingAlerts.length;
   }

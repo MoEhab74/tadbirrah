@@ -182,7 +182,7 @@ class NotificationsView extends StatelessWidget {
                         ),
                       ),
                     ),
-                  ] else ...[
+                  ] else if (snapshot.leftoverExpiringTodayItems.isEmpty) ...[
                     const AllClearBanner(),
                   ],
 
