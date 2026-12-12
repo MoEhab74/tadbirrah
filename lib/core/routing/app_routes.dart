@@ -14,4 +14,5 @@ class AppRoutes {
   static const String recipeDetails = '/recipe-details';
   static const String shoppingList = '/shopping-list';
   static const String mealHistory = '/meal-history';
+  static const String notifications = '/notifications';
 }

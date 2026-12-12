@@ -42,7 +42,7 @@
     "disliked_count": "{count} مكونات مستبعدة",
     "edit": "تعديل",
     "daily_reminder": "تذكير الغداء اليومي",
-    "daily_reminder_time": "يومياً الساعة ١١:٠٠ صباحاً",
+    "daily_reminder_time": "يومياً الساعة {time}",
     "language": "اللغة",
     "theme": "المظهر",
     "theme_light": "فاتح",
@@ -361,5 +361,28 @@
     "finish_btn": "أنهيت الطبخ — بالهنا والشفا!",
     "finish_success": "تسلم إيدك! تم تسجيل \"{name}\" في سجل أكلات النهارده ✓",
     "last_note_prefix": "ملاحظتك المرة اللي فاتت:"
+  },
+  "notifications": {
+    "center_title": "مركز الإشعارات",
+    "center_subtitle": "تنبيهات مطبخك وتذكير غدا النهارده",
+    "reminder_active": "تذكير الغداء شغّال",
+    "reminder_paused": "تذكير الغداء متوقف",
+    "reminder_paused_hint": "فعّل الإشعارات من إعدادات العيلة عشان نرشحلك غدا كل يوم",
+    "manage_settings": "تعديل الوقت",
+    "expiry_section_title": "مكونات محتاجة إنقاذ ({count})",
+    "expiry_expired": "منتهي الصلاحية",
+    "expiry_today": "ينتهي النهارده",
+    "expiry_tomorrow": "فاضل يوم واحد",
+    "expiry_days_left": "باقي {days} أيام",
+    "rescue_with_recipe": "أنقذها بوصفة «{recipe}»",
+    "check_in_kitchen": "راجعها في مطبخي",
+    "today_pick_title": "اقتراح غدا النهارده",
+    "today_pick_open": "عرض الوصفة",
+    "all_clear_title": "مطبخك زي الفل!",
+    "all_clear_subtitle": "مفيش مكونات قربت تنتهي صلاحيتها حالياً — وتذكيرك اليومي شغال أوتوماتيك.",
+    "dismiss_all": "مسح الكل",
+    "cooked_today_title": "بالهنا والشفا!",
+    "cooked_today_subtitle": "سجّلت «{recipe}» لغداء النهارده — هنقترحلك أكلة جديدة بكرة.",
+    "leftover_expiring_hint": "لسه باقي عندك: {item} ({quantity}) • {status}"
   }
 }

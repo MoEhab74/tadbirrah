@@ -21,6 +21,7 @@ class FamilyProfileSection extends StatelessWidget {
     required this.selectedCategories,
     required this.dislikedSummary,
     required this.notificationsEnabled,
+    required this.reminderTime,
     required this.isArabic,
     required this.isLightTheme,
     required this.onHouseholdNameChanged,
@@ -29,6 +30,7 @@ class FamilyProfileSection extends StatelessWidget {
     required this.onToggleCategory,
     required this.onEditDislikedTap,
     required this.onNotificationsChanged,
+    required this.onReminderTimeTap,
     required this.onLanguageChanged,
     required this.onThemeChanged,
     required this.onLogoutTap,
@@ -42,6 +44,7 @@ class FamilyProfileSection extends StatelessWidget {
   final Set<String> selectedCategories;
   final String dislikedSummary;
   final bool notificationsEnabled;
+  final String reminderTime;
   final bool isArabic;
   final bool isLightTheme;
   final ValueChanged<String> onHouseholdNameChanged;
@@ -50,6 +53,7 @@ class FamilyProfileSection extends StatelessWidget {
   final ValueChanged<String> onToggleCategory;
   final VoidCallback onEditDislikedTap;
   final ValueChanged<bool> onNotificationsChanged;
+  final VoidCallback onReminderTimeTap;
   final ValueChanged<bool> onLanguageChanged;
   final ValueChanged<bool> onThemeChanged;
   final VoidCallback onLogoutTap;
@@ -80,9 +84,11 @@ class FamilyProfileSection extends StatelessWidget {
         const AppSizedBox(height: 14),
         FamilyAppSettingsCard(
           notificationsEnabled: notificationsEnabled,
+          reminderTime: reminderTime,
           isArabic: isArabic,
           isLightTheme: isLightTheme,
           onNotificationsChanged: onNotificationsChanged,
+          onReminderTimeTap: onReminderTimeTap,
           onLanguageChanged: onLanguageChanged,
           onThemeChanged: onThemeChanged,
         ),

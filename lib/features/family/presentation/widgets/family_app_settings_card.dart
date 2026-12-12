@@ -16,6 +16,8 @@ class FamilyAppSettingsCard extends StatelessWidget {
     required this.onNotificationsChanged,
     required this.onLanguageChanged,
     required this.onThemeChanged,
+    required this.reminderTime,
+    required this.onReminderTimeTap,
   });
 
   final bool notificationsEnabled;
@@ -24,6 +26,15 @@ class FamilyAppSettingsCard extends StatelessWidget {
   final ValueChanged<bool> onNotificationsChanged;
   final ValueChanged<bool> onLanguageChanged;
   final ValueChanged<bool> onThemeChanged;
+  final String reminderTime;
+  final VoidCallback onReminderTimeTap;
+
+  TimeOfDay _parseReminderTime(String raw) {
+    final parts = raw.split(':');
+    final hour = parts.isNotEmpty ? (int.tryParse(parts[0]) ?? 11) : 11;
+    final minute = parts.length > 1 ? (int.tryParse(parts[1]) ?? 0) : 0;
+    return TimeOfDay(hour: hour.clamp(0, 23), minute: minute.clamp(0, 59));
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -55,11 +66,43 @@ class FamilyAppSettingsCard extends StatelessWidget {
                       ),
                     ),
                     const AppSizedBox(height: 2),
-                    Text(
-                      LocaleKeys.familyDailyReminderTime.tr(),
-                      style: AppTextStyles.regular12.copyWith(
-                        fontSize: 11.sp,
-                        color: context.textSecondary,
+                    InkWell(
+                      onTap: notificationsEnabled ? onReminderTimeTap : null,
+                      borderRadius: BorderRadius.circular(8.r),
+                      child: Padding(
+                        padding: EdgeInsetsDirectional.symmetric(vertical: 2.h),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              Icons.schedule_rounded,
+                              size: 13.sp,
+                              color: notificationsEnabled
+                                  ? context.accentPrimary
+                                  : context.textSecondary,
+                            ),
+                            const AppSizedBox(width: 4),
+                            Flexible(
+                              child: Text(
+                                LocaleKeys.familyDailyReminderTime.tr(
+                                  namedArgs: {
+                                    'time': _parseReminderTime(reminderTime)
+                                        .format(context),
+                                  },
+                                ),
+                                style: AppTextStyles.regular12.copyWith(
+                                  fontSize: 11.sp,
+                                  color: notificationsEnabled
+                                      ? context.accentPrimary
+                                      : context.textSecondary,
+                                  fontWeight: notificationsEnabled
+                                      ? FontWeight.w600
+                                      : FontWeight.w400,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   ],

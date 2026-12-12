@@ -378,6 +378,36 @@ abstract class LocaleKeys {
   static const cookingModeFinishSuccess = 'cooking_mode.finish_success';
   static const cookingModeLastNotePrefix = 'cooking_mode.last_note_prefix';
 
+  // Notification Center keys
+  static const notificationsCenterTitle = 'notifications.center_title';
+  static const notificationsCenterSubtitle = 'notifications.center_subtitle';
+  static const notificationsReminderActive = 'notifications.reminder_active';
+  static const notificationsReminderPaused = 'notifications.reminder_paused';
+  static const notificationsReminderPausedHint =
+      'notifications.reminder_paused_hint';
+  static const notificationsManageSettings = 'notifications.manage_settings';
+  static const notificationsExpirySectionTitle =
+      'notifications.expiry_section_title';
+  static const notificationsExpiryExpired = 'notifications.expiry_expired';
+  static const notificationsExpiryToday = 'notifications.expiry_today';
+  static const notificationsExpiryTomorrow = 'notifications.expiry_tomorrow';
+  static const notificationsExpiryDaysLeft = 'notifications.expiry_days_left';
+  static const notificationsRescueWithRecipe =
+      'notifications.rescue_with_recipe';
+  static const notificationsCheckInKitchen = 'notifications.check_in_kitchen';
+  static const notificationsTodayPickTitle = 'notifications.today_pick_title';
+  static const notificationsTodayPickOpen = 'notifications.today_pick_open';
+  static const notificationsAllClearTitle = 'notifications.all_clear_title';
+  static const notificationsAllClearSubtitle =
+      'notifications.all_clear_subtitle';
+  static const notificationsDismissAll = 'notifications.dismiss_all';
+  static const notificationsCookedTodayTitle =
+      'notifications.cooked_today_title';
+  static const notificationsCookedTodaySubtitle =
+      'notifications.cooked_today_subtitle';
+  static const notificationsLeftoverExpiringHint =
+      'notifications.leftover_expiring_hint';
+
   /// Translates DB Arabic category values (`اقتصادي`, `فراخ`, ...) to the active locale.
   static String translateCategory(String dbCategory) {
     switch (dbCategory) {

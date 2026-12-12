@@ -103,12 +103,21 @@ class HomeCubit extends Cubit<HomeState> {
       currentOffset: 0,
     ));
 
-    _syncNotifications(
-      household: household,
-      allRecipes: state.allRecipes,
-      pantryItems: state.pantryItems,
-      recentMealLogRecipeIds: updatedMealIds,
-    );
+    final cookedRecipe = state.allRecipes
+        .where((r) => r.id == recipeId)
+        .cast<RecipeModel?>()
+        .firstOrNull;
+    unawaited(() async {
+      if (cookedRecipe != null) {
+        await notificationScheduler.markRecipeCooked(cookedRecipe);
+      }
+      await notificationScheduler.syncAll(
+        household: household,
+        allRecipes: state.allRecipes,
+        pantryItems: state.pantryItems,
+        recentMealLogRecipeIds: updatedMealIds,
+      );
+    }());
   }
 
   Future<void> _refreshPantry() async {

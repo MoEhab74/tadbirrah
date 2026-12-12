@@ -6,8 +6,6 @@ import 'package:go_router/go_router.dart';
 import 'package:tadbirrah/core/functions/animated_snack_bar.dart';
 import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/routing/app_routes.dart';
-import 'package:tadbirrah/core/services/get_it_service.dart';
-import 'package:tadbirrah/core/services/local_notification_service.dart';
 import 'package:tadbirrah/core/theme/styles/app_colors.dart';
 import 'package:tadbirrah/core/theme/styles/app_text_styles.dart';
 import 'package:tadbirrah/core/theme/styles/theme_extensions.dart';
@@ -63,21 +61,7 @@ class HomeView extends StatelessWidget {
                     Padding(
                       padding:
                           EdgeInsetsDirectional.symmetric(horizontal: 16.w),
-                      child: FamilyTopBar(
-                        familyName: state.familyName,
-                        onNotificationsTap: () async {
-                          final notifier = getIt<LocalNotificationService>();
-                          await notifier.requestPermissions();
-                          await notifier.scheduleAt(
-                            id: 9999,
-                            title: 'تجربة تدبيرة 🍲',
-                            body: 'الإشعار المجدول شغال زي الفل بتوقيت جهازك!',
-                            scheduledDate:
-                                DateTime.now().add(const Duration(seconds: 5)),
-                            payload: 'kitchen',
-                          );
-                        },
-                      ),
+                      child: FamilyTopBar(familyName: state.familyName),
                     ),
 
                     if (isOfflineFailure)

@@ -86,6 +86,12 @@ abstract class AppTextStyles {
         height: 24 / 16,
       );
 
+  static TextStyle get semiBold18 => _base(
+        fontSize: 18,
+        fontWeight: FontWeight.w600,
+        height: 28 / 18,
+      );
+
   static TextStyle get bold22 => _base(
         fontSize: 22,
         fontWeight: FontWeight.w700,

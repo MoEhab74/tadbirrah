@@ -42,7 +42,7 @@
     "disliked_count": "{count} excluded ingredients",
     "edit": "Edit",
     "daily_reminder": "Daily lunch reminder",
-    "daily_reminder_time": "Every day at 11:00 AM",
+    "daily_reminder_time": "Every day at {time}",
     "language": "Language",
     "theme": "Appearance",
     "theme_light": "Light",
@@ -361,5 +361,28 @@
     "finish_btn": "Finished Cooking — Bon Appétit!",
     "finish_success": "Well done! Logged \"{name}\" in today's meal history ✓",
     "last_note_prefix": "Your note from last time:"
+  },
+  "notifications": {
+    "center_title": "Notification Center",
+    "center_subtitle": "Live kitchen alerts & today's lunch reminder",
+    "reminder_active": "Daily lunch reminder is on",
+    "reminder_paused": "Daily lunch reminder is off",
+    "reminder_paused_hint": "Enable notifications in Family settings to get daily meal picks",
+    "manage_settings": "Change time",
+    "expiry_section_title": "Ingredients to rescue ({count})",
+    "expiry_expired": "Expired",
+    "expiry_today": "Expires today",
+    "expiry_tomorrow": "1 day left",
+    "expiry_days_left": "{days} days left",
+    "rescue_with_recipe": "Rescue with \"{recipe}\"",
+    "check_in_kitchen": "Check in My Kitchen",
+    "today_pick_title": "Today's top pick",
+    "today_pick_open": "View recipe",
+    "all_clear_title": "Your kitchen is all clear!",
+    "all_clear_subtitle": "No expiring ingredients right now — your daily reminder stays updated automatically.",
+    "dismiss_all": "Clear all",
+    "cooked_today_title": "Bon Appétit!",
+    "cooked_today_subtitle": "You cooked \"{recipe}\" for today's lunch — we'll bring a fresh pick tomorrow.",
+    "leftover_expiring_hint": "Still left in your kitchen: {item} ({quantity}) • {status}"
   }
 }

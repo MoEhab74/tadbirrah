@@ -134,8 +134,7 @@ class KitchenRepoImpl implements KitchenRepo {
 
     // 2) Save locally in Drift immediately (0ms UI response)
     await appDatabase.addOrUpdatePantryItem(_toCompanion(localItem));
-    _pantryChangesController.add(null);
-    
+
     // 3) Prepare payload for Supabase to match the local row (same ID, same data)
     final payload = <String, dynamic>{
       'id': newId,
@@ -156,6 +155,7 @@ class KitchenRepoImpl implements KitchenRepo {
         recordId: newId,
         payload: jsonEncode(payload),
       );
+      _pantryChangesController.add(null);
       return Right(localItem);
     }
 
@@ -169,6 +169,7 @@ class KitchenRepoImpl implements KitchenRepo {
 
       final serverItem = PantryItemModel.fromJson(response);
       await appDatabase.addOrUpdatePantryItem(_toCompanion(serverItem));
+      _pantryChangesController.add(null);
       return Right(serverItem);
     } catch (_) {
       await appDatabase.enqueueSync(
@@ -177,6 +178,7 @@ class KitchenRepoImpl implements KitchenRepo {
         recordId: newId,
         payload: jsonEncode(payload),
       );
+      _pantryChangesController.add(null);
       return Right(localItem);
     }
   }
@@ -205,7 +207,6 @@ class KitchenRepoImpl implements KitchenRepo {
     );
 
     await appDatabase.addOrUpdatePantryItem(_toCompanion(localItem));
-    _pantryChangesController.add(null);
 
     final payload = <String, dynamic>{
       'id': localItem.id,
@@ -229,6 +230,7 @@ class KitchenRepoImpl implements KitchenRepo {
         recordId: id,
         payload: jsonEncode(payload),
       );
+      _pantryChangesController.add(null);
       return Right(localItem);
     }
 
@@ -242,6 +244,7 @@ class KitchenRepoImpl implements KitchenRepo {
 
       final serverItem = PantryItemModel.fromJson(response);
       await appDatabase.addOrUpdatePantryItem(_toCompanion(serverItem));
+      _pantryChangesController.add(null);
       return Right(serverItem);
     } catch (_) {
       await appDatabase.enqueueSync(
@@ -250,6 +253,7 @@ class KitchenRepoImpl implements KitchenRepo {
         recordId: id,
         payload: jsonEncode(payload),
       );
+      _pantryChangesController.add(null);
       return Right(localItem);
     }
   }
@@ -258,7 +262,6 @@ class KitchenRepoImpl implements KitchenRepo {
   Future<Either<ErrorModel, void>> deletePantryItem(String id) async {
     // 1) Delete locally in Drift immediately
     await appDatabase.deletePantryItem(id);
-    _pantryChangesController.add(null);
 
     // 2) If offline -> enqueue in SyncQueue and return immediately!
     if (!await connectivityService.isConnected) {
@@ -267,12 +270,14 @@ class KitchenRepoImpl implements KitchenRepo {
         operation: 'delete',
         recordId: id,
       );
+      _pantryChangesController.add(null);
       return const Right(null);
     }
 
     // 3) If online -> delete from Supabase (enqueue if request fails)
     try {
       await supabaseClient.from('pantry_items').delete().eq('id', id);
+      _pantryChangesController.add(null);
       return const Right(null);
     } catch (_) {
       await appDatabase.enqueueSync(
@@ -280,6 +285,7 @@ class KitchenRepoImpl implements KitchenRepo {
         operation: 'delete',
         recordId: id,
       );
+      _pantryChangesController.add(null);
       return const Right(null);
     }
   }

@@ -136,10 +136,23 @@ class LocalNotificationService {
     String? payload,
     bool isExpiryChannel = false,
   }) async {
+    final now = tz.TZDateTime.now(tz.local);
     final tzDate = tz.TZDateTime.from(scheduledDate, tz.local);
 
     // Don't schedule notifications in the past
-    if (tzDate.isBefore(tz.TZDateTime.now(tz.local))) return;
+    if (!tzDate.isAfter(now)) return;
+
+    var scheduleMode = AndroidScheduleMode.inexactAllowWhileIdle;
+    if (defaultTargetPlatform == TargetPlatform.android) {
+      final androidPlugin = _flutterLocalNotificationsPlugin
+          .resolvePlatformSpecificImplementation<
+              AndroidFlutterLocalNotificationsPlugin>();
+      final canExact =
+          await androidPlugin?.canScheduleExactNotifications() ?? false;
+      if (canExact) {
+        scheduleMode = AndroidScheduleMode.exactAllowWhileIdle;
+      }
+    }
 
     await _flutterLocalNotificationsPlugin.zonedSchedule(
       id: id,
@@ -148,8 +161,12 @@ class LocalNotificationService {
       scheduledDate: tzDate,
       notificationDetails:
           _buildDetails(isExpiryChannel: isExpiryChannel, body: body),
-      androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+      androidScheduleMode: scheduleMode,
       payload: payload,
+    );
+
+    debugPrint(
+      '[Notifications] Scheduled #$id at $tzDate (now: $now, mode: ${scheduleMode.name})',
     );
   }
 

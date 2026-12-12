@@ -10,6 +10,7 @@ import 'package:tadbirrah/core/routing/app_routes.dart';
 import 'package:tadbirrah/core/services/household_setup_service.dart';
 import 'package:tadbirrah/core/services/local_notification_service.dart';
 import 'package:tadbirrah/core/services/logged_in_service.dart';
+import 'package:tadbirrah/core/services/notification_navigation_handler.dart';
 import 'package:tadbirrah/core/services/onboarding_service.dart';
 import 'package:tadbirrah/core/services/sync_service.dart';
 import 'package:tadbirrah/core/theme/theme_cubit.dart';
@@ -48,6 +49,15 @@ void main() async {
   // Determine the initial route based on onboarding, auth, and household setup status
   final initialLocation = await _getInitialLocation();
   AppRouter.init(initialLocation);
+
+  // ربط الضغط على الإشعار (Foreground + Background) بعد تهيئة AppRouter
+  final localNotifications = getIt<LocalNotificationService>();
+  localNotifications.onNotificationTap =
+      NotificationNavigationHandler.handlePayload;
+
+  // لو التطبيق اتفتح أصلاً من ضغطة على إشعار وهو مقفول (Terminated)
+  final initialPayload = await localNotifications.getInitialPayload();
+
   // Remove the splash screen after initialization
   FlutterNativeSplash.remove();
   runApp(EasyLocalization(
@@ -57,6 +67,12 @@ void main() async {
       fallbackLocale: const Locale('ar'),
       saveLocale: true,
       child: const TadbirrahApp()));
+
+  if (initialPayload != null && initialLocation == AppRoutes.home) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      NotificationNavigationHandler.handlePayload(initialPayload);
+    });
+  }
 }
 
 class TadbirrahApp extends StatelessWidget {

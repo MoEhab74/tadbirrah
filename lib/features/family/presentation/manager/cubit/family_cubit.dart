@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:bloc/bloc.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/material.dart';
 import 'package:tadbirrah/core/localization/locale_keys.dart';
 import 'package:tadbirrah/core/services/get_it_service.dart';
 import 'package:tadbirrah/core/services/local_notification_service.dart';
@@ -183,15 +184,14 @@ class FamilyCubit extends Cubit<FamilyState> {
           : LocaleKeys.familyEgpAmount.tr(
               namedArgs: {'amount': '${item.missingCostEgp}'},
             );
-      final availabilityLabel =
-          item.availableCount == item.totalRequiredCount
-              ? LocaleKeys.familyVotingAllAvailable.tr()
-              : LocaleKeys.familyVotingAvailableRatio.tr(
-                  namedArgs: {
-                    'available': '${item.availableCount}',
-                    'total': '${item.totalRequiredCount}',
-                  },
-                );
+      final availabilityLabel = item.availableCount == item.totalRequiredCount
+          ? LocaleKeys.familyVotingAllAvailable.tr()
+          : LocaleKeys.familyVotingAvailableRatio.tr(
+              namedArgs: {
+                'available': '${item.availableCount}',
+                'total': '${item.totalRequiredCount}',
+              },
+            );
 
       return FamilyVotingCandidateUi(
         id: item.recipe.id,
@@ -211,7 +211,7 @@ class FamilyCubit extends Cubit<FamilyState> {
       clearFeedback: true,
     ));
   }
-  
+
   // Voting logic
   void castVote(String candidateId, {required int familySize}) {
     if (state.totalVotes >= familySize) return;
@@ -250,7 +250,7 @@ class FamilyCubit extends Cubit<FamilyState> {
       clearWinnerResult: true,
     ));
   }
-  
+
   // Confirm the winner based on the highest votes
   void confirmWinner() {
     if (state.candidates.isEmpty) return;
@@ -281,7 +281,7 @@ class FamilyCubit extends Cubit<FamilyState> {
     if (state.winnerResult == null) return;
     emit(state.copyWith(clearWinnerResult: true));
   }
-  
+
   // Household update logic
   Future<void> _persistHouseholdUpdate(
     HouseholdModel updated,
@@ -301,8 +301,8 @@ class FamilyCubit extends Cubit<FamilyState> {
     if (!ok) {
       emit(state.copyWith(
         isUpdatingHousehold: false,
-        errorMessage:
-            householdCubit.state.errorMessage ?? LocaleKeys.familySaveError.tr(),
+        errorMessage: householdCubit.state.errorMessage ??
+            LocaleKeys.familySaveError.tr(),
       ));
       return;
     }
@@ -316,7 +316,6 @@ class FamilyCubit extends Cubit<FamilyState> {
           : state.candidates,
     ));
   }
-  
 
   // All the following methods are confirmed through the household cubit and then update the state accordingly.
   Future<void> updateHouseholdName(
@@ -403,6 +402,24 @@ class FamilyCubit extends Cubit<FamilyState> {
     }
     await _persistHouseholdUpdate(
       current.copyWith(notificationsEnabled: enabled),
+      householdCubit,
+    );
+  }
+
+  Future<void> updateReminderTime(
+    TimeOfDay time,
+    HouseholdCubit householdCubit,
+  ) async {
+    final current = householdCubit.state.household;
+    if (current == null) return;
+    final hh = time.hour.toString().padLeft(2, '0');
+    final mm = time.minute.toString().padLeft(2, '0');
+    final formatted = '$hh:$mm:00';
+    if (current.reminderTime == formatted) return;
+
+    getIt<NotificationSchedulerService>().allowReminderToday();
+    await _persistHouseholdUpdate(
+      current.copyWith(reminderTime: formatted),
       householdCubit,
     );
   }

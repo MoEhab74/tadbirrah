@@ -232,6 +232,7 @@ class _FamilyViewState extends State<FamilyView> {
                                     ),
                                     notificationsEnabled:
                                         household.notificationsEnabled,
+                                    reminderTime: household.reminderTime,
                                     isArabic:
                                         context.locale.languageCode == 'ar',
                                     isLightTheme:
@@ -275,6 +276,30 @@ class _FamilyViewState extends State<FamilyView> {
                                       enabled,
                                       householdCubit,
                                     ),
+                                    onReminderTimeTap: () async {
+                                      final parts =
+                                          household.reminderTime.split(':');
+                                      final initial = TimeOfDay(
+                                        hour: (parts.isNotEmpty
+                                                ? int.tryParse(parts[0])
+                                                : null) ??
+                                            11,
+                                        minute: (parts.length > 1
+                                                ? int.tryParse(parts[1])
+                                                : null) ??
+                                            0,
+                                      );
+                                      final picked = await showTimePicker(
+                                        context: context,
+                                        initialTime: initial,
+                                      );
+                                      if (picked != null && context.mounted) {
+                                        familyCubit.updateReminderTime(
+                                          picked,
+                                          householdCubit,
+                                        );
+                                      }
+                                    },
                                     onLanguageChanged: (isArabic) {
                                       final currentIsArabic =
                                           context.locale.languageCode == 'ar';
